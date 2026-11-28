@@ -1,10 +1,7 @@
-package backend;
+package backend.addons;
 
 import backend.typedefs.AddonMetadata;
 import tjson.TJSON as Json;
-import tjson.TJSON.TJSON.parse;
-import openfl.utils.Assets;
-import lime.utils.Bytes;
 
 class Addons {
 	public static var globalAddons:Array<String> = [];

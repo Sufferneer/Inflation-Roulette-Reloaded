@@ -4,6 +4,8 @@ import flixel.system.FlxAssets;
 import tjson.TJSON as Json;
 import haxe.DynamicAccess;
 import sys.FileSystem;
+import backend.addons.Addons;
+
 using StringTools;
 using StringTools;
 using StringTools;

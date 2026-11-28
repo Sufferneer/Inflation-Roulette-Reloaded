@@ -1,0 +1,9 @@
+{
+  "type": "negative",
+  "data": [
+    {
+      "id": "target",
+      "type": "int"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import openfl.Lib;
 import lime.utils.Assets;
 import openfl.utils.Assets as OpenFlAssets;
 import hre.RegExp;
+import backend.addons.Addons;
 
 /**
  * Utilities for various functions.

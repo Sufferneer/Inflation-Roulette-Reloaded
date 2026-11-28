@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="hre" type="Haxe">
+    <CLASSES>
+      <root url="file://$PROJECT_DIR$/.haxelib/hre/0,2,1/src" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="file://$PROJECT_DIR$/.haxelib/hre/0,2,1/src" />
+    </SOURCES>
+  </library>
+</component>

@@ -33,4 +33,7 @@
       </list>
     </option>
   </component>
+  <component name="HaxeProjectDefaults">
+    <option name="version" value="1" />
+  </component>
 </project>

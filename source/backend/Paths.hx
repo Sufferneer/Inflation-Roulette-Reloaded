@@ -1,7 +1,7 @@
 package backend;
 
 import backend.typedefs.MusicMetadata;
-import backend.Addons;
+import backend.addons.Addons;
 import openfl.media.Sound;
 import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.graphics.FlxGraphic;
@@ -106,7 +106,7 @@ class Paths {
 	/**
 	 * Convert a relative directory to a directory in the `assets` folder.
 	 * 
-	 * @param file The path.
+	 * @param   file   The path.
 	 */
 	public static function getPath(file:String):String {
 		return 'assets/$file';
@@ -234,6 +234,20 @@ class Paths {
 			return key;
 		#end
 		return getPath('images/' + file + '.xml');
+	}
+
+	/**
+	 * Find the path of a script file.
+	 *
+	 * @param file
+	 */
+	public static function getScriptPath(file:String):String {
+		#if _ALLOW_ADDONS
+		var key = getAddonsPath(file + '.hxc');
+		if (key != null)
+			return key;
+		#end
+		return getPath(file + '.hxc');
 	}
 
 	/**

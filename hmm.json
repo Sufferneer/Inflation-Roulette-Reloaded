@@ -1,6 +1,11 @@
 {
   "dependencies": [
     {
+      "name": "SScript",
+      "type": "haxelib",
+      "version": null
+    },
+    {
       "name": "extension-androidtools",
       "type": "haxelib",
       "version": "2.1.1"

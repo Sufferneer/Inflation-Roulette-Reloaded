@@ -1,5 +1,5 @@
 <component name="libraryTable">
-  <library name="openfwl" type="Haxe">
+  <library name="openfl" type="Haxe">
     <CLASSES>
       <root url="file://$PROJECT_DIR$/.haxelib/openfl/9,5,2/src" />
     </CLASSES>

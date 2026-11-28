@@ -1,6 +1,6 @@
 package states;
 
-import backend.Addons;
+import backend.addons.Addons;
 import backend.Gameplay;
 import backend.Gameplay;
 import backend.SplashManager;

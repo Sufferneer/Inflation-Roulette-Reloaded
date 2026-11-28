@@ -1,0 +1,149 @@
+// Called once right before initialization of game logic, characters, etc.
+public function onCreate() {
+
+}
+
+// Called once right after initialization of everything for the game.
+public function onCreatePost() {
+
+}
+
+// Called once right after the starting cutscene is played.
+public function onPlayStartCutscene() {
+
+}
+
+// Called once right after the starting cutscene is finished.
+public function onFinishStartCutscene(quick:Bool) {
+
+}
+
+// Called once right after the ending cutscene is played.
+public function onPlayEndCutscene() {
+
+}
+
+// Called once right after the ending cutscene is finished.
+public function onFinishEndCutscene() {
+
+}
+
+/**
+ * Called once every frame before vanilla game logic.
+ *
+ * @param   elapsed  Time passed since last frame, in seconds.
+ */
+public function onUpdate(elapsed:Float) {
+
+}
+
+/**
+ * Called once every frame after vanilla game logic.
+ *
+ * @param   elapsed  Time passed since last frame, in seconds.
+ */
+public function onUpdatePost(elapsed:Float) {
+
+}
+
+/**
+ * Called once right before a player shoots their gun (i.e. administrating damage).
+ *
+ * @param   playerIndex    The index of the player executing the action.
+ * @param   liveBullet     Whether a live bullet is shot.
+ * @param   passToPlayer   Whether the action will make the player pass the gun to the next player.
+ */
+public function onShoot(playerIndex:Int, liveBullet:Bool, passToPlayer:Bool) {
+
+}
+
+/**
+ * Called once right after a player shoots their gun after (i.e. administrating damage).
+ *
+ * @param   playerIndex    The index of the player executing the action.
+ * @param   liveBullet     Whether a live bullet is shot.
+ * @param   passToPlayer   Whether the action will make the player pass the gun to the next player.
+ */
+public function onShootPost(playerIndex:Int, liveBullet:Bool, passToPlayer:Bool) {
+
+}
+
+/**
+ * Called once right after a player is eliminated.
+ *
+ * @param   playerIndex   The index of the player executing the action.
+ */
+public function onEliminatePlayer(playerIndex:Int) {
+
+}
+
+/**
+ * Called once when a player activates a non-offensive skill.
+ *
+ * @param   playerIndex   The index of the player executing the action.
+ * @param   skill         The skill activated.
+ */
+public function onActivateSkill(playerIndex:Int, skill:Skill) {
+
+}
+
+/**
+ * Called once when a player is prompted to choose another player to target with an offensive skill.
+ *
+ * @param   playerIndex   The index of the player executing the action.
+ * @param   skill         The skill selected.
+ */
+public function onChooseForOffensiveSkill(playerIndex:Int, skill:Skill) {
+
+}
+
+/**
+ * Called once when a player activates an offensive skill.
+ *
+ * @param   attackerIndex   The index of the player executing the action.
+ * @param   skill           The skill selected.
+ * @param   victimIndex     The index of the player targeted by the action.
+ */
+public function onActivateOffensiveSkill(attackerIndex:Int, skill:Skill, victimIndex:Int) {
+
+}
+
+/**
+ * Called once when a player cancels an offensive skill.
+ *
+ * @param   playerIndex   The index of the player executing the action.
+ * @param   skill         The skill selected.
+ */
+public function onCancelOffensiveSkill(playerIndex:Int, skill:Skill) {
+
+}
+
+/**
+ * Called once right after game pausing is processed.
+ */
+public function onPause() {
+
+}
+
+/**
+ * Called once right after game resuming is processed.
+ */
+public function onResume() {
+
+}
+
+/**
+ * Called once right after game restarting is processed.
+ */
+public function onRestart() {
+
+}
+
+/**
+ * Called once right before exiting the game.
+ *
+ * @param   isMidGame   Whether the action is triggered mid-game (e.g. by pause menu).
+ */
+public function onExit(isMidGame:Bool) {
+
+}

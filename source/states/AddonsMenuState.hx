@@ -1,6 +1,6 @@
 package states;
 
-import backend.Addons;
+import backend.addons.Addons;
 import backend.typedefs.AddonMetadata;
 import states.MainMenuState;
 import ui.objects.AddonMenuItem;

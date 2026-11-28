@@ -16,6 +16,7 @@ import backend.typedefs.CharacterOffsetsData;
 import backend.typedefs.CharacterBoxData;
 import flixel.util.FlxSpriteUtil;
 import objects.particles.HoseboundChain;
+import backend.Effect;
 import backend.typedefs.CharacterHitboxData;
 
 class Character extends FlxSprite {
@@ -49,10 +50,11 @@ class Character extends FlxSprite {
 	public var currentSkills:Array<Skill> = [];
 	public var skillUseCount:Int = 0;
 	public var canUseSkills:Bool = true;
-	public var denialCount:Int = 0;
-	public var hoseboundIndices:Array<Int> = [];
+	// public var denialCount:Int = 0;
+	// public var hoseboundIndices:Array<Int> = [];
 
 	public var skills:Array<Skill> = [];
+	public var effects:Array<Effect> = [];
 
 	public var cpuControlled:Bool = true;
 	public var cpuKnowsCylinderContents:Bool = false;
@@ -749,6 +751,30 @@ class Character extends FlxSprite {
 
 	inline public function isEliminated() {
 		return currentPressure > maxPressure;
+	}
+
+	public function addEffect(id:String, duration:Int, parameters:Map<String, Dynamic>) {
+		if (hasEffect(id)) { // effect already exists
+			if (getEffect(id).duration < duration)
+				getEffect(id).duration = duration;
+			if (getEffect(id).parameters != parameters)
+				getEffect(id).parameters = parameters;
+			return;
+		}
+		var effect = new Effect(id, duration, parameters);
+		effects.push(effect);
+	}
+
+	public function getEffect(id:String):Null<Effect> {
+		for (effect in effects)
+			if (effect.id == id) return effect;
+		return null;
+	}
+
+	public function hasEffect(id:String):Bool {
+		for (effect in effects)
+			if (effect.id == id) return true;
+		return false;
 	}
 
 	public override function toString():String {

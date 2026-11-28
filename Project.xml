@@ -13,7 +13,7 @@
 		<haxelib name="extension-androidtools"/>
 		<template path="templates/android"/>
 		<config:android mininum-sdk-version="21"/>
-		<config:android target-sdk-version="31"/>
+		<config:android target-sdk-version="30"/>
 		<config:android permission="android.permission.MANAGE_EXTERNAL_STORAGE"/>
 		<config:android attribute="android:requestLegacyExternalStorage=&quot;true&quot;"/>
 		<config:android layoutInDisplayCutoutMode="shortEdges" />
@@ -113,6 +113,7 @@
 	<haxelib name="flixel-ui" />
 	<haxelib name="flixel-addons" />
 	<haxelib name="flixel-tools" />
+	<haxelib name="SScript"/>
 
 	<haxelib name="tjson" />
 	<haxelib name="hre" />
