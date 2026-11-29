@@ -27,6 +27,9 @@
               <DefineState>
                 <option name="name" value="_ALLOW_ADDONS" />
               </DefineState>
+              <DefineState>
+                <option name="name" value="android" />
+              </DefineState>
             </list>
           </option>
         </BuildFileOverrides>

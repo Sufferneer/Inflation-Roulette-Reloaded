@@ -1,14 +1,14 @@
 package backend;
 
 #if android
-import android.Permissions;
-import android.os.Environment;
+import extension.androidtools.Permissions;
+import extension.androidtools.os.Environment;
 import lime.system.System;
-#if android
+
 import lime.system.JNI;
-import android.Tools;
-import android.Settings;
-#end
+import extension.androidtools.Tools;
+import extension.androidtools.Settings;
+
 #end
 
 class AndroidUtil {
