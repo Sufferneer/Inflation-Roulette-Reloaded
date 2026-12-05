@@ -1,0 +1,546 @@
+{
+	"spriteSheets": [
+		"0"
+	],
+	"animations": [
+		{
+			"name": "idle0",
+			"prefix": "idle0",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "idle1",
+			"prefix": "idle1",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "idle2",
+			"prefix": "idle2",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "idle3",
+			"prefix": "idle3",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "idle4",
+			"prefix": "idle4",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "idle5",
+			"prefix": "idle5",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "idleOverinflated",
+			"prefix": "idleOverinflated",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "idleNull",
+			"prefix": "idleNull",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "popped",
+			"prefix": "popped",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "introPartOne",
+			"prefix": "introPartOne",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "introPartOne-loop",
+			"prefix": "introPartOne-loop",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "introPartTwo",
+			"prefix": "introPartTwo",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "prepareShoot0",
+			"prefix": "prepareShoot0",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "prepareShoot1",
+			"prefix": "prepareShoot1",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "prepareShoot2",
+			"prefix": "prepareShoot2",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "prepareShoot3",
+			"prefix": "prepareShoot3",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "prepareShoot4",
+			"prefix": "prepareShoot4",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "prepareShoot5",
+			"prefix": "prepareShoot5",
+			"fps": 24,
+			"indices": [],
+			"loop": true
+		},
+		{
+			"name": "preShoot0",
+			"prefix": "preShoot0",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "preShoot1",
+			"prefix": "preShoot1",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "preShoot2",
+			"prefix": "preShoot2",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "preShoot3",
+			"prefix": "preShoot3",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "preShoot4",
+			"prefix": "preShoot4",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "preShoot5",
+			"prefix": "preShoot5",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "pass0",
+			"prefix": "pass0",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "pass1",
+			"prefix": "pass1",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "pass2",
+			"prefix": "pass2",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "pass3",
+			"prefix": "pass3",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "pass4",
+			"prefix": "pass4",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "pass5",
+			"prefix": "pass5",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "shootBlank0",
+			"prefix": "shootBlank0",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "shootBlank1",
+			"prefix": "shootBlank1",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "shootBlank2",
+			"prefix": "shootBlank2",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "shootBlank3",
+			"prefix": "shootBlank3",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "shootBlank4",
+			"prefix": "shootBlank4",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "shootBlank5",
+			"prefix": "shootBlank5",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "shootLive0",
+			"prefix": "shootLive0",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"soundPaths": [
+				"game/characters/bun/moan_1",
+				"game/characters/bun/moan_2",
+				"game/characters/bun/moan_3",
+				"game/characters/bun/moan_4",
+				"game/characters/bun/moan_5",
+				"game/characters/bun/moan_6",
+				"game/characters/bun/moan_7",
+				"game/characters/bun/moan_8"
+			]
+		},
+		{
+			"name": "shootLive1",
+			"prefix": "shootLive1",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"soundPaths": [
+				"game/characters/bun/moan_1",
+				"game/characters/bun/moan_2",
+				"game/characters/bun/moan_3",
+				"game/characters/bun/moan_4",
+				"game/characters/bun/moan_5",
+				"game/characters/bun/moan_6",
+				"game/characters/bun/moan_7",
+				"game/characters/bun/moan_8"
+			]
+		},
+		{
+			"name": "shootLive2",
+			"prefix": "shootLive2",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"soundPaths": [
+				"game/characters/bun/moan_1",
+				"game/characters/bun/moan_2",
+				"game/characters/bun/moan_3",
+				"game/characters/bun/moan_4",
+				"game/characters/bun/moan_5",
+				"game/characters/bun/moan_6",
+				"game/characters/bun/moan_7",
+				"game/characters/bun/moan_8"
+			]
+		},
+		{
+			"name": "shootLive3",
+			"prefix": "shootLive3",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"soundPaths": [
+				"game/characters/bun/moan_1",
+				"game/characters/bun/moan_2",
+				"game/characters/bun/moan_3",
+				"game/characters/bun/moan_4",
+				"game/characters/bun/moan_5",
+				"game/characters/bun/moan_6",
+				"game/characters/bun/moan_7",
+				"game/characters/bun/moan_8"
+			]
+		},
+		{
+			"name": "shootLive4",
+			"prefix": "shootLive4",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"soundPaths": [
+				"game/characters/bun/moan_1",
+				"game/characters/bun/moan_2",
+				"game/characters/bun/moan_3",
+				"game/characters/bun/moan_4",
+				"game/characters/bun/moan_5",
+				"game/characters/bun/moan_6",
+				"game/characters/bun/moan_7",
+				"game/characters/bun/moan_8"
+			]
+		},
+		{
+			"name": "shootLive5",
+			"prefix": "shootLive5",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"soundPaths": ["game/characters/bun/burst"]
+		},
+		{
+			"name": "helplessOverinflated",
+			"prefix": "helplessOverinflated",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"soundPaths": [
+				"game/characters/bun/helpless_1",
+				"game/characters/bun/helpless_2",
+				"game/characters/bun/helpless_3",
+				"game/characters/bun/helpless_4",
+				"game/characters/bun/helpless_5",
+				"game/characters/bun/helpless_6"
+			],
+			"bouncy": true
+		},
+		{
+			"name": "helplessNull",
+			"prefix": "helplessNull",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"soundPaths": [
+				"game/characters/bun/helpless_1",
+				"game/characters/bun/helpless_2",
+				"game/characters/bun/helpless_3",
+				"game/characters/bun/helpless_4",
+				"game/characters/bun/helpless_5",
+				"game/characters/bun/helpless_6"
+			],
+			"bouncy": true
+		},
+		{
+			"name": "skill0",
+			"prefix": "skill0",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "skill1",
+			"prefix": "skill1",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "skill2",
+			"prefix": "skill2",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "skill3",
+			"prefix": "skill3",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "skill4",
+			"prefix": "skill4",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "skill5",
+			"prefix": "skill5",
+			"fps": 24,
+			"indices": [],
+			"loop": false
+		},
+		{
+			"name": "shocked0",
+			"prefix": "shocked0",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "shocked1",
+			"prefix": "shocked1",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "shocked2",
+			"prefix": "shocked2",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "shocked3",
+			"prefix": "shocked3",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "shocked4",
+			"prefix": "shocked4",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "shocked5",
+			"prefix": "shocked5",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "win0",
+			"prefix": "win0",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "win1",
+			"prefix": "win1",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "win2",
+			"prefix": "win2",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "win3",
+			"prefix": "win3",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "win4",
+			"prefix": "win4",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		},
+		{
+			"name": "win5",
+			"prefix": "win5",
+			"fps": 24,
+			"indices": [],
+			"loop": false,
+			"bouncy": true
+		}
+	],
+
+	"belchThreshold": 2,
+	"gurgleThreshold": 3,
+	"creakThreshold": 4,
+	"leakThreshold": 4,
+	"navelLeakThreshold": 3,
+	"voicePitch": 1.0,
+	"poppingVelocityMultiplier": [1.0, 1.0],
+	"poppingGravityMultiplier": 1.0,
+	"antialiasing": false,
+
+	"poppedCameraOffset": [
+		0,
+		-120
+	],
+	"cameraOffset": [
+		0,
+		-320
+	],
+	"headParticlePosition": [0, -480],
+	"originPosition": [
+		320,
+		560
+	]
+}

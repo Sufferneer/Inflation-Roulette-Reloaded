@@ -1,0 +1,19 @@
+{
+	"cardDisplayedKey": "character.bun.name.short",
+	"maxPressure": 5,
+	"maxConfidence": 6,
+	"skills": [
+		{
+			"id": "reload",
+			"cost": 2
+		},
+		{
+			"id": "polarize",
+			"cost": 1
+		},
+		{
+			"id": "deflate",
+			"cost": 6
+		}
+	]
+}

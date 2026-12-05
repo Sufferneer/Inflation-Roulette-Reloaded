@@ -1,0 +1,15 @@
+{
+	"titleTranslationKey": "character.bun.name",
+	"hasCharacter": true,
+	"artwork": [
+		"bunRender",
+		"bunConceptArt"
+	],
+	"color": "#E0E0E0",
+	"quotes": [
+		"CONTENT WARNING",
+		"ON THE GRIND",
+		"FOLLOW MY SOCIALS",
+		"SQUEAK"
+	]
+}

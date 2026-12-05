@@ -46,7 +46,7 @@
 	<!--The HaxeFlixel preloader is not accurate in Chrome. You can use it regularly if you embed the swf into a html file
 		or you can set the actual size of your file manually at "FlxPreloaderBase-onUpdate-bytesTotal"-->
 	<!-- <app preloader="Preloader" resizable="true" /> -->
-	<app preloader="states.WebPreloadState" />
+	<app preloader="irr.states.WebPreloadState" />
 
 	<!-- ____________________________ Window Settings ___________________________ -->
 
@@ -148,7 +148,7 @@
 	
 	<!-- Show debug traces for hxCodec -->
 	<haxedef name="HXC_DEBUG_TRACE" if="debug" />
-	
+
 	<!--Disable the Flixel core debugger. Automatically gets set whenever you compile in release mode!-->
 	<haxedef name="FLX_NO_DEBUG" unless="debug" />
 
@@ -158,8 +158,8 @@
 	<haxedef name='no-deprecation-warnings' />
 	
 	<!--Macro fixes-->
-	<haxeflag name="--macro" value="allowPackage('flash')" />
-	<haxeflag name="--macro" value="include('my.pack')" />
+	<!--<haxeflag name="--macro" value="allowPackage('flash')" />-->
+	<!--<haxeflag name="--macro" value="include('my.pack')" />-->
 
 	<!-- _________________________________ Custom _______________________________ -->
 

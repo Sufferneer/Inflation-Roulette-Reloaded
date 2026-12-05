@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="signGlow.png">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="signGlow0000" x="0" y="0" width="610" height="290" pivotX="0" pivotY="0"/>
+	<SubTexture name="signGlow0001" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0002" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0003" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0004" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0005" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0006" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0007" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0008" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0009" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0010" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0011" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0012" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0013" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0014" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0015" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0016" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0017" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0018" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0019" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0020" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0021" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0022" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0023" x="0" y="0" width="610" height="290"/>
+	<SubTexture name="signGlow0024" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0025" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0026" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0027" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0028" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0029" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0030" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0031" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0032" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0033" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0034" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0035" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0036" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0037" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0038" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0039" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0040" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0041" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0042" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0043" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0044" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0045" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0046" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0047" x="0" y="290" width="610" height="290"/>
+	<SubTexture name="signGlow0048" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0049" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0050" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0051" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0052" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0053" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0054" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0055" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0056" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0057" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0058" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0059" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0060" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0061" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0062" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0063" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0064" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0065" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0066" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0067" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0068" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0069" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0070" x="0" y="580" width="610" height="290"/>
+	<SubTexture name="signGlow0071" x="0" y="580" width="610" height="290"/>
+</TextureAtlas>

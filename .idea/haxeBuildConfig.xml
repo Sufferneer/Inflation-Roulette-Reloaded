@@ -30,10 +30,16 @@
               <DefineState>
                 <option name="name" value="android" />
               </DefineState>
+              <DefineState>
+                <option name="name" value="_ALLOW_UTILITIES" />
+              </DefineState>
             </list>
           </option>
         </BuildFileOverrides>
       </list>
     </option>
+  </component>
+  <component name="HaxeProjectDefaults">
+    <option name="version" value="1" />
   </component>
 </project>

@@ -3,11 +3,11 @@ package;
 import flixel.FlxGame;
 import flixel.FlxState;
 import openfl.Lib;
-import ui.objects.DebugText;
+import irr.ui.objects.DebugText;
 import openfl.display.Sprite;
 import openfl.events.Event;
 import lime.app.Application;
-import states.PreloadState;
+import irr.states.PreloadState;
 // crash handler stuff
 #if _ALLOW_CRASH_HANDLER
 import openfl.events.UncaughtErrorEvent;
@@ -16,8 +16,9 @@ import haxe.io.Path;
 import sys.FileSystem;
 import sys.io.File;
 import openfl.utils.Assets;
-import backend.VersionUtil;
-import backend.RecordingUtil;
+import irr.backend.VersionUtil;
+import irr.backend.RecordingUtil;
+import Main;
 #end
 
 #if linux
@@ -42,7 +43,7 @@ class Main extends Sprite {
 
 	public static var mainClassState:Class<FlxState> = PreloadState;
 
-	// You can pretty much ignore everything from here on - your code should go in your states.
+	// You can pretty much ignore everything from here on - your code should go in your irr.states.
 
 	public static function main():Void {
 		Lib.current.addChild(new Main());

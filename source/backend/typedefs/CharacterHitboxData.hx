@@ -1,5 +1,0 @@
-package backend.typedefs;
-
-typedef CharacterHitboxData = {
-	?rubHitboxes:Array<CharacterBoxData>
-}

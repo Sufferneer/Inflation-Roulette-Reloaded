@@ -233,7 +233,7 @@
 	// Yes. This DOES mean Forced Aliasing as in like forcing to turn off anti-aliasing
 	"option.enableForcedAliasing.description": "Desactiva el antialiasing de todos los sprites incluso cuando está activado. Puede hacer que algunos gráficos se vean dentados.",
 	"option.enableGLSL.name": "Shaders GLSL",
-	// * "option.enableGLSL.description": "Activa shaders GLSL para algunos elementos del menú. Desactivarlo puede reducir la carga en GPUs de gama baja.",
+	// * "option.enableGLSL.description": "Activa irr.shaders GLSL para algunos elementos del menú. Desactivarlo puede reducir la carga en GPUs de gama baja.",
 	"option.alwaysPlayMenuAnims.name": "Animaciones de Menú",
 	"option.alwaysPlayMenuAnims.description": "Siempre reproducir animaciones de inicio en todos los menús (cuando aplicable).",
 	"option.showMusicToast.name": "Notificación de música",

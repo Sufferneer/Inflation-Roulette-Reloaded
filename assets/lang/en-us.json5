@@ -409,6 +409,15 @@
 	"character.drey.name": "Drey Scarlet",
 	"character.drey.name.short": "Drey",
 	"character.drey.description": "Mischievous and highly unpredictable. Shares damage with others.",
+	// Lephore: Character created by CrashCassette.
+	"character.lephore.name": "Lephore Frutiger",
+	"character.lephore.name.short": "Lephore",
+	"character.lephore.description": "",
+	// Bun: Character created by Jeff3659. An erotic streamer bunny in search of fame.
+	// Designed to be defenseless but can recover gradually.
+	"character.bun.name": "BigBuns217",
+	"character.bun.name.short": "Bun",
+	"character.bun.description": "Sold its soul for fame. Defenseless, but able to recover gradually.",
 	// Option to choose a random character.
 	"character.random.name": "Random",
 	"character.random.name.short": "Random",
@@ -434,6 +443,9 @@
 	// They are doing... product testing. Certainly, no test subjects were harmed.
 	"stage.lab.name": "Orchid Labs",
 	"stage.lab.description": "An obscure independent laboratory. Infamous for testing products from shady clients.",
+	// Neon Balloons: A strip club with a neon theme.
+	"stage.stripclub.name": "Neon Balloons",
+	"stage.stripclub.description": "A neon-lit strip club with a vibrant atmosphere. The only place to do sexual things in public.",
 	// White Void: Literally just a white void with a glass table.
 	"stage.void.name": "White Void",
 	"stage.void.description": "Household name as a place for all activities, featured in countless art pieces and animations.",
@@ -569,6 +581,7 @@
 	"galleryMainMenu.envelope.synda.description": "Looking for a life quality upgrade, Synda shoots into the arena! Her peers always describe her as an arrogant and irrational person to deal with - not that she cares anyway.\n\nShe was a high-end security guard for a prestige laboratory, until a horrifying accident resulted in an unexplained injury which costed her her job. Looking for ways to recover, she found an experimental procedure which can grant her cybernetic tentacles, only problem is that a pair is hell expensive, so now she's promised a fortune by The Manager, if she's willing to sacrifice her entire lower body for it...\n\nSynda is a character owned by NicklySuffer, made prior to the development of Inflation Roulette Reloaded.",
 	"galleryMainMenu.envelope.jacob.description": "Jacob steps into the arena! Not much is known about Jacob, looking seemingly like a rando in the group, well, you're right, cuz he's literally just a rando.\n\nNot long ago, he and his beloved partner stumbled across a poster promising a role for seemingly a game show. With his poor reading comprehension, he signed ONLY his boyfriend up for the game, not knowing what the game's about, where the game takes place, and how disgusting it is. Now stuck here in the middle of somewhere, he is forced to play this excruciating game as long as the contract lasts...\n\nJacob is a character owned by a friend.",
 	"galleryMainMenu.envelope.drey.description": "Stepping with pride, Drey slides into action! Believing that she's the main character of an imaginary TV show, her overconfidence leads to Lady Luck literally bending to her will at times. After getting her entire body blown apart by a landmine, she became a cyborg of sorts after surgery. Other than her dimwitted brain, her body is composed entirely on high quality plastic and tidy circuitry. However, due to an absence of an actual mouth, she has to receive nutrients intravenously.\n\nLooking for someone to get an upgrade for her head, she stumbled across The Manager, promising her a procedure. She was given a stoma on her neck for food to enter her esophagus, but now she wants more upgrades to her body. So she joined the roster, playing each game of Inflation Roulette again, and again, and again...\n\nDrey is a character owned by NicklySuffer, made prior to the development of Inflation Roulette Reloaded.",
+	"galleryMainMenu.envelope.bun.description": "Username: BigBuns217. A erotic streamer steps into the crowd in search of quick money and fame. Despite claiming themselves to be of no talent, no skills, and no charisma, they are determined to make a name for themselves in the fetish community.\n\nThe government-mandated scheme Migrational Order Directive (MOD) has invited Bun to the region to participate in a mysterious organization, promising fame and fortune. Little did they know, they would be forced to battle against other participants and recorded for the entertainment of The Manager. Not like they didn't like it anyway. What a disgusting little creature.\n\nBun is a character from Inflation Streamer Simulator, courtesy of Jeff3659."
 	"galleryMainMenu.envelope.dev": "Developer Art",
 	"galleryMainMenu.envelope.dev.description": "A collection of concept art, sketches, and unused assets made by the developers and other artists.\n\nangry           bird",
 	"galleryMainMenu.envelope.community": "Community Art",

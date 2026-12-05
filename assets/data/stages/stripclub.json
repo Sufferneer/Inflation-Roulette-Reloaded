@@ -1,0 +1,118 @@
+{
+	"stageCameraZoom": 0.9,
+	"characterCameraZoom": 1.2,
+	"cameraBounds": [-320, -180, 1920, 1080],
+	"formatVersion": "1.0.0",
+	"backgroundObjects": [
+		{
+			"id": "bg",
+			"graphic": "bg",
+			"position": ["c", "c"],
+			"scrollFactor": [0.3, 0.7]
+		},
+		{
+			"id": "signBase",
+			"graphic": "signBase",
+			"position": ["c", "c-200"],
+			"scrollFactor": [0.3, 0.7],
+			"animations": [
+				{
+					"name": "idle",
+					"prefix": "signBase",
+					"loop": true
+				}
+			]
+		},
+		{
+			"id": "signGlow",
+			"graphic": "signGlow",
+			"position": ["c", "c-200"],
+			"scrollFactor": [0.3, 0.7],
+			"animations": [
+				{
+					"name": "idle",
+					"prefix": "signGlow",
+					"loop": true
+				}
+			]
+		},
+		{
+			"id": "passerby",
+			"graphic": "passersby",
+			"position": ["c+1280", "c-50"],
+			"scrollFactor": [0.4, 0.75],
+			"animations": [
+				{
+					"name": "vacuum",
+					"prefix": "vacuum",
+					"loop": true
+				},
+				{
+					"name": "lust",
+					"prefix": "lust",
+					"loop": true
+				}
+			],
+			"velocity": [-80, 0],
+			"respawnTime": 60,
+			"randomAnim": true,
+			"randomAnimOnRespawn": true,
+			"hideInDecreaseDetail": true
+		},
+		{
+			"id": "spectators",
+			"graphic": "spectators",
+			"position": ["c", "c+100"],
+			"scrollFactor": [0.4, 0.75],
+			"walkStep": [0.01, 0],
+			"walkMovement": [0, 10],
+			"velocity": [-0.01, 0],
+			"respawnTime": 9.42477796077,
+			"hideInDecreaseDetail": true
+		},
+		{
+			"id": "platform",
+			"graphic": "platform",
+			"position": ["c", "c"],
+			"scrollFactor": [0.5, 0.8]
+		}
+	],
+	"characterX": [217, 1062],
+	"characterY": 690,
+	"gunY": 520,
+	"gunScrollFactor": [1.25, 1.15],
+	"tableObjects": [
+		{
+			"id": "table",
+			"graphic": "table",
+			"position": ["c", "500"],
+			"scrollFactor": [1.2, 1.1]
+		}
+	],
+	"foregroundObjects": [
+		{
+			"id": "curtainLeft",
+			"graphic": "curtain",
+			"position": ["c-840", "c-300"],
+			"scrollFactor": [1.2, 1.0],
+			"hideInDecreaseDetail": true
+		},
+		{
+			"id": "curtainRight",
+			"graphic": "curtain",
+			"flipX": true,
+			"position": ["c+840", "c-300"],
+			"scrollFactor": [1.2, 1.0],
+			"hideInDecreaseDetail": true
+		},
+		{
+			"id": "lighting",
+			"graphic": "lighting",
+			"position": ["c", "c"],
+			"scrollFactor": [0, 0],
+			"scale": [1.3, 1.3],
+			"blend": "overlay",
+			"alpha": 0.5
+		}
+	]
+}
