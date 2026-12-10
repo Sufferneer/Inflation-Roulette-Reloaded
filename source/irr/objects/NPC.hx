@@ -6,6 +6,14 @@ import irr.backend.typedefs.NPCData;
 import tjson.TJSON as Json;
 import irr.backend.typedefs.AnimationData;
 import irr.states.PlayState;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.math.FlxPoint;
+import flixel.FlxG;
+import flixel.math.FlxMath;
+import flixel.util.FlxTimer;
+import flixel.tweens.FlxTween;
+import flixel.math.FlxRect;
 
 class NPC extends FlxSprite {
 	// Metadata //

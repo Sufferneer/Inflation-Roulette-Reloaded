@@ -13,6 +13,8 @@ import lime.ui.*;
 
 import flixel.FlxBasic;
 
+using StringTools;
+
 // Stole this from Psych Engine lmao
 
 // Currently only supports OPEN and SAVE, might change that in the future, who knows

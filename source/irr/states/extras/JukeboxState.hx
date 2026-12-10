@@ -4,6 +4,23 @@ import irr.ui.objects.SuffIconButton;
 import irr.ui.objects.JukeboxRecord;
 import irr.ui.objects.JukeboxBar;
 import flixel.group.FlxContainer.FlxTypedContainer;
+import irr.ui.SuffState;
+import flixel.FlxSprite;
+import flixel.math.FlxPoint;
+import flixel.addons.display.FlxBackdrop;
+import irr.backend.Paths;
+import flixel.FlxG;
+import irr.backend.Constants;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import irr.backend.Utilities;
+import flixel.util.FlxColor;
+import irr.backend.ScreenSafeArea;
+import flixel.text.FlxText;
+import flixel.math.FlxMath;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import irr.backend.Controls;
 
 class JukeboxState extends SuffState {
 	var allowInput:Bool = false;
@@ -20,7 +37,7 @@ class JukeboxState extends SuffState {
 	var rightButton:SuffIconButton;
 	var exitButton:SuffIconButton;
 
-	override function create() {
+	public override function create() {
 		Paths.clearUnusedMemory();
 		Paths.clearStoredMemory();
 

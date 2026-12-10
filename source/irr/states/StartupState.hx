@@ -3,6 +3,17 @@ import irr.ui.objects.SuffVideoSprite;
 import irr.backend.Gameplay;
 import irr.shaders.MeltShader;
 import irr.shaders.BlackToAlphaShader;
+import irr.ui.SuffState;
+import flixel.FlxSprite;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import irr.backend.Constants;
+import irr.backend.WindowUtil;
+import flixel.FlxG;
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Controls;
 
 class StartupState extends SuffState {
 	var allowToSkip:Bool = false;

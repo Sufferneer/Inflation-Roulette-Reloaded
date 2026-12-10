@@ -21,16 +21,18 @@ import irr.substates.GamemodeSelectSubState;
 import irr.ui.objects.GameLogo;
 import irr.states.debug.DiscolorationTestState;
 import irr.states.debug.LiquidTestState;
-import irr.backend.VersionUtil;
 import irr.states.debug.ReadySignTestState;
 import irr.backend.ScoringUtil;
 import irr.ui.SuffState;
-import irr.ui.objects.SuffIconButton;
-import irr.substates.ChoicePrompt;
-import irr.substates.HyperlinkPrompt;
 import irr.states.debug.TimeBalloonTestState;
 import irr.substates.SocialsSubState;
 import irr.backend.AndroidUtil;
+import flixel.group.FlxContainer;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.ui.objects.SuffButton;
+import flixel.group.FlxSpriteGroup;
+import flixel.math.FlxPoint;
 
 class MainMenuState extends SuffState {
 	public static var initialized:Bool = false;

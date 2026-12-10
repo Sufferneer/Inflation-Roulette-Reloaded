@@ -1,6 +1,10 @@
 package irr.ui.objects;
 
 import irr.shaders.GrayscaleShader;
+import flixel.FlxSprite;
+import irr.backend.Preferences;
+import irr.backend.Paths;
+import irr.backend.Achievements;
 
 class AchievementIcon extends FlxSprite {
 	public static var grayscaleShader:GrayscaleShader;
@@ -42,13 +46,13 @@ class AchievementIcon extends FlxSprite {
 		var iconPath = 'ui/menus/achievements/icons/$id';
 		if (!Paths.fileExists(Paths.getImagePath(iconPath)))
 			iconPath = 'ui/menus/achievements/icons/fallback/placeholder';
-		if (Achievements.achievementsList.exists(id) && Achievements.achievementsList.get(id).hideIcon == true && locked)
+		if (Achievements.list.exists(id) && Achievements.list.get(id).hideIcon == true && locked)
 			iconPath = 'ui/menus/achievements/icons/fallback/hidden';
 
 		loadGraphic(Paths.getImage(iconPath));
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 	}
 }

@@ -3,12 +3,9 @@ package irr.backend;
 #if android
 import extension.androidtools.Permissions;
 import extension.androidtools.os.Environment;
-import lime.system.System;
-
-import lime.system.JNI;
 import extension.androidtools.Tools;
 import extension.androidtools.Settings;
-
+import flixel.FlxG;
 #end
 
 class AndroidUtil {

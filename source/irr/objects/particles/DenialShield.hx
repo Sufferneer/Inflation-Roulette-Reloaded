@@ -2,6 +2,11 @@ package irr.objects.particles;
 
 import flixel.effects.FlxFlicker;
 import irr.states.PlayState;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import flixel.tweens.FlxTween;
+import flixel.FlxG;
 
 class DenialShield extends FlxSprite {
 	public function new(x:Float = 0, y:Float = 0) {

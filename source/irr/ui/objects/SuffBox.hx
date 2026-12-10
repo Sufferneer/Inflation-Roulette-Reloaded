@@ -2,6 +2,10 @@ package irr.ui.objects;
 
 import openfl.geom.Rectangle;
 import flixel.addons.ui.FlxUI9SliceSprite;
+import flixel.group.FlxSpriteGroup;
+import flixel.util.FlxColor;
+import irr.backend.Paths;
+import flixel.FlxG;
 
 class SuffBox extends FlxSpriteGroup {
 	public var bgColor(default, set):FlxColor = 0xFF0F4894;

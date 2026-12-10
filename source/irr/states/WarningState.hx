@@ -1,6 +1,15 @@
 package irr.states;
 
 import irr.ui.objects.SuffIconButton;
+import irr.ui.SuffState;
+import flixel.text.FlxText;
+import irr.ui.objects.SuffButton;
+import irr.backend.Language;
+import irr.backend.WindowUtil;
+import irr.backend.Paths;
+import flixel.FlxG;
+import irr.backend.ScreenSafeArea;
+import flixel.addons.transition.FlxTransitionableState;
 
 class WarningState extends SuffState {
 	var warningTitle:FlxText;

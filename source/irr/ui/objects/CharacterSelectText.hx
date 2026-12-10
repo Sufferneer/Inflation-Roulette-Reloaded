@@ -4,6 +4,9 @@ import irr.backend.typedefs.CharacterData;
 import irr.backend.typedefs.SkillData;
 import irr.backend.enums.CharacterSelectSubstring;
 import irr.ui.objects.GameIcon;
+import flixel.text.FlxText;
+import irr.backend.Paths;
+import irr.backend.Language;
 
 class CharacterSelectText extends FlxText {
 	public function new(x:Float, y:Float) {

@@ -1,5 +1,14 @@
 package irr.ui.objects;
 
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.backend.Constants;
+import irr.backend.Paths;
+import flixel.math.FlxPoint;
+import flixel.math.FlxRect;
+import irr.backend.Utilities;
+import irr.backend.Language;
+
 class StageMiniCard extends SuffButton {
 	public var stage:String;
 

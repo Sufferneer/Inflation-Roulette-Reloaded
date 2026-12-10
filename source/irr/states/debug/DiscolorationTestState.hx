@@ -4,6 +4,11 @@ import irr.ui.objects.SuffIconButton;
 import irr.objects.Character;
 import irr.backend.Gameplay;
 import irr.backend.Filler;
+import irr.ui.SuffState;
+import flixel.group.FlxGroup;
+import flixel.FlxCamera;
+import flixel.FlxG;
+import irr.backend.Controls;
 
 class DiscolorationTestState extends SuffState {
 	var exiting:Bool = false;

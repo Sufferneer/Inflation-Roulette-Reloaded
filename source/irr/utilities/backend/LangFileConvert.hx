@@ -1,5 +1,9 @@
 package irr.utilities.backend;
 
+import sys.FileSystem;
+
+using StringTools;
+
 class LangFileConvert {
     public static function langToJson(rawLang:String, path:String = '') {
         var rawJson = '{';

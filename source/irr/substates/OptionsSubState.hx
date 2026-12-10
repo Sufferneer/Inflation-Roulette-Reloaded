@@ -9,6 +9,23 @@ import irr.substates.ScreenSafeAreaSubState;
 import irr.backend.Preferences;
 import irr.backend.enums.SuffSliderScaling;
 import Main;
+import flixel.group.FlxSpriteGroup;
+import irr.ui.SuffSubState;
+import flixel.FlxSprite;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import flixel.FlxG;
+import irr.ui.SuffState;
+import flixel.math.FlxMath;
+import irr.backend.ScreenSafeArea;
+import irr.backend.Constants;
+import irr.backend.Paths;
+import flixel.util.FlxSave;
+import irr.backend.Utilities;
+import irr.ui.plugins.Tooltip;
+import flixel.text.FlxText;
+import irr.ui.objects.SuffButton;
+import irr.backend.Controls;
 
 class OptionsSubState extends SuffSubState {
 	public static var notInGame:Bool = true;
@@ -28,8 +45,6 @@ class OptionsSubState extends SuffSubState {
 	var optionsY:Float = 0;
 	var optionsScrollUpperLimit:Float = 0;
 	var optionsScrollLowerLimit:Float = 0;
-
-	var touchedMusicOption:Bool = false;
 
 	public function new() {
 		super();
@@ -329,6 +344,31 @@ class OptionsSubState extends SuffSubState {
 		}, Preferences.data.showCurrentStateOnDebugText);
 		#end
 
+		if (notInGame) {
+			createHeading('save');
+			createButtonOption('exportSaveData', function() {
+				var save = new FlxSave();
+				save.bind('game', Utilities.getSavePath());
+				var saveText = haxe.Json.stringify(save.data, '\t');
+				trace(saveText);
+			});
+			createHeading('danger');
+			createButtonOption('resetToDefault', function() {
+				openSubState(new DangerChoicePrompt(
+					Language.getPhrase('resetOptionsMenu.prompt'),
+					function() {
+						Preferences.resetPrefs();
+						Preferences.resetKeybinds();
+						Preferences.loadPrefs();
+						Tooltip.text = '';
+						WindowUtil.setTitle(Language.getPhrase('mainMenu.windowDisplay'));
+						close();
+						SuffState.playMusic('mainMenu');
+					}
+				));
+			});
+		}
+
 		var lastItem = optionsGroup.members[optionsGroup.members.length - 1];
 		optionsScrollLowerLimit = -(lastItem.y + lastItem.height + optionsYPadding);
 		if (optionsScrollLowerLimit < -FlxG.height) {
@@ -399,9 +439,6 @@ class OptionsSubState extends SuffSubState {
 	function exitOptionsMenu() {
 		Preferences.savePrefs();
 		Preferences.loadPrefs();
-		if (touchedMusicOption) {
-			PauseSubState.resetMusic = true;
-		}
 		Tooltip.text = '';
 		WindowUtil.setTitle(Language.getPhrase('mainMenu.windowDisplay'));
 		close();

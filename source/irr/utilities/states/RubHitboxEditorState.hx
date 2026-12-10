@@ -1,15 +1,21 @@
 package irr.utilities.states;
 
 import irr.backend.FileDialogHandler;
-import irr.backend.typedefs.CharacterOffsetsData;
 import irr.objects.Character;
 import irr.ui.objects.SuffIconButton;
-import irr.ui.objects.SuffMarker;
 import irr.ui.objects.SuffSlider;
 import irr.substates.ChoicePrompt;
 import irr.backend.typedefs.CharacterHitboxData;
 import irr.backend.typedefs.CharacterBoxData;
-import flixel.util.FlxSpriteUtil;
+import flixel.text.FlxText;
+import flixel.FlxSprite;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import irr.backend.Paths;
+import flixel.FlxG;
+import flixel.tweens.FlxTween;
+import irr.ui.SuffState;
+
 using StringTools;
 
 class RubHitboxEditorState extends UtilitiesBaseMenuState {

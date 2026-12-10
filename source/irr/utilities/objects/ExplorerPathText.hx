@@ -2,6 +2,8 @@ package irr.utilities.objects;
 
 import irr.ui.objects.SuffTextButton;
 import irr.utilities.states.CharacterCreatorState;
+import flixel.group.FlxSpriteGroup;
+import flixel.text.FlxText;
 
 class ExplorerPathText extends FlxSpriteGroup {
 	public var fullPath:Array<String> = [];
@@ -38,7 +40,7 @@ class ExplorerPathText extends FlxSpriteGroup {
 		return fullPath[fullPath.length - 1];
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 	}
 }

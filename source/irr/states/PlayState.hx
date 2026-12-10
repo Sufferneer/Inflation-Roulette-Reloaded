@@ -28,6 +28,15 @@ import irr.objects.particles.DenialShield;
 import openfl.filters.ShaderFilter;
 import irr.shaders.GaussianBlurShader;
 import irr.ui.objects.TimeBalloon;
+import flixel.FlxObject;
+import flixel.group.FlxContainer;
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxSprite;
+import irr.ui.SuffState;
+import flixel.text.FlxText;
+import flixel.FlxCamera;
+import flixel.util.FlxTimer;
+import irr.ui.objects.SuffButton;
 
 class PlayState extends SuffState {
 	public var characterMap:Map<Int, Character> = [];
@@ -118,7 +127,7 @@ class PlayState extends SuffState {
 	public var stage:Stage;
 	public var timerActive:Bool = false;
 
-	override public function create() {
+	public override function create() {
 		RecordingUtil.checkIfRecording();
 
 		Paths.clearStoredMemory();

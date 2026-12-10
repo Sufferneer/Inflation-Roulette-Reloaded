@@ -2,6 +2,19 @@ package irr.states.extras;
 
 import irr.ui.objects.SuffIconButton;
 import flixel.addons.display.FlxGridOverlay;
+import irr.ui.SuffState;
+import flixel.FlxSprite;
+import flixel.FlxCamera;
+import flixel.text.FlxText;
+import flixel.FlxObject;
+import flixel.FlxG;
+import irr.backend.Paths;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.addons.display.FlxBackdrop;
+import irr.backend.ScreenSafeArea;
+import irr.backend.Controls;
+import flixel.math.FlxMath;
 
 class GalleryArtworkViewState extends SuffState {
 	var allowInput:Bool = false;

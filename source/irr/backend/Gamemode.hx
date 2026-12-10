@@ -2,6 +2,8 @@ package irr.backend;
 
 import irr.backend.typedefs.GamemodeData;
 import tjson.TJSON as Json;
+import flixel.util.FlxColor;
+import flixel.math.FlxMath;
 
 class Gamemode {
 	public var id:String = 'nameless';

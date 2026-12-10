@@ -5,6 +5,16 @@ import irr.states.easterEggStartups.*;
 #end
 import irr.states.WarningState;
 import irr.backend.AndroidUtil;
+import irr.ui.SuffState;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.ui.objects.SuffButton;
+import irr.backend.Language;
+import irr.backend.WindowUtil;
+import irr.backend.Paths;
+import flixel.FlxG;
+import flixel.addons.transition.FlxTransitionableState;
+import flixel.util.FlxTimer;
 
 class AndroidPermissionsState extends SuffState {
 	var askingForPermissions:Bool = true;
@@ -14,7 +24,8 @@ class AndroidPermissionsState extends SuffState {
 	var acceptButton:SuffButton;
 	var declineButton:SuffButton;
 	public static var deniedPermissions:Bool = false;
-	override function create() {
+
+	public override function create() {
 		super.create();
 
 		WindowUtil.setTitle(Language.getPhrase('androidPermissionsMenu.windowDisplay'));
@@ -59,7 +70,7 @@ class AndroidPermissionsState extends SuffState {
 		add(declineButton);
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (askingForPermissions == true && AndroidUtil.checkAllFilesPermission()) {

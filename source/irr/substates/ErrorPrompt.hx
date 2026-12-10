@@ -1,6 +1,12 @@
 package irr.substates;
 
 import irr.ui.objects.SuffBox;
+import irr.ui.SuffSubState;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import flixel.text.FlxText;
+import irr.backend.Language;
+import irr.ui.objects.SuffButton;
 
 class ErrorPrompt extends SuffSubState {
 	static final boxWidth:Int = 640;
@@ -39,7 +45,7 @@ class ErrorPrompt extends SuffSubState {
 		add(okButton);
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 	}
 }

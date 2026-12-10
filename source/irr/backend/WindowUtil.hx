@@ -2,6 +2,8 @@ package irr.backend;
 
 import openfl.system.Capabilities;
 import openfl.Lib;
+import flixel.math.FlxPoint;
+import flixel.FlxG;
 
 class WindowUtil {
 	public static var AVAILABLE_RESOLUTIONS:Array<Array<Int>> = [];

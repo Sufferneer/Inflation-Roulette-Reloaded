@@ -1,5 +1,9 @@
 package irr.ui.objects;
 
+import flixel.text.FlxText;
+import irr.backend.Paths;
+import irr.backend.Language;
+
 class BackgroundButton extends SuffButton {
 	var buttonText:FlxText;
 

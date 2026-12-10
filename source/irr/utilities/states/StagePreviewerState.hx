@@ -8,16 +8,10 @@ import irr.backend.typedefs.StageObjectData;
 import irr.objects.Stage;
 import irr.utilities.objects.CharacterDummy;
 import irr.ui.addons.SuffUIWidget;
-import flixel.util.FlxCollision;
 import irr.utilities.enums.StageEditorObjectType;
-import openfl.Lib;
 #if _ALLOW_UTILITIES
 import irr.backend.FileDialogHandler;
 #end
-import openfl.display.PNGEncoderOptions;
-import openfl.utils.ByteArray;
-import openfl.display.BitmapData;
-import irr.backend.Gameplay;
 import Main;
 
 class StagePreviewerState extends UtilitiesBaseMenuState {

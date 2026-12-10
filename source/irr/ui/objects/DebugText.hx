@@ -3,7 +3,11 @@ package irr.ui.objects;
 import openfl.text.TextField;
 import openfl.text.TextFormat;
 import Main;
-
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import irr.backend.Language;
+import irr.backend.Utilities;
+import flixel.FlxG;
 #if gl_stats
 import openfl.display._internal.stats.Context3DStats;
 import openfl.display._internal.stats.DrawCallContext;

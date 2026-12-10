@@ -1,5 +1,9 @@
 package irr.utilities.objects;
 
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+
 class CharacterDummy extends FlxSpriteGroup {
 	var dummy:FlxSprite;
 	var pointer:FlxSprite;

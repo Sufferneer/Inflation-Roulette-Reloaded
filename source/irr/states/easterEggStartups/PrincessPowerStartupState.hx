@@ -7,6 +7,20 @@ import irr.shaders.GaussianBlurShader;
 import openfl.filters.ShaderFilter;
 import irr.shaders.BloomShader;
 import flixel.addons.effects.FlxTrail;
+import flixel.FlxCamera;
+import irr.ui.SuffState;
+import flixel.FlxSprite;
+import flixel.addons.display.FlxBackdrop;
+import flixel.FlxG;
+import irr.backend.WindowUtil;
+import irr.backend.Preferences;
+import irr.backend.Paths;
+import flixel.math.FlxRect;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxTimer;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Controls;
+import flixel.tweens.FlxEase;
 
 class PrincessPowerStartupState extends SuffState {
 	var allowToSkip:Bool = false;
@@ -119,7 +133,7 @@ class PrincessPowerStartupState extends SuffState {
 	var startTf:Bool = false;
 	var tfFinished:Bool = false;
 	var spawnSparkleTick:Float = 0;
-	var spawnShadowTick:Float = 0;
+	// var spawnShadowTick:Float = 0;
 
 	function skipIntro() {
 		if (!allowToSkip)

@@ -60,7 +60,7 @@ class AchievementToast extends FlxSpriteGroup {
 			ease: FlxEase.backOut,
 			onStart: function(_) {
 				SuffState.playUISound(Paths.getSound('ui/achievements/achievement' + Achievements
-				.achievementsList.get(id).tier), 0.75);
+				.list.get(id).tier), 0.75);
 			}
 		});
 		new FlxTimer().start(0.75, function(_) {
@@ -73,7 +73,7 @@ class AchievementToast extends FlxSpriteGroup {
 				'scale.y': 0.75}, 0.25 + 1 / 6, {
 				ease: FlxEase.expoIn,
 				onComplete: function(_) {
-					instance.text.color = Constants.ACHIEVEMENT_TIER_COLORS.get(Achievements.achievementsList.get(id).tier);
+					instance.text.color = Constants.ACHIEVEMENT_TIER_COLORS.get(Achievements.list.get(id).tier);
 					FlxTween.tween(instance.text, {'scale.x': 1.05, 'scale.y': 1.05}, 0.05, {
 						ease: FlxEase.quintOut,
 						onComplete: function(_) {

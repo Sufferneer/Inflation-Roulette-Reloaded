@@ -3,6 +3,19 @@ package irr.substates;
 import irr.ui.objects.SuffIconButton;
 import flixel.group.FlxSpriteContainer;
 import irr.ui.objects.SuffScrollBar;
+import irr.ui.SuffSubState;
+import flixel.FlxSprite;
+import irr.ui.objects.SuffButton;
+import irr.backend.Language;
+import irr.backend.Paths;
+import irr.backend.WindowUtil;
+import flixel.FlxG;
+import flixel.math.FlxMath;
+import flixel.text.FlxText;
+import irr.backend.Preferences;
+import flixel.input.keyboard.FlxKey;
+import irr.backend.Utilities;
+import irr.backend.Controls;
 
 class ControlsOptionsSubState extends SuffSubState {
 	var bg:FlxSprite;

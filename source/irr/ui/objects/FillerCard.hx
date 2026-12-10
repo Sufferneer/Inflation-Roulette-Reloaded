@@ -2,6 +2,12 @@ package irr.ui.objects;
 
 import tjson.TJSON as Json;
 import irr.backend.Filler;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.backend.Constants;
+import irr.backend.Paths;
+import irr.backend.Utilities;
+import irr.backend.Language;
 
 class FillerCard extends SuffButton {
 	public var filler:Filler;

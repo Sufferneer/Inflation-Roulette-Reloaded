@@ -6,6 +6,11 @@ import irr.ui.objects.SuffIconButton;
 import irr.objects.particles.Liquid;
 import irr.backend.Gameplay;
 import irr.backend.Filler;
+import irr.ui.SuffState;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import irr.backend.Controls;
+import flixel.math.FlxPoint;
 
 class LiquidTestState extends SuffState {
 	var exiting:Bool = false;
@@ -14,7 +19,7 @@ class LiquidTestState extends SuffState {
 	var floor:FlxSprite;
 	var character:Character;
 
-	override function create() {
+	public override function create() {
 		super.create();
 
 		Gameplay.currentFiller = new Filler('berry');
@@ -41,7 +46,7 @@ class LiquidTestState extends SuffState {
 		SuffState.switchState(new MainMenuState());
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (Controls.justPressed('exit')) {

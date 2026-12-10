@@ -2,6 +2,11 @@ package irr.ui.objects;
 
 import flixel.math.FlxPoint;
 import flixel.math.FlxRect;
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
+import flixel.math.FlxMath;
+import flixel.util.helpers.FlxBounds;
 
 class SuffBar extends FlxSpriteGroup {
 	public var bg:FlxSprite;
@@ -9,7 +14,7 @@ class SuffBar extends FlxSpriteGroup {
 	public var dividends:FlxSpriteGroup;
 	public var valueFunction:Void->Float = function() return 0;
 	public var percent(default, set):Float = 0;
-	public var bounds:Dynamic = {min: 0, max: 1};
+	public var bounds:FlxBounds<Float> = new FlxBounds<Float>(0.0, 1.0);
 	public var segments(default, set):Int = 0;
 	public var bgColor(default, set):FlxColor;
 	public var fillColor(default, set):FlxColor;
@@ -49,7 +54,7 @@ class SuffBar extends FlxSpriteGroup {
 		this.segments = segments;
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		var value:Null<Float> = FlxMath.remapToRange(FlxMath.bound(valueFunction(), bounds.min, bounds.max), bounds.min, bounds.max, 0, 100);
 		percent = (value != null ? value : 0);
 		super.update(elapsed);

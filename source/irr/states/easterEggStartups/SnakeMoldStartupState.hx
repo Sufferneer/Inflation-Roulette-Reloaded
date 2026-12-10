@@ -2,9 +2,21 @@ package irr.states.easterEggStartups;
 
 import flixel.group.FlxSpriteContainer;
 import irr.backend.Controls;
+import flixel.group.FlxContainer;
+import flixel.text.FlxText;
+import irr.ui.SuffState;
+import irr.backend.WindowUtil;
+import flixel.FlxSprite;
+import flixel.sound.FlxSound;
+import flixel.util.FlxTimer;
+import irr.backend.Paths;
+import flixel.FlxG;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.addons.transition.FlxTransitionableState;
 
 class SnakeMoldStartupState extends SuffState {
-	public override function create() {
+	override public function create() {
 		super.create();
 
 		WindowUtil.setTitle('我要食魚翅');
@@ -213,7 +225,7 @@ class SnakeMoldStartupState extends SuffState {
 		});
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (!loadedObjects)

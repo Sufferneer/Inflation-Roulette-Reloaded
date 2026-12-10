@@ -10,6 +10,25 @@ import tjson.TJSON as Json;
 import irr.substates.GenericPrompt;
 import irr.ui.objects.SuffScrollBar;
 import Main;
+import flixel.group.FlxSpriteGroup;
+import irr.ui.SuffState;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import flixel.util.FlxColor;
+import flixel.math.FlxPoint;
+import flixel.FlxG;
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import irr.backend.Utilities;
+import irr.backend.Language;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.ScreenSafeArea;
+import flixel.math.FlxMath;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import irr.backend.WindowUtil;
+import irr.backend.Constants;
+import irr.backend.Controls;
 
 class LanguageSelectState extends SuffState {
 	public static var initialized:Bool = false;

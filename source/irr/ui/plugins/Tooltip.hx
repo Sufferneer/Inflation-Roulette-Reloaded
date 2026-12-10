@@ -2,6 +2,15 @@ package irr.ui.plugins;
 
 import flixel.graphics.FlxGraphic;
 import Main;
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import flixel.math.FlxPoint;
+import irr.backend.Paths;
+import irr.backend.Utilities;
+import irr.backend.Preferences;
+import flixel.FlxG;
+import flixel.math.FlxMath;
 
 class Tooltip extends FlxSpriteGroup {
 	public static var instance:Null<Tooltip> = null;
@@ -77,7 +86,7 @@ class Tooltip extends FlxSpriteGroup {
 		return value;
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		if (instance == null) {
 			return;
 		}

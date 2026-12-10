@@ -3,6 +3,14 @@ package irr.ui.objects;
 import openfl.geom.Rectangle;
 import flixel.graphics.FlxGraphic;
 import flixel.addons.ui.FlxUI9SliceSprite;
+import flixel.group.FlxSpriteGroup;
+import flixel.util.FlxColor;
+import irr.backend.Paths;
+import flixel.text.FlxText;
+import flixel.FlxSprite;
+import flixel.tweens.FlxTween;
+import flixel.FlxG;
+import irr.ui.plugins.Tooltip;
 
 /**
  * Custon button object used in UIs.
@@ -56,9 +64,9 @@ class SuffButton extends FlxSpriteGroup {
 	var btnBGColorTween:FlxTween;
 	var btnOutlineColorTween:FlxTween;
 	var btnTextColorTween:FlxTween;
-	var btnScaleTweens:Array<FlxTween> = [];
+	// var btnScaleTweens:Array<FlxTween> = [];
 
-	static final iconPadding:Int = 0;
+	// static final iconPadding:Int = 0;
 	static final bgScale:Int = 2;
 
 	/**

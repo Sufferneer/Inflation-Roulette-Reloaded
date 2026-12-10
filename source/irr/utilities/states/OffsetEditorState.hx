@@ -4,13 +4,22 @@ import irr.ui.objects.SuffMarker;
 import irr.ui.objects.SuffSlider;
 import irr.objects.Character;
 import irr.ui.objects.SuffIconButton;
-import openfl.utils.ByteArray;
-import openfl.display.PNGEncoderOptions;
-import openfl.display.BitmapData;
-import openfl.display.BitmapData.BitmapData.fromFile;
 import irr.backend.FileDialogHandler;
 import irr.backend.typedefs.CharacterOffsetsData;
 import irr.substates.ChoicePrompt;
+import flixel.group.FlxContainer;
+import flixel.text.FlxText;
+import irr.ui.objects.SuffButton;
+import flixel.math.FlxPoint;
+import flixel.FlxObject;
+import flixel.FlxCamera;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import irr.ui.SuffState;
+import irr.backend.Controls;
+
 using StringTools;
 
 class OffsetEditorState extends UtilitiesBaseMenuState {
@@ -220,7 +229,7 @@ class OffsetEditorState extends UtilitiesBaseMenuState {
 		return markers.get(type);
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		var stepSize:Int = 1;
 		if (FlxG.keys.anyPressed([SHIFT, CONTROL])) stepSize = 10;
 		if (Controls.justPressed('left')) {

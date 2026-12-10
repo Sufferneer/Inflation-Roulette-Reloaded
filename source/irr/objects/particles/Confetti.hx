@@ -1,6 +1,8 @@
 package irr.objects.particles;
 
 import flixel.effects.particles.FlxParticle;
+import flixel.FlxG;
+import flixel.math.FlxMath;
 
 class Confetti extends FlxParticle {
 	var _swaySpeed:Float = 3;

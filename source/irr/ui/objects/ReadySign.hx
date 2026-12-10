@@ -1,6 +1,12 @@
 package irr.ui.objects;
 
 import irr.shaders.OutlineShader;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.FlxG;
+import irr.backend.Preferences;
+import flixel.math.FlxPoint;
+import flixel.math.FlxMath;
 
 class ReadySign extends SuffButton {
 	var sign:FlxSprite;

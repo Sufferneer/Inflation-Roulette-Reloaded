@@ -1,6 +1,10 @@
 package irr.objects.particles;
 
 import irr.states.PlayState;
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
+import irr.backend.Paths;
+import flixel.FlxG;
 
 class Swirl extends FlxSprite {
 	public function new(x:Float = 0, y:Float = 0, color:FlxColor = 0xFFFFFFFF, alpha:Float = 0.5) {

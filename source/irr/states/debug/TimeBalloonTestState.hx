@@ -2,6 +2,9 @@ package irr.states.debug;
 
 import irr.ui.objects.SuffIconButton;
 import irr.ui.objects.TimeBalloon;
+import irr.ui.SuffState;
+import flixel.FlxG;
+import irr.backend.Controls;
 
 class TimeBalloonTestState extends SuffState {
 	var exiting:Bool = false;

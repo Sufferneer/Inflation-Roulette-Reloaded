@@ -9,6 +9,25 @@ import irr.backend.ScoringUtil;
 import irr.backend.enums.SuffTransitionStyle;
 import irr.backend.typedefs.CharacterResultsData;
 import tjson.TJSON as Json;
+import irr.ui.SuffState;
+import flixel.group.FlxSpriteGroup;
+import flixel.group.FlxContainer;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import flixel.addons.display.FlxBackdrop;
+import irr.backend.Paths;
+import irr.backend.Achievements;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import flixel.tweens.FlxTween;
+import flixel.FlxG;
+import irr.backend.Constants;
+import irr.backend.Utilities;
+import flixel.tweens.FlxEase;
+import flixel.util.FlxTimer;
+import irr.backend.Preferences;
+
+using StringTools;
 
 class ResultsState extends SuffState {
 	var barGroup:FlxSpriteGroup;

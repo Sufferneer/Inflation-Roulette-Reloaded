@@ -1,6 +1,14 @@
 package irr.ui.objects;
 
 import irr.backend.enums.SuffSliderScaling;
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.backend.Paths;
+import irr.backend.Utilities;
+import flixel.FlxG;
+import flixel.math.FlxMath;
+import irr.ui.plugins.Tooltip;
 
 class SuffSlider extends FlxSpriteGroup {
 	public var currentValue:Float;
@@ -91,7 +99,7 @@ class SuffSlider extends FlxSpriteGroup {
 		var leActualValue = Utilities.lerp(range[0], range[1], leActualPercent, scaling == LOGARITHMIC ? 2 : 1);
 		var leStep = step;
 		var leSnappedValue = Math.round(leActualValue / leStep) * leStep;
-		var leSnappedPercent = Utilities.invLerp(range[0], range[1], leSnappedValue);
+		// var leSnappedPercent = Utilities.invLerp(range[0], range[1], leSnappedValue);
 		parent.x = this.x + parentActualX;
 
 		if (onScrollCallback != null) {
@@ -110,7 +118,7 @@ class SuffSlider extends FlxSpriteGroup {
 		snapSlider();
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 		if (pressed) {
 			updateSlider();

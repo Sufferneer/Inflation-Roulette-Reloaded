@@ -2,6 +2,13 @@ package irr.ui.objects;
 
 import irr.backend.typedefs.GalleryEnvelopeData;
 import tjson.TJSON as Json;
+import flixel.FlxSprite;
+import flixel.math.FlxPoint;
+import flixel.text.FlxText;
+import irr.backend.Paths;
+import flixel.util.FlxColor;
+import irr.backend.Language;
+import flixel.math.FlxMath;
 
 class GalleryEnvelope extends SuffButton {
 	var base:FlxSprite;

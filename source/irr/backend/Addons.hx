@@ -2,9 +2,10 @@ package irr.backend;
 
 import irr.backend.typedefs.AddonMetadata;
 import tjson.TJSON as Json;
-import tjson.TJSON.TJSON.parse;
-import openfl.utils.Assets;
-import lime.utils.Bytes;
+import sys.FileSystem;
+import sys.io.File;
+
+using StringTools;
 
 class Addons {
 	public static var globalAddons:Array<String> = [];
@@ -44,7 +45,7 @@ class Addons {
 		return list;
 	}
 
-	public static function getAddonMetadata(?folder:String = null):AddonMetadata {
+	public static function getAddonMetadata(?folder:String = null):Null<AddonMetadata> {
 		#if _ALLOW_ADDONS
 		var path = Paths.getPathInAddons(folder + '/metadata.json');
 		if (!FileSystem.exists(path))

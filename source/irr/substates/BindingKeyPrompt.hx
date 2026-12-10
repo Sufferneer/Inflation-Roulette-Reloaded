@@ -1,5 +1,18 @@
 package irr.substates;
 
+import irr.ui.SuffSubState;
+import flixel.text.FlxText;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import irr.backend.Language;
+import irr.ui.objects.SuffButton;
+import irr.backend.Utilities;
+import flixel.input.keyboard.FlxKey;
+import irr.ui.SuffState;
+import irr.backend.Controls;
+
 class BindingKeyPrompt extends SuffSubState {
 	var title:FlxText;
 	var subtitle:FlxText;
@@ -115,7 +128,7 @@ class BindingKeyPrompt extends SuffSubState {
 		SuffState.playUISound(Paths.getSound('ui/type_1'));
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (bindingKey) {

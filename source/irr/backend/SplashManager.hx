@@ -4,6 +4,7 @@ import irr.backend.lunarDate.LunarDate;
 import irr.backend.typedefs.SplashCollectionData;
 import irr.backend.typedefs.SplashGroupData;
 import tjson.TJSON as Json;
+import flixel.util.FlxColor;
 
 class SplashManager {
 	public static var activeSplashes:Array<String> = [];

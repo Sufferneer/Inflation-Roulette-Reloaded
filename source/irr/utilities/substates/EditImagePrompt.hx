@@ -11,6 +11,14 @@ import openfl.geom.Rectangle;
 import openfl.geom.Point;
 import irr.utilities.states.AnimationEditorState;
 import Main;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import flixel.math.FlxPoint;
+import flixel.FlxG;
+import irr.ui.objects.SuffButton;
+import irr.backend.Language;
+import irr.ui.SuffState;
+import irr.backend.Controls;
 
 class EditImagePrompt extends UtilitiesBaseMenuSubState {
 	var sprite:FlxSprite;
@@ -112,7 +120,7 @@ class EditImagePrompt extends UtilitiesBaseMenuSubState {
 
 	var isGrabbingSprite:Bool = false;
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		var stepSize:Int = 1;
 		if (FlxG.keys.anyPressed([SHIFT, CONTROL])) stepSize = 10;
 		if (Controls.justPressed('left')) {

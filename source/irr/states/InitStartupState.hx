@@ -7,6 +7,10 @@ import irr.states.easterEggStartups.*;
 import irr.backend.AndroidUtil;
 import irr.states.AndroidPermissionsState;
 import irr.states.StartupState;
+import irr.ui.SuffState;
+import flixel.addons.transition.FlxTransitionableState;
+import flixel.util.FlxTimer;
+import flixel.FlxG;
 #end
 
 class InitStartupState extends SuffState {
@@ -56,11 +60,5 @@ class InitStartupState extends SuffState {
 					SuffState.switchState(new StartupState());
 			}
 		});
-	}
-
-	override function update(elapsed:Float) {
-		super.update(elapsed);
-
-		// CursorHandler.cursorVisible = false;
 	}
 }

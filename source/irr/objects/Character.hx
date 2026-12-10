@@ -17,6 +17,8 @@ import irr.backend.typedefs.CharacterBoxData;
 import flixel.util.FlxSpriteUtil;
 import irr.objects.particles.HoseboundChain;
 import irr.backend.typedefs.CharacterHitboxData;
+import flixel.math.FlxRect;
+import flixel.FlxSprite;
 
 class Character extends FlxSprite {
 	// Metadata //

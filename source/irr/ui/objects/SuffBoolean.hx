@@ -1,5 +1,8 @@
 package irr.ui.objects;
 
+import flixel.FlxSprite;
+import irr.backend.Paths;
+
 class SuffBoolean extends SuffButton {
 	public var currentValue(default, set):Bool;
 	public var onChangeCallback:Bool->Void;

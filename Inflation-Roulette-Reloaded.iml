@@ -38,7 +38,7 @@
     <orderEntry type="library" name="9,5,2" level="project" />
     <orderEntry type="library" name="lime" level="project" />
     <orderEntry type="library" name="2,1,1" level="project" />
-    <orderEntry type="library" name="openfwl" level="project" />
+    <orderEntry type="library" name="openfl" level="project" />
     <orderEntry type="library" name="source" level="project" />
     <orderEntry type="library" name="tjon" level="project" />
     <orderEntry type="module-library">

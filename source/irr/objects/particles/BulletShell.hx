@@ -1,6 +1,12 @@
 package irr.objects.particles;
 import irr.backend.Gameplay;
 import irr.states.PlayState;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.FlxG;
+import irr.backend.Preferences;
+import irr.ui.SuffState;
+import flixel.tweens.FlxTween;
 
 class BulletShell extends FlxSprite {
 	var floorY:Float = 690;

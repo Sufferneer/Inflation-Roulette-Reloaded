@@ -1,5 +1,9 @@
 package irr.objects.particles;
 import flixel.graphics.FlxGraphic;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.FlxG;
+import flixel.math.FlxMath;
 
 class Scrap extends FlxSprite {
 	var _swaySpeed:Float = 3;

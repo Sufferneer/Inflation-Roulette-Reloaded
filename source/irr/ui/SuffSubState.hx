@@ -1,6 +1,8 @@
 package irr.ui;
 
 import flixel.FlxSubState;
+import flixel.FlxG;
+import irr.ui.plugins.Tooltip;
 
 class SuffSubState extends FlxSubState {
 	public function new() {

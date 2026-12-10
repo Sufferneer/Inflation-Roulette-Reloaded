@@ -9,6 +9,19 @@ import irr.objects.particleEmitters.ScrapEmitter;
 import irr.substates.GalleryArtworkSubState;
 import flixel.graphics.FlxGraphic;
 import irr.backend.Gameplay;
+import irr.ui.SuffState;
+import flixel.FlxSprite;
+import flixel.addons.display.FlxBackdrop;
+import flixel.text.FlxText;
+import irr.backend.Paths;
+import flixel.util.FlxColor;
+import flixel.FlxG;
+import irr.backend.Utilities;
+import flixel.tweens.FlxEase;
+import irr.backend.Language;
+import flixel.tweens.FlxTween;
+import irr.backend.WindowUtil;
+import irr.backend.ScreenSafeArea;
 
 class GalleryEntryState extends SuffState {
 	var allowInput:Bool = false;

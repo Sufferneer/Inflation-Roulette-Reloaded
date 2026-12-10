@@ -3,6 +3,9 @@ package irr.ui.addons;
 import flixel.addons.ui.FlxUIList.STACK_HORIZONTAL;
 import flixel.addons.ui.FlxUITypedButton;
 import flixel.addons.ui.FlxUINumericStepper;
+import irr.backend.Paths;
+import flixel.text.FlxText;
+import flixel.FlxSprite;
 
 class SuffUINumericStepper extends FlxUINumericStepper {
 	public function new(X:Float = 0, Y:Float = 0, StepSize:Float = 1, DefaultValue:Float = 0, Min:Float = -999, Max:Float = 999, Decimals:Int = 0, Size:Int = 16, Stack:Int = STACK_HORIZONTAL, ?TextField:FlxText, ?ButtonPlus:FlxUITypedButton<FlxSprite>, ?ButtonMinus:FlxUITypedButton<FlxSprite>, IsPercent:Bool = false) {

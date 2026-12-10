@@ -1,6 +1,14 @@
 package irr.objects.particles;
 
 import irr.states.PlayState;
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.backend.Paths;
+import irr.backend.Constants;
+import irr.backend.Language;
+import flixel.tweens.FlxTween;
+import flixel.FlxG;
 
 class PlayerIndicator extends FlxSpriteGroup {
 	var arrow:FlxSprite;

@@ -1,12 +1,15 @@
 package irr.states.debug;
 
 import irr.ui.objects.SuffIconButton;
+import irr.ui.SuffState;
+import flixel.FlxG;
+import irr.backend.Controls;
 
 class TemplateState extends SuffState {
 	var exiting:Bool = false;
 	var exitButton:SuffIconButton;
 
-	override function create() {
+	public override function create() {
 		super.create();
 
 		exitButton = new SuffIconButton(20, 20, 'buttons/exit', null, 2);
@@ -24,7 +27,7 @@ class TemplateState extends SuffState {
 		SuffState.switchState(new MainMenuState());
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (Controls.justPressed('exit')) {

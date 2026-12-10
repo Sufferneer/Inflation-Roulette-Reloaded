@@ -7,6 +7,14 @@ import irr.ui.addons.SuffUIButton;
 import haxe.Json;
 import irr.utilities.states.CharacterCreatorState;
 import irr.substates.ErrorPrompt;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import flixel.text.FlxText;
+import irr.backend.Language;
+import flixel.util.FlxSave;
+import irr.backend.Utilities;
+import sys.FileSystem;
+import irr.ui.SuffState;
 
 class NewSpriteProjectPrompt extends UtilitiesBaseMenuSubState {
 	var exitButton:SuffIconButton;
@@ -134,7 +142,7 @@ class NewSpriteProjectPrompt extends UtilitiesBaseMenuSubState {
 		}
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 	}
 }

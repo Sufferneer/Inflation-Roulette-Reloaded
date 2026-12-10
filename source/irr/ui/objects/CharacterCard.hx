@@ -1,6 +1,12 @@
 package irr.ui.objects;
 
 import irr.backend.typedefs.CharacterData;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.backend.Constants;
+import irr.backend.Paths;
+import irr.backend.Utilities;
+import irr.backend.Language;
 
 typedef SimpleCharacterData = {
 	id:String,

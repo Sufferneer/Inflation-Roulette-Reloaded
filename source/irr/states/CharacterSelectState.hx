@@ -22,6 +22,28 @@ import irr.shaders.DissolveShader;
 import irr.ui.objects.StageCard;
 import irr.ui.objects.FillerCard;
 import irr.backend.Filler;
+import flixel.group.FlxContainer;
+import flixel.group.FlxSpriteGroup;
+import flixel.text.FlxText;
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
+import irr.ui.SuffState;
+import flixel.FlxG;
+import irr.ui.objects.SuffButton;
+import irr.backend.Language;
+import irr.backend.WindowUtil;
+import irr.backend.Paths;
+import irr.backend.Utilities;
+import irr.backend.Constants;
+import flixel.util.FlxSave;
+import flixel.math.FlxMath;
+import irr.backend.ScreenSafeArea;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import irr.backend.Controls;
+import flixel.util.FlxTimer;
+import irr.backend.Preferences;
+import irr.backend.Achievements;
 
 class CharacterSelectState extends SuffState {
 	var curPlayer:Int = 0;

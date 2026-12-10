@@ -4,10 +4,7 @@ import flixel.system.FlxAssets;
 import tjson.TJSON as Json;
 import haxe.DynamicAccess;
 import sys.FileSystem;
-using StringTools;
-using StringTools;
-using StringTools;
-
+import sys.io.File;
 using StringTools;
 
 enum LanguageFormat {

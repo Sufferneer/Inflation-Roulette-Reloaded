@@ -19,6 +19,11 @@ import openfl.utils.Assets;
 import irr.backend.VersionUtil;
 import irr.backend.RecordingUtil;
 import Main;
+import flixel.input.keyboard.FlxKey;
+import flixel.FlxG;
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import flixel.addons.transition.FlxTransitionableState;
 #end
 
 #if linux
@@ -27,6 +32,8 @@ import openfl.display.Bitmap;
 import openfl.display.BitmapData;
 import openfl.display.Sprite;
 #end
+
+using StringTools;
 
 class Main extends Sprite {
 	var game = {

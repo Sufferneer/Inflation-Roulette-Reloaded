@@ -4,6 +4,16 @@ import irr.states.extras.GalleryMainMenuState;
 import irr.states.extras.JukeboxState;
 import irr.ui.objects.SuffIconButton;
 import irr.ui.objects.BackgroundButton;
+import irr.ui.SuffSubState;
+import irr.backend.Language;
+import irr.backend.WindowUtil;
+import flixel.FlxSprite;
+import flixel.tweens.FlxTween;
+import flixel.FlxG;
+import flixel.text.FlxText;
+import flixel.tweens.FlxEase;
+import irr.backend.ScreenSafeArea;
+import irr.backend.Controls;
 
 class SocialsSubState extends SuffSubState {
 	var exitButton:SuffIconButton;

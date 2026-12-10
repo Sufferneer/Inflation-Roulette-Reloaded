@@ -4,12 +4,24 @@ import irr.backend.Addons;
 import irr.backend.typedefs.AddonMetadata;
 import irr.states.MainMenuState;
 import irr.ui.objects.AddonMenuItem;
-import irr.ui.objects.GitHubButton;
 import irr.ui.objects.SuffIconButton;
-import tjson.TJSON as Json;
 import irr.ui.objects.SuffScrollBar;
-import irr.backend.Gameplay;
-import haxe.io.Path;
+import flixel.group.FlxSpriteGroup;
+import irr.ui.SuffState;
+import flixel.addons.display.FlxBackdrop;
+import flixel.FlxSprite;
+import irr.backend.Language;
+import irr.backend.WindowUtil;
+import flixel.FlxG;
+import irr.backend.Paths;
+import irr.backend.ScreenSafeArea;
+import flixel.text.FlxText;
+import flixel.math.FlxMath;
+import sys.FileSystem;
+import flixel.tweens.FlxTween;
+import irr.backend.Controls;
+
+using StringTools;
 
 class AddonsMenuState extends SuffState {
 	var bg:FlxSprite;
@@ -255,15 +267,15 @@ class AddonsMenuState extends SuffState {
 		modBannerVignette.y = modBanner.y;
 	}
 
-	var modItemsScroll:Float = 0;
-	var modItemsScrollLerped:Float = 0;
+	// var modItemsScroll:Float = 0;
+	// var modItemsScrollLerped:Float = 0;
 
-	var modMetadataItemsScroll:Float = 0;
-	var modMetadataItemsScrollLerped:Float = 0;
+	// var modMetadataItemsScroll:Float = 0;
+	// var modMetadataItemsScrollLerped:Float = 0;
 
-	static final scrollLerpFactor:Float = 10;
+	// static final scrollLerpFactor:Float = 10;
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (Controls.justPressed('exit')) {

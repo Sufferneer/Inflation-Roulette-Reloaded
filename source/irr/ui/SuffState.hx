@@ -8,6 +8,11 @@ import openfl.media.Sound;
 import openfl.filters.ShaderFilter;
 import irr.shaders.GrayscaleShader;
 import Main;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Paths;
+import flixel.FlxG;
+import flixel.sound.FlxSound;
+import irr.backend.Preferences;
 
 class SuffState extends FlxUIState {
 	public static var currentMusicId:String = '';
@@ -120,7 +125,7 @@ class SuffState extends FlxUIState {
 		}
 	}
 
-	// Custom made Trans in
+	// Custom-made Trans in
 	public static function startTransition(nextState:FlxState = null) {
 		if (nextState == null) {
 			nextState = FlxG.state;

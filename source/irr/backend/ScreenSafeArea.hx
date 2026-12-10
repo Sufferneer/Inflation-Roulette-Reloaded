@@ -1,5 +1,7 @@
 package irr.backend;
 
+import flixel.FlxG;
+
 class ScreenSafeArea {
 	public static var X:Int = 0;
 	public static var Y:Int = 0;

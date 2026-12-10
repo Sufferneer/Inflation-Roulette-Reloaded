@@ -11,6 +11,12 @@ import openfl.utils.Assets as OpenFlAssets;
 import openfl.system.System;
 import tjson.TJSON as Json;
 import flixel.addons.display.FlxRuntimeShader;
+import flixel.FlxG;
+import sys.FileSystem;
+import sys.io.File;
+import openfl.utils.AssetType;
+
+using StringTools;
 
 /**
  * List of functions for getting assets.

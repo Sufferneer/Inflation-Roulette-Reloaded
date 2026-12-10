@@ -5,6 +5,15 @@ import flixel.graphics.FlxGraphic;
 import flixel.util.FlxGradient;
 import irr.states.CharacterSelectState;
 import irr.shaders.DissolveShader;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import irr.backend.Constants;
+import flixel.util.FlxColor;
+import irr.backend.Utilities;
+import irr.backend.Preferences;
+import irr.backend.Paths;
+import flixel.tweens.FlxTween;
+import flixel.math.FlxRect;
 
 class CharacterBanner extends SuffButton {
 	public var designatedPlayer:String = '';

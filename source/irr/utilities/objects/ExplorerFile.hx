@@ -1,6 +1,10 @@
 package irr.utilities.objects;
 
 import irr.utilities.enums.ExplorerFileFileType;
+import irr.ui.objects.SuffButton;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.backend.Paths;
 
 class ExplorerFile extends SuffButton {
 	public static final size:Int = 112;

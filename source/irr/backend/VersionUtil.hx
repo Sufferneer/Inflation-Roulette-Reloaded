@@ -1,10 +1,12 @@
 package irr.backend;
 
+import flixel.FlxG;
+
 class VersionUtil {
 	public static final platformFormattedNames:Map<String, String> = [
 		'windows' => 'Windows',
 		'linux' => 'Linux',
-		'macos' => 'macOS',
+		'mac' => 'macOS',
 		'android' => 'Android',
 		'ios' => 'iOS',
 		'html5' => 'HTML5',
@@ -17,7 +19,7 @@ class VersionUtil {
 		#elseif linux
 		return 'LINUX';
 		#elseif mac
-		return 'MACOS';
+		return 'MAC';
 		#elseif android
 		return 'ANDROID';
 		#elseif ios

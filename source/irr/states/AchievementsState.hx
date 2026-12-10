@@ -75,8 +75,8 @@ class AchievementsState extends SuffState {
 
 		add(shelves);
 		var num:Int = 0;
-		for (id in Achievements.achievementIDs) {
-			var data:AchievementData = Achievements.achievementsList.get(id);
+		for (id in Achievements.IDs) {
+			var data:AchievementData = Achievements.list.get(id);
 			var locked:Bool = Achievements.isLocked(id);
 
 			var shelf:FlxSprite = new FlxSprite();
@@ -101,7 +101,7 @@ class AchievementsState extends SuffState {
 				});
 			};
 			plaque.onClick = function() {
-				changeAchievementText(data, Achievements.curProgress.get(id));
+				changeAchievementText(data, Achievements.progress.get(id));
 				castSpotlight(plaque);
 				curSelected = num;
 			};
@@ -212,7 +212,7 @@ class AchievementsState extends SuffState {
 	}
 
 	public function lockPlaque(id:String) {
-		var plaque = plaques.members[Achievements.achievementIDs.indexOf(id)];
+		var plaque = plaques.members[Achievements.IDs.indexOf(id)];
 		plaque.locked = true;
 	}
 

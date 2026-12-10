@@ -8,6 +8,14 @@ import irr.backend.typedefs.StageObjectData;
 import irr.backend.typedefs.AnimationData;
 import irr.backend.Gameplay;
 import irr.backend.StageRules;
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import flixel.util.FlxColor;
+import flixel.util.FlxTimer;
+
+using StringTools;
 
 class Stage extends FlxBasic {
 	private var game(get, never):PlayState;

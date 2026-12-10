@@ -78,14 +78,14 @@ class Preferences {
 		'debug5' => [N, FlxKey.NONE]
 	];
 
-	public static final manuallyProcessedKeys = ['keybinds'];
+	public static final skipSavePrefsKeys = ['keybinds'];
 
 	public static function savePrefs() {
 		var save:FlxSave = new FlxSave();
 		save.bind('preferences', Utilities.getSavePath());
 		save.mergeData(defaultData, true);
 		for (key in Reflect.fields(data)) {
-			if (manuallyProcessedKeys.contains(key)) continue;
+			if (skipSavePrefsKeys.contains(key)) continue;
 			if (Reflect.getProperty(save.data, key) == null)
 				Reflect.setField(save.data, key, Reflect.field(defaultData, key));
 			else
@@ -101,6 +101,26 @@ class Preferences {
 		trace("Preferences saved!");
 	}
 
+	public static function resetPrefs() {
+		var save:FlxSave = new FlxSave();
+		save.bind('preferences', Utilities.getSavePath());
+		save.mergeData(defaultData, true);
+		for (key in Reflect.fields(data)) {
+			if (skipSavePrefsKeys.contains(key)) continue;
+			Reflect.setField(save.data, key, Reflect.field(defaultData, key));
+		}
+		save.flush();
+
+		trace("Preferences reset!");
+	}
+
+	public static function resetKeybinds() {
+		var save:FlxSave = new FlxSave();
+		save.bind('controlsV2', Utilities.getSavePath());
+		save.data.keybinds = defaultKeybinds;
+		save.flush();
+	}
+
 	/**
 	 * Loads the player's game settings from the save directory to the game.
 	 */
@@ -114,12 +134,12 @@ class Preferences {
 		save.bind('preferences', Utilities.getSavePath());
 		if (save?.data != null) {
 			for (key in Reflect.fields(data)) {
-				if (manuallyProcessedKeys.contains(key) || !Reflect.hasField(save.data, key)) continue;
+				if (skipSavePrefsKeys.contains(key) || !Reflect.hasField(save.data, key)) continue;
 				Reflect.setField(data, key, Reflect.field(save.data, key));
 			}
 		} else {
 			for (key in Reflect.fields(data)) {
-				if (manuallyProcessedKeys.contains(key)) continue;
+				if (skipSavePrefsKeys.contains(key)) continue;
 				Reflect.setField(data, key, Reflect.field(defaultData, key));
 			}
 		}
@@ -128,10 +148,10 @@ class Preferences {
 		if (WindowUtil.resolutionIndexOf(data.resolution) == -1)
 			data.resolution = [0, 0];
 		if (data.resolution[0] == 0 || data.resolution[1] == 0) {
-			var usedResStr:Array<Int> = WindowUtil.AVAILABLE_RESOLUTIONS[Std.int(WindowUtil.AVAILABLE_RESOLUTIONS.length / 2)];
+			var usedResStr:Array<Int> = WindowUtil.AVAILABLE_RESOLUTIONS[Std.int((WindowUtil.AVAILABLE_RESOLUTIONS.length - 1) * (2 / 3))];
 			data.resolution = usedResStr;
 		}
-		
+
 		var save:FlxSave = new FlxSave();
 		save.bind('controlsV2', Utilities.getSavePath());
 		if (save?.data?.keybinds != null) {

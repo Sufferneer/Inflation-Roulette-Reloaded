@@ -20,6 +20,19 @@ import irr.backend.typedefs.CharacterOffsetsData;
 import irr.backend.typedefs.CharacterHitboxData;
 import irr.backend.typedefs.CharacterBoxData;
 import irr.backend.typedefs.CharacterResultsData;
+import flixel.text.FlxText;
+import flixel.FlxSprite;
+import irr.backend.Utilities;
+import flixel.FlxG;
+import irr.backend.Language;
+import irr.backend.Paths;
+import sys.FileSystem;
+import flixel.util.FlxTimer;
+import sys.io.File;
+import irr.backend.Preferences;
+import irr.backend.Achievements;
+
+using StringTools;
 
 class ExportingProjectPrompt extends UtilitiesBaseMenuSubState {
 	var exportingText:FlxText;

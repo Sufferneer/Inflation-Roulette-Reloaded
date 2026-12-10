@@ -3,6 +3,8 @@ package irr.ui.objects;
 import irr.backend.typedefs.AchievementData;
 import irr.ui.objects.AchievementIcon;
 import irr.objects.particles.Sparkle;
+import flixel.FlxSprite;
+import irr.backend.Paths;
 
 class AchievementPlaque extends SuffButton {
 	var plaqueFrame:FlxSprite;

@@ -1,8 +1,8 @@
 {
 	"stageCameraZoom": 0.9,
 	"characterCameraZoom": 1.2,
-	"cameraBounds": [-320, -180, 1920, 1080],
-	"formatVersion": "1.0.0",
+	"cameraBounds": [0, -60, 2360, 1080],
+	"formatVersion": "2.0.0",
 	"backgroundObjects": [
 		{
 			"id": "bg",

@@ -1,6 +1,18 @@
 package irr.states.easterEggStartups;
 import flixel.group.FlxSpriteContainer;
 import irr.objects.particles.Explosion;
+import irr.ui.SuffState;
+import flixel.sound.FlxSound;
+import flixel.FlxG;
+import flixel.tweens.FlxTween;
+import flixel.FlxCamera;
+import flixel.util.FlxTimer;
+import flixel.FlxSprite;
+import irr.backend.WindowUtil;
+import irr.backend.Preferences;
+import irr.backend.Paths;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Controls;
 
 class CogitoErgoSumStartupState extends SuffState {
 	var allowToSkip:Bool = true;
@@ -20,7 +32,7 @@ class CogitoErgoSumStartupState extends SuffState {
 	var skipTimer:FlxTimer;
 	var satan:FlxSprite;
 
-	override function create() {
+	public override function create() {
 		camThumbnail = new FlxCamera(0, 0, FlxG.width, FlxG.height);
 		camHUD = new FlxCamera(0, 0, FlxG.width, FlxG.height);
 		camThumbnail.bgColor = 0xFF000000;
@@ -169,7 +181,7 @@ class CogitoErgoSumStartupState extends SuffState {
 		member.acceleration.y = FlxG.height * 4;
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		for (member in downThumbnails) {

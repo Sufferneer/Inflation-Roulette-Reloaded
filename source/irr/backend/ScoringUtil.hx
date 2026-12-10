@@ -3,6 +3,7 @@ package irr.backend;
 import irr.backend.enums.ScoreRank;
 import irr.objects.Character;
 import irr.backend.typedefs.ScoreData;
+import flixel.math.FlxMath;
 
 class ScoringUtil {
 	public static final MAX_WIN_BONUS:Int = 1800;

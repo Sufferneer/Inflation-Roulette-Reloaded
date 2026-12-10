@@ -3,6 +3,16 @@ package irr.ui;
 import irr.backend.enums.SuffTransitionStyle;
 import irr.ui.objects.SuffTransitionBlock;
 import irr.ui.SuffSubState;
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.FlxG;
+import flixel.text.FlxText;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import flixel.util.FlxTimer;
 
 class SuffTransition extends SuffSubState {
 	public static var finishCallback:Void->Void;
@@ -26,12 +36,12 @@ class SuffTransition extends SuffSubState {
 	var curBlock:Int = 0;
 
 	// Fade
-	var blackFade:FlxSprite;
+	// var blackFade:FlxSprite;
 
 	// Intermission
 	final bandCount:Int = 12;
 	final bandDecayDuration:Float = 60 / 140 / 4 * 6;
-	var curBand:Int = 0;
+	// var curBand:Int = 0;
 
 	static final blockSize:Int = 160;
 
@@ -213,7 +223,7 @@ class SuffTransition extends SuffSubState {
 		loadingTxt.visible = false;
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 		updateTransition(elapsed, style);
 	}

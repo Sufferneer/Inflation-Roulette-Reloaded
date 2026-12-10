@@ -5,6 +5,8 @@ import irr.backend.typedefs.FillerSoundData;
 import irr.backend.typedefs.FillerData;
 import irr.objects.particles.Puff;
 import irr.objects.particles.Liquid;
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
 
 class Filler {
 	public var id:String = 'nameless';

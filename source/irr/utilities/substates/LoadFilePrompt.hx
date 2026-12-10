@@ -6,6 +6,12 @@ import openfl.net.FileFilter;
 import irr.substates.ErrorPrompt;
 #end
 import irr.substates.ErrorPrompt;
+import irr.ui.objects.SuffButton;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import irr.backend.Language;
+
+using StringTools;
 
 class LoadFilePrompt extends UtilitiesBaseMenuSubState {
 	#if _ALLOW_UTILITIES

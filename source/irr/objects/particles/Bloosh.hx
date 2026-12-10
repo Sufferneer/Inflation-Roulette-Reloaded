@@ -2,6 +2,9 @@ package irr.objects.particles;
 
 import irr.shaders.DiscolorationShader;
 import irr.states.PlayState;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.FlxG;
 
 class Bloosh extends FlxSprite {
 	// Balt is bloosh!
@@ -19,6 +22,8 @@ class Bloosh extends FlxSprite {
 		animation.onFinish.add(function(_) {
 			this.kill();
 			FlxG.state.remove(this, true);
+			if (PlayState?.instance != null)
+				PlayState.instance.particleGroup.remove(this, true);
 			this.destroy();
 		});
 	}

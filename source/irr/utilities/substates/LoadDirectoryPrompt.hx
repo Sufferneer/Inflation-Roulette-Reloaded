@@ -6,6 +6,12 @@ import irr.substates.ErrorPrompt;
 import irr.backend.FileDialogHandler;
 #end
 import irr.substates.ErrorPrompt;
+import irr.ui.objects.SuffButton;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import irr.backend.Language;
+
+using StringTools;
 
 class LoadDirectoryPrompt extends UtilitiesBaseMenuSubState {
 	var loadFileButton:SuffButton;
