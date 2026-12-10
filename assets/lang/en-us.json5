@@ -32,21 +32,21 @@
 	// untranslated.
 
 	// The positions of escape sequence in-between sentences should be left AS IS.
-	
+
 	// Remember the "Transliterate Names" rule
 	"metadata.title": "Inflation Roulette: Reloaded",
 	"metadata.titleShort": "Inflation Roulette",
 	"metadata.acronym": "IRR",
-	
+
 	// Version Formatting
 	// For example, if the version is 2.3.1 in an Linux environment,
 	// it will be formatted in the following way in the bottom info text of the Main Menu:
-	
+
 	// Inflation Roulette: Reloaded
 	// Patch of Creativity (Pitstop 3 Amendment 1)
 	// Version 2.3.1
 	// Linux Build
-	
+
 	"metadata.version.numeral.format": "Version %1",
 	"metadata.version.numeralModded.format": "Modded Version %1",
 	"metadata.version.name.minor.format": "Pitstop %1",
@@ -55,7 +55,7 @@
 	// For example, if the game is on Windows, "Windows Build" will be displayed.
 	// Note that platform names will remain untranslated.
 	"game.build.format": "%1 Build",
-	
+
 	"metadata.version.name.major.0": "Indev",
 	// Version 1: Initial Release
 	"metadata.version.name.major.1": "Initial Release",
@@ -70,7 +70,7 @@
 	"metadata.version.name.state.a": "Public Alpha %1",
 	"metadata.version.name.state.b": "Public Beta %1",
 	"metadata.version.name.state.c": "Release Candidate %1",
-	
+
 	// These are the button texts in the Main Menu.
 	"mainMenu.windowDisplay": "Main Menu",
 	"mainMenu.play": "Play",
@@ -89,7 +89,7 @@
 	"socialsMenu.kofi.tooltip": "Your generous donation will support the developer!",
 	"socialsMenu.discord": "Discord",
 	"socialsMenu.discord.tooltip": "Join the Discord server to chat with other players and download add-ons!",
-	
+
 	// When clicking on the Main Menu icon, a tally counter will be incremented. Get 10000 results in an achievement.
 	"mainMenu.dongs": "You have accumulated:\n%1 Dongs",
 	"mainMenu.dongs.comment.10": "ok you can stop doing that",
@@ -125,13 +125,13 @@
 	"extrasMenu.title": "EXTRA CONTENT",
 	"extrasMenu.gallery": "Gallery",
 	"extrasMenu.jukebox": "Jukebox",
-	
+
 	"debugText.framerate": "FPS",
 	"debugText.gcMemory": "GC RAM",
 	"debugText.state": "State",
 	// %1: Debug Text
 	"debugText.format": "%1: %2",
-	
+
 	// Please make sure that this is written in a formal tone.
 	"warningMenu.windowDisplay": "Warning",
 	"warningMenu.title": "WARNING",
@@ -148,6 +148,8 @@
 	"optionsMenu.heading.cursor": "Cursor",
 	"optionsMenu.heading.technical": "Technical",
 	"optionsMenu.heading.debugText": "Debug Text",
+	"optionsMenu.heading.save": "Save Data",
+	"optionsMenu.heading.danger": "Danger Zone",
 
 	"option.skipEliminatedPlayers.name": "Eliminee Skip",
 	"option.skipEliminatedPlayers.description": "Players who are defeated will not play an animation when it's their turn.",
@@ -156,7 +158,7 @@
 	// This option is a button.
 	"option.controls.name": "Controls",
 	"option.controls.description": "Configure keybinds.",
-	
+
 	"option.controls.gameplay": "Gameplay",
 	"option.controls.keybind.shoot": "Shoot Gun",
 	"option.controls.keybind.exit": "Cancel Action",
@@ -173,7 +175,8 @@
 	"option.controls.debug": "Debug",
 	"option.controls.keybind.debug1": "Debug Key 1",
 	"option.controls.keybind.debug2": "Debug Key 2",
-	
+	"option.controls.danger": "Danger Zone",
+
 	// 1: Keybind Name, 2: Key Orientation (Primary/Secondary)
 	"option.controls.bindingKey.title": "Configuring %1\n%2 Key",
 	"option.controls.bindingKey.bindType.0": "Primary",
@@ -181,11 +184,11 @@
 	"option.controls.bindingKey.subtitle": "Press Any Key",
 	"option.controls.bindingKey.bind": "Bind",
 	"option.controls.bindingKey.remove": "Remove",
-	
+
 	// These are not necessary to translate, but they may be helpful for regional keyboards.
 	"keybind.ALT": "Alt",
 	"keybind.BACKSLASH": "\\",
-	"keybind.BACKSPACE": "Back Space",
+	"keybind.BACKSPACE": "Backspace",
 	"keybind.BREAK": "Pause Break",
 	"keybind.CAPSLOCK": "Caps Lock",
 	"keybind.COMMA": ",",
@@ -233,7 +236,7 @@
 	"keybind.THREE": "3",
 	"keybind.TWO": "2",
 	"keybind.ZERO": "0",
-	
+
 	"option.enablePopping.name": "Popping",
 	"option.enablePopping.description": "Players non-fatally bursts when defeated.\nIf turned off, characters will be overinflated instead.\nTakes effect in the next game.",
 	"option.enableBellyGurgles.name": "Gurgling",
@@ -308,6 +311,13 @@
 	"option.showMemoryUsageOnDebugText.description": "Displays the current amount of memory used by the garbage collector on the Debug Text.",
 	"option.showCurrentStateOnDebugText.name": "Current State",
 	"option.showCurrentStateOnDebugText.description": "Displays the current menu being navigated on the Debug Text.",
+	"option.resetToDefault.name": "Reset To Default",
+	"option.resetToDefault.description": "Reset all keybinds, preferences, and settings to its initial state.",
+	"option.exportSaveData.name": "Export Save Data",
+	"option.exportSaveData.description": "Export current save data, including achievement progress, purchases, and statistics into a JSON file.",
+
+	"resetOptionsMenu.prompt": "This will reset all options to its initial state, including all keybinds, preferences, and settings.\nAre you sure you want to continue?",
+	"resetKeybindsMenu.prompt": "This will reset all keybinds to its initial state.\nAre you sure you want to continue?",
 
 	"addonsMenu.windowDisplay": "Addons",
 	"addonsMenu.authors": "Authors:",
@@ -349,7 +359,7 @@
 	"characterSelect.selectFiller": "PICK YOUR POISON",
 	// Select Stage: This however, does not need to be in the same tone as Select Character.
 	"characterSelect.selectStage": "SELECT YOUR DESTINATION",
-	
+
 	// Player Settings
 	"characterSelect.option.cpuControlled": "CPU",
 	"characterSelect.option.skillLevel": "CPU Skill",
@@ -365,7 +375,7 @@
 	// This text appears when more than 1 player-controlled characters are present.
 	// Prevents player from cheating
 	"characterSelect.cantEarnAchievements": "You cannot earn most achievements with these settings.",
-	
+
 	// Goober: A character species present in the original Inflation Roulette.
 	// Looks like a feline, or a canine, or something, but doesn't exactly behave like one. IDK lmao
 	// Skills: Reload, Sabotage
@@ -422,7 +432,7 @@
 	"character.random.name": "Random",
 	"character.random.name.short": "Random",
 	"character.random.description": "Not sure who to choose? Let the game decide!",
-	
+
 	// Classic Room: The original stage from the original game redrawn.
 	"stage.classic.name": "Classic Room",
 	"stage.classic.description": "The room we all know nice and well.",
@@ -451,10 +461,10 @@
 	"stage.void.description": "Household name as a place for all activities, featured in countless art pieces and animations.",
 	"stage.random.name": "Random",
 	"stage.random.description": "Not sure where to choose? Let the game decide!",
-	
+
 	// Splash text that is displayed
 	"gameOn.text": "GAME ON!",
-	
+
 	"skill.reload.name": "Reload",
 	"skill.reload.description": "Reload the cylinder to reset your chance of being shot with a live bullet.",
 	"skill.sabotage.name": "Sabotage",
@@ -564,9 +574,9 @@
 	"achievementsMenu.title": "Your achievements",
 	"achievementsMenu.description": "Select an achievement to view its details and completion status.",
 	"achievementsMenu.resetProgress": "Reset Progress",
-	
+
 	"achievementToast.title": "Achievement Unlocked!",
-	
+
 	"resetAchievementMenu.prompt": "Confirm your reset of\n%1?\nThis action is irreversible.",
 
 	"galleryMainMenu.windowDisplay": "Gallery",
@@ -581,7 +591,7 @@
 	"galleryMainMenu.envelope.synda.description": "Looking for a life quality upgrade, Synda shoots into the arena! Her peers always describe her as an arrogant and irrational person to deal with - not that she cares anyway.\n\nShe was a high-end security guard for a prestige laboratory, until a horrifying accident resulted in an unexplained injury which costed her her job. Looking for ways to recover, she found an experimental procedure which can grant her cybernetic tentacles, only problem is that a pair is hell expensive, so now she's promised a fortune by The Manager, if she's willing to sacrifice her entire lower body for it...\n\nSynda is a character owned by NicklySuffer, made prior to the development of Inflation Roulette Reloaded.",
 	"galleryMainMenu.envelope.jacob.description": "Jacob steps into the arena! Not much is known about Jacob, looking seemingly like a rando in the group, well, you're right, cuz he's literally just a rando.\n\nNot long ago, he and his beloved partner stumbled across a poster promising a role for seemingly a game show. With his poor reading comprehension, he signed ONLY his boyfriend up for the game, not knowing what the game's about, where the game takes place, and how disgusting it is. Now stuck here in the middle of somewhere, he is forced to play this excruciating game as long as the contract lasts...\n\nJacob is a character owned by a friend.",
 	"galleryMainMenu.envelope.drey.description": "Stepping with pride, Drey slides into action! Believing that she's the main character of an imaginary TV show, her overconfidence leads to Lady Luck literally bending to her will at times. After getting her entire body blown apart by a landmine, she became a cyborg of sorts after surgery. Other than her dimwitted brain, her body is composed entirely on high quality plastic and tidy circuitry. However, due to an absence of an actual mouth, she has to receive nutrients intravenously.\n\nLooking for someone to get an upgrade for her head, she stumbled across The Manager, promising her a procedure. She was given a stoma on her neck for food to enter her esophagus, but now she wants more upgrades to her body. So she joined the roster, playing each game of Inflation Roulette again, and again, and again...\n\nDrey is a character owned by NicklySuffer, made prior to the development of Inflation Roulette Reloaded.",
-	"galleryMainMenu.envelope.bun.description": "Username: BigBuns217. A erotic streamer steps into the crowd in search of quick money and fame. Despite claiming themselves to be of no talent, no skills, and no charisma, they are determined to make a name for themselves in the fetish community.\n\nThe government-mandated scheme Migrational Order Directive (MOD) has invited Bun to the region to participate in a mysterious organization, promising fame and fortune. Little did they know, they would be forced to battle against other participants and recorded for the entertainment of The Manager. Not like they didn't like it anyway. What a disgusting little creature.\n\nBun is a character from Inflation Streamer Simulator, courtesy of Jeff3659."
+	"galleryMainMenu.envelope.bun.description": "Username: BigBuns217. A erotic streamer steps into the crowd in search of quick money and fame. Despite claiming themselves to be of no talent, no skills, and no charisma, they are determined to make a name for themselves in the fetish community.\n\nThe government-mandated scheme Migrational Order Directive (MOD) has invited Bun to the region to participate in a mysterious organization, promising fame and fortune. Little did they know, they would be forced to battle against other participants and recorded for the entertainment of The Manager. Not like they didn't like it anyway. What a disgusting little creature.\n\nBun is a character from Inflation Streamer Simulator, courtesy of Jeff3659.",
 	"galleryMainMenu.envelope.dev": "Developer Art",
 	"galleryMainMenu.envelope.dev.description": "A collection of concept art, sketches, and unused assets made by the developers and other artists.\n\nangry           bird",
 	"galleryMainMenu.envelope.community": "Community Art",
@@ -609,10 +619,10 @@
 	"utilitiesMenu.browseImage": "Browse Image",
 	"utilitiesMenu.browseImage.downloadTemplate": "Download Template",
 	// %1: Width, %2: Height
-	
+
 	// Subtext for the button
 	"utilitiesMenu.browseImage.recommendedSize": "Recommended size: %1px × %2px",
-	
+
 	// A screen which tells the user to adjust the image's offset if it doesn't make the recommended size.
 	"utilitiesMenu.browseImage.adjustOffsets.title": "Adjust Offsets",
 	"utilitiesMenu.browseImage.adjustOffsets.description": "Arrow Keys to Move Image\nHold SHIFT/CTRL to Increase Rate\nMake Sure Image Aligns with Bottom Center of Silhouette",
@@ -742,7 +752,7 @@
 	"resultsMenu.leaderboard.format": "%1 | %2 · %3 (%4)",
 	// Right Alignment
 	"resultsMenu.leaderboard.format.reversed": "%2 · %3 (%4) | %1",
-	
+
 	// Menu Options. Used in button text.
 	"menu.yes": "Yes",
 	"menu.no": "No",
@@ -822,6 +832,161 @@
 		"Curing cholera",
 		"Praying for mercy"
 	],
+
+	"trinketsMenu.windowDisplay": "Treasure Trove of Trinkets",
+	"trinketsMenu.dialogue.firstOpen": [
+		"Hello and welcome to my Treasure Trove of Trinkets!~",
+		"I'm the fine gentle-woman that runs this place~",
+		"Since I think this is your first time in my shop, lemme give you a little tour~",
+		"On your left side, it is where I keep all my wonderful trinkets.",
+		"Now normally, this shelf is not for public viewing, buuttt... I'll let you in since you look like someone fancy.",
+		"I see you got your first batch of tokens! That's what you're going to spend! So feel free to get anything!... as long as you got enough~",
+		"And on your right, that's what I call the \"extra section\" of the shop, where I keep some pictures and background information on the people you met.",
+		"You can also listen to the music I composed myself! I worked really hard on those-",
+		"Alright, now go! Check this place out, read stuff, listen to my music, and if you're ready to spend some cash, go buy my trinkets! I'll be waiting~"
+	],
+	"trinketsMenu.dialogue.open": [
+		"Welcome!",
+		"Hiya~",
+		"Feel free to look around!",
+		"Check out my mixtape!",
+		"You wanna try my cognac?"
+	],
+	"trinketsMenu.dialogue.close": [
+		"See ya!",
+		"Bye bye!",
+		"Goodbye!",
+		"Come back again!"
+	],
+	"trinketsMenu.dialogue.closeQuick": [
+		"Weh.",
+		"Bleh."
+	],
+	"trinketsMenu.dialogue.shopOpen": [
+		"Whatcha buying?",
+		"Got my wares!",
+		"What would you like?",
+		"Pick your poison!"
+	],
+	"trinketsMenu.dialogue.shopOpenPurchasedAll": [
+		"You've already bought everything!",
+		"You've bought it all!",
+		"Nothing here but us chickens!",
+		"You wanna see the shelf?"
+	],
+	"trinketsMenu.dialogue.shopPurchase": [
+		"Thanks for buying!",
+		"It's yours, my friend~",
+		"Here ya go!",
+		"Have at it!",
+		"Pleasure doing business with you~"
+	],
+	"trinketsMenu.dialogue.extrasOpen": [
+		"Take a look!",
+		"Take a peek~",
+		"Got something you like?"
+	],
+	"trinketsMenu.dialogue.talkOpen": [
+		"What do you wanna talk about?",
+		"What's up?",
+		"Let's chat!"
+	],
+	"trinketsMenu.dialogue.talkRepeated": [
+		"I swear I've answered this before...",
+		"If you haven't heard me the last time...",
+		"Let me say that again..."
+	],
+	"trinketsMenu.talk.whoAreYou": "Who are you?",
+	"trinketsMenu.talk.whereAreWe": "Where are we?",
+	"trinketsMenu.talk.offers": "What do you offer?",
+	"trinketsMenu.talk.favoriteItem": "Favorite item?",
+	"trinketsMenu.talk.maxPressure": "What's your max. pressure?",
+	"trinketsMenu.dialogue.talk.whoAreYou": [
+		"I'm the shopkeep, silly~",
+		"I'm your supplier, your friend, your business partner, anything you can think of!",
+		"Oh, you want me to be more specific? Well, you can call me *Mira*.",
+		"Pronouns she/her. Collector, mechanic, and musician.",
+		"I set up this place not long ago, since I figured out what to do with my skills.",
+		"Anyways, feel free to talk to me or admire my work~"
+	],
+	"trinketsMenu.dialogue.talk.whereAreWe": [
+		"We're in the Treasure Trove of Trinkets.",
+		"Home for things mechanical, chemical, and subliminal!",
+		"I just got my lease signed not long ago, but I ain't planning to tidy up the place.",
+		"After all, you don't have to fix something if it already works, right?",
+		"If you're speaking of where exactly, we're located in the middle of somewhere, localized in the middle of sometime~"
+	],
+	"trinketsMenu.dialogue.talk.offers": [
+		"We offer a lot of goods and services here.",
+		"There's toys and vintage machines...",
+		"I can also write you a contract, sign permits, and upgrade your weapons!",
+		"But there's only one thing that I won't offer...",
+		"I don't offer performance services.",
+		"I'm uh... too shy for that...",
+		"But if you need any help besides that, hit me up sometime~"
+	],
+	"trinketsMenu.dialogue.talk.favoriteItem": [
+		"My favorite item here is definitely the *Dynamic Jukebox*.",
+		"Because not only that I made every gear and wiring from scratch, I also composed the music!",
+		"Definitely my magnum opus. Even I hate to see them go sometimes...",
+		"But it's fine if you take it. I got several more of those at home."
+	],
+	"trinketsMenu.dialogue.talk.maxPressure": [
+		"Oh, what a strange question~",
+		"What does that even mean~...",
+		"...",
+		"...",
+		"Three."
+	],
+
+	"trinket.contractSynda.name": "Cast Contract (Synda)",
+	"trinket.contractSynda.description": "Unlocks Synthia \"Synda\" D'Arcy.",
+	"trinket.contractSynda.dialogue": "Girl says she wants money for surgery. Well, she looks healthy and attractive enough~",
+	"trinket.contractJacob.name": "Cast Contract (Jacob)",
+	"trinket.contractJacob.description": "Unlocks Jacob Goatington.",
+	"trinket.contractJacob.dialogue": "That signature looks forged. Are you sure he wanna join this?",
+	"trinket.contractDrey.name": "Cast Contract (Drey)",
+	"trinket.contractDrey.description": "Unlocks Drey Scarlet.",
+	"trinket.contractDrey.dialogue": "Did you gave her money before? I guess she's doing this in return.",
+	"trinket.contractLephore.name": "Cast Contract (Lephore)",
+	"trinket.contractLephore.description": "Unlocks Lephore Frutiger.",
+	"trinket.contractLephore.dialogue": "Says here she's a past member. Glad seeing her wanting to join again~",
+	"trinket.contractBun.name": "Cast Contract (Bun)",
+	"trinket.contractBun.description": "Unlocks BigBuns217.",
+	"trinket.contractBun.dialogue": "They look like one of those wannabe Internet celebs with no talent and all the looks, lol.",
+	"trinket.permitLab.name": "Filming Permit (Orchid Labs)",
+	"trinket.permitLab.description": "Unlocks Orchid Labs.",
+	"trinket.permitLab.dialogue": "I've heard that this lab does not follow FDA guidelines...",
+	"trinket.permitBeach.name": "Filming Permit (Paprika Beachside)",
+	"trinket.permitBeach.description": "Unlocks Paprika Beachside.",
+	"trinket.permitBeach.dialogue": "You should definitely join the night club~ I personally like the beach tho.",
+	"trinket.permitStripclub.name": "Filming Permit (Neon Balloons)",
+	"trinket.permitStripclub.description": "Unlocks Neon Balloons.",
+	"trinket.permitStripclub.dialogue": "You naughty cutie~ This place is a strip club~",
+	"trinket.canisterWater.name": "Gun Canister (Water)",
+	"trinket.canisterWater.description": "Unlocks the Water filler.",
+	"trinket.canisterWater.dialogue": "These guys somehow put all that water into this small pellet!",
+	"trinket.canisterSoda.name": "Gun Canister (Soda)",
+	"trinket.canisterSoda.description": "Unlocks the Soda filler.",
+	"trinket.canisterSoda.dialogue": "Orange soder... Mmmm...",
+	"trinket.canisterSlime.name": "Gun Canister (Slime)",
+	"trinket.canisterSlime.description": "Unlocks the Slime filler.",
+	"trinket.canisterSlime.dialogue": "I found this in a lab... from a crime scene... don't ask...",
+	"trinket.canisterBerry.name": "Gun Canister (Berry)",
+	"trinket.canisterBerry.description": "Unlocks the Berry filler.",
+	"trinket.canisterBerry.dialogue": "I'm not sure if this is safe... the label says it's blasted with radiation?",
+	"trinket.artifactStageMusic.name": "Dynamic Jukebox",
+	"trinket.artifactStageMusic.description": "Unlocks stage-specific music.",
+	"trinket.artifactStageMusic.dialogue": "It's got some mixes from yours truly~ It changes music according to your surroundings!",
+	"trinket.artifactRubbing.name": "Robotic Hand",
+	"trinket.artifactRubbing.description": "Unlocks belly rubbing.",
+	"trinket.artifactRubbing.dialogue": "It floats in the air! Like some kind of.. ghost hand~",
+	"trinket.artifactPlayerCountSlider.name": "Attendance Machine",
+	"trinket.artifactPlayerCountSlider.description": "Unlocks the player count slider.",
+	"trinket.artifactPlayerCountSlider.dialogue": "May look outdated, but it comes in handy for party games!",
+	"trinket.artifactStageRules.name": "Suspicious Brews",
+	"trinket.artifactStageRules.description": "Unlocks stage-specific game modifiers.",
+	"trinket.artifactStageRules.dialogue": "I made these with random stuff from random places~",
 
 	"hyperlink.prompt": "Do you want to open this link in your browser?\n\n%1"
 }

@@ -1,5 +1,14 @@
 package irr.ui.objects;
 
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.group.FlxSpriteGroup;
+import irr.backend.Utilities;
+import flixel.math.FlxMath;
+import flixel.math.FlxPoint;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+
 class SuffScrollBar extends FlxSpriteGroup {
     var bg:FlxSprite;
     var bar:FlxSprite;

@@ -1,6 +1,12 @@
 package irr.states;
 
 import irr.substates.HyperlinkPrompt;
+import irr.ui.SuffState;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import flixel.text.FlxText;
+import irr.ui.objects.SuffButton;
+import flixel.FlxG;
 
 class OutdatedVersionState extends SuffState {
 	var exiting:Bool = false;

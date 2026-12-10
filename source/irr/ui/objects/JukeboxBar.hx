@@ -3,6 +3,15 @@ package irr.ui.objects;
 import irr.backend.typedefs.MusicMetadata;
 import irr.backend.typedefs.MusicAlbumMetadata;
 import tjson.TJSON as Json;
+import flixel.tweens.FlxTween;
+import flixel.FlxSprite;
+import flixel.group.FlxSpriteGroup;
+import flixel.util.FlxTimer;
+import flixel.text.FlxText;
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import flixel.util.FlxColor;
+import flixel.math.FlxRect;
 
 class JukeboxBar extends FlxSpriteGroup {
 	var back:FlxSprite;

@@ -1,5 +1,9 @@
 package irr.ui.objects;
 
+import flixel.FlxSprite;
+import flixel.FlxG;
+import irr.backend.Paths;
+
 class CreditsSketch extends FlxSprite {
     public function new(tag:String) {
 		super(FlxG.width, 0);

@@ -2,6 +2,19 @@ package irr.states.easterEggStartups;
 
 import flixel.group.FlxSpriteContainer;
 import irr.objects.particles.Explosion;
+import irr.ui.SuffState;
+import flixel.util.FlxTimer;
+import flixel.addons.display.FlxBackdrop;
+import flixel.FlxSprite;
+import flixel.sound.FlxSound;
+import irr.backend.WindowUtil;
+import irr.backend.Preferences;
+import irr.backend.Paths;
+import flixel.FlxG;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Controls;
 
 class RoomOneOhOneStartupState extends SuffState {
 	final soulsCirclingPaths:Array<String> = ['cyan', 'orange', 'blue', 'purple', 'green', 'yellow'];
@@ -18,7 +31,7 @@ class RoomOneOhOneStartupState extends SuffState {
 	var soulCenter:FlxSprite;
 	var souls:FlxSpriteContainer = new FlxSpriteContainer();
 
-	override function create() {
+	public override function create() {
 		super.create();
 
 		WindowUtil.setTitle('YOU\'RE SUPPOSED TO OBEY ME');

@@ -2,6 +2,8 @@ package irr.shaders;
 
 import openfl.display.BitmapData;
 import flixel.system.FlxAssets.FlxShader;
+import flixel.util.FlxColor;
+import flixel.math.FlxMath;
 
 class DiscolorationShader extends FlxShader {
 	@:glFragmentSource('

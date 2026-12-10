@@ -2,6 +2,11 @@ package irr.objects.particleEmitters;
 
 import irr.objects.particles.Puff;
 import irr.states.PlayState;
+import flixel.FlxObject;
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
+import flixel.FlxG;
+import irr.backend.Constants;
 
 class PopEmitter extends FlxObject {
 	public function new(x, y, floorY:Float = 690, particle:Class<FlxSprite>, color:FlxColor = 0xFFFFFFFF) {

@@ -2,6 +2,12 @@ package irr.objects.particles;
 
 import flixel.effects.FlxFlicker;
 import irr.states.PlayState;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import irr.backend.Preferences;
+import flixel.FlxG;
 
 class SkillIndicator extends FlxSprite {
 	public function new(x:Float = 0, originalY:Float = 0, skillID:String = 'reload') {

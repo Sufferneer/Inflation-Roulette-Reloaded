@@ -409,6 +409,18 @@
 	"character.drey.name": "Drey Scarlet",
 	"character.drey.name.short": "Drey",
 	"character.drey.description": "Astuta e altamente imprevisível. Compartilha dano com outros.",
+	// Lephore: Character created by CrashCassette.
+	"character.lephore.name": "Lephore Frutiger",
+	"character.lephore.name.short": "Lephore",
+	"character.lephore.description": "",
+	// Bun: Character created by Jeff3659. An erotic streamer bunny in search of fame.
+	// Designed to be defenseless but can recover gradually.
+	"character.bun.name": "BigBuns217",
+	"character.bun.name.short": "Bun",
+	"character.bun.description": "Vendeu sua alma em troca de fama. Indefese, mas consegue se recuperar gradativamente.",
+	"stage.stripclub.name": "Balões Neon",
+	"stage.stripclub.description": "Um strip club iluminado por neon com uma atmosfera vibrante. O único lugar para fazer coisas sexuais em público.",
+	"galleryMainMenu.envelope.bun.description": "Username: BigBuns217. Ume streamer erótico entra em cena em busca de dinheiro rápido e fama. Apesar de dizer que tem zero talento, zero habilidades e zero carisma elu está determinade a ser tornar conhecide na comunidade de fetiche. \n\nO esquema ordenado pelo governo de Migração Ordernada Direta (MOD) convidou Bun pra região para participar de uma organização misteriosa, prometendo fama e fortuna. Mal sabia elu que seria forçade a competir contra outros participantes e que seria gravade para o entretenimento do Gerente. Não é como se elu não gostasse disso de qualquer forma. Que criatura nojentinha.\n\nBun é um personagem de Inflation Streamer Simulator, cortesia de Jeff3659.",
 	// Option to choose a random character.
 	"character.random.name": "Aleatório",
 	"character.random.name.short": "Aleatório",

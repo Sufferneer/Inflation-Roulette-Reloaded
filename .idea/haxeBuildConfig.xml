@@ -28,10 +28,43 @@
                 <option name="name" value="_ALLOW_ADDONS" />
               </DefineState>
               <DefineState>
-                <option name="name" value="android" />
+                <option name="name" value="_ALLOW_EASTER_EGGS" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="_ALLOW_FILE_CREATION" />
               </DefineState>
               <DefineState>
                 <option name="name" value="_ALLOW_UTILITIES" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="_CHECK_FOR_UPDATES" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="_CHECK_RECORDING" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="_OFFICIAL_BUILD" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="FLX_ACCELEROMETER" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="FLX_KEYBOARD" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="FLX_MOUSE" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="FLX_PITCH" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="FLX_SAVE" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="FLX_SOUND_SYSTEM" />
+              </DefineState>
+              <DefineState>
+                <option name="name" value="openfl_dynamic" />
               </DefineState>
             </list>
           </option>

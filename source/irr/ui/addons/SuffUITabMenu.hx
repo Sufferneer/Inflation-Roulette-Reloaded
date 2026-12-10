@@ -3,6 +3,9 @@ package irr.ui.addons;
 import flixel.addons.ui.FlxUITabMenu;
 import flixel.addons.ui.interfaces.IFlxUIButton;
 import flixel.addons.ui.FlxUIButton;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.math.FlxPoint;
 
 class SuffUITabMenu extends FlxUITabMenu {
 	public function new(?back_:FlxSprite, ?tabs_:Array<IFlxUIButton>, ?tab_names_and_labels_:Array<{name:String, label:String}>, ?tab_offset:FlxPoint, ?stretch_tabs:Bool = false, ?tab_spacing:Null<Float> = null, ?tab_stacking:Array<String> = null) {

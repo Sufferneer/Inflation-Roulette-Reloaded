@@ -1,7 +1,12 @@
 package irr.ui.objects;
 
-import irr.backend.typedefs.AchievementData;
-import irr.ui.objects.AchievementIcon;
+import flixel.FlxSprite;
+import flixel.group.FlxSpriteGroup;
+import flixel.text.FlxText;
+import irr.backend.Paths;
+import flixel.util.FlxStringUtil;
+import irr.backend.Utilities;
+import flixel.math.FlxMath;
 
 class TimeBalloon extends FlxSpriteGroup {
 	var balloon:FlxSprite;

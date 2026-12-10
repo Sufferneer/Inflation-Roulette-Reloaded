@@ -1,6 +1,8 @@
 package irr.shaders;
 
 import flixel.system.FlxAssets.FlxShader;
+import flixel.FlxG;
+import flixel.math.FlxMath;
 
 class DissolveShader extends FlxShader {
 	@:glFragmentSource('

@@ -2,6 +2,7 @@ package irr.objects.particleEmitters;
 
 import irr.objects.particles.Sparkle;
 import flixel.group.FlxSpriteContainer.FlxTypedSpriteContainer;
+import flixel.FlxObject;
 
 class SparkleEmitter extends FlxTypedSpriteContainer<Sparkle> {
 	var spawnTick:Float = 0;

@@ -3,6 +3,19 @@ package irr.substates;
 import irr.ui.objects.SuffIconButton;
 import flixel.group.FlxSpriteContainer;
 import irr.ui.objects.SuffScrollBar;
+import irr.ui.SuffSubState;
+import flixel.FlxSprite;
+import irr.ui.objects.SuffButton;
+import irr.backend.Language;
+import irr.backend.Paths;
+import irr.backend.WindowUtil;
+import flixel.FlxG;
+import flixel.math.FlxMath;
+import flixel.text.FlxText;
+import irr.backend.Preferences;
+import flixel.input.keyboard.FlxKey;
+import irr.backend.Utilities;
+import irr.backend.Controls;
 
 class ControlsOptionsSubState extends SuffSubState {
 	var bg:FlxSprite;
@@ -74,6 +87,11 @@ class ControlsOptionsSubState extends SuffSubState {
 		// addKeybind('debug3');
 		// addKeybind('debug4');
 		// addKeybind('debug5');
+
+		addHeading('danger');
+		var resetButton:SuffButton = new SuffButton(0, controlsY, Language.getPhrase('option.resetToDefault.name'), 320 - 64, 64);
+		resetButton.x = (FlxG.width - resetButton.width) / 2;
+		add(resetButton);
 
 		if (controlsGroup.height > FlxG.height) {
 			controlMenuMax = controlsGroup.height - FlxG.height + 64;

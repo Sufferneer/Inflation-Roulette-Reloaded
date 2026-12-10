@@ -1,9 +1,20 @@
 package irr.states.easterEggStartups;
 
 import flixel.group.FlxSpriteContainer;
+import irr.ui.SuffState;
+import irr.backend.WindowUtil;
+import irr.backend.Paths;
+import flixel.FlxSprite;
+import flixel.addons.display.FlxBackdrop;
+import flixel.sound.FlxSound;
+import flixel.util.FlxTimer;
+import flixel.FlxG;
+import irr.backend.Preferences;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Controls;
 
 class ImHighOnCrackStartupState extends SuffState {
-	override function create() {
+	public override function create() {
 		super.create();
 
 		WindowUtil.setTitle('IM GOING TO PRISON AND NEVER COMING BACK');

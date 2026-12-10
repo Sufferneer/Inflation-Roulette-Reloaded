@@ -5,6 +5,9 @@ import irr.backend.Gameplay;
 import irr.objects.Character;
 import irr.ui.objects.SuffIconButton;
 import irr.ui.objects.ReadySign;
+import irr.ui.SuffState;
+import flixel.FlxG;
+import irr.backend.Controls;
 
 class ReadySignTestState extends SuffState {
 	var exiting:Bool = false;

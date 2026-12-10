@@ -1,6 +1,7 @@
 package irr.shaders;
 
 import flixel.system.FlxAssets.FlxShader;
+import flixel.util.FlxColor;
 
 class OutlineShader extends FlxShader {
 	public var color(default, set):FlxColor;

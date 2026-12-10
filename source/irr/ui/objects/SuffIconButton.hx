@@ -1,6 +1,7 @@
 package irr.ui.objects;
 
 import flixel.graphics.FlxGraphic;
+import irr.backend.Paths;
 
 class SuffIconButton extends SuffButton {
 	public function new(x:Float, y:Float, icon:String, hoveredIcon:String = null, scale:Float = 1, visibleBG:Bool = true) {

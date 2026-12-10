@@ -6,6 +6,12 @@ import flixel.graphics.frames.FlxAtlasFrames;
 import tjson.TJSON as Json;
 import irr.backend.Gameplay;
 import irr.backend.typedefs.CharacterOffsetsData;
+import flixel.FlxSprite;
+import flixel.tweens.FlxTween;
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import flixel.FlxG;
+import irr.ui.SuffState;
 
 class CharacterSimple extends FlxSprite {
 	// Metadata //

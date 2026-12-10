@@ -4,6 +4,21 @@ import irr.ui.objects.SuffIconButton;
 import flixel.addons.display.FlxGridOverlay;
 import irr.ui.objects.GalleryEnvelope;
 import irr.states.extras.GalleryEntryState;
+import irr.ui.SuffState;
+import flixel.FlxSprite;
+import flixel.addons.display.FlxBackdrop;
+import flixel.util.FlxTimer;
+import flixel.group.FlxSpriteGroup;
+import irr.backend.Paths;
+import irr.backend.Language;
+import irr.backend.WindowUtil;
+import flixel.FlxG;
+import irr.backend.ScreenSafeArea;
+import flixel.math.FlxMath;
+import flixel.tweens.FlxTween;
+import flixel.math.FlxPoint;
+import flixel.tweens.FlxEase;
+import irr.backend.Controls;
 
 class GalleryMainMenuState extends SuffState {
 	var allowInput:Bool = false;

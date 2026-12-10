@@ -3,6 +3,15 @@ package irr.ui.plugins;
 import irr.backend.typedefs.MusicMetadata;
 import flixel.graphics.FlxGraphic;
 import flixel.group.FlxContainer.FlxTypedContainer;
+import flixel.FlxBasic;
+import flixel.group.FlxSpriteGroup;
+import flixel.text.FlxText;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.FlxG;
+import irr.backend.Preferences;
+import flixel.tweens.FlxEase;
+import flixel.math.FlxMath;
 
 class MusicToast extends FlxTypedContainer<FlxBasic> {
 	public static var instance:Null<MusicToast> = null;
@@ -110,7 +119,7 @@ class MusicToast extends FlxTypedContainer<FlxBasic> {
 		enabled = true;
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 		if (instance != null) {
 			instance.record.angle += elapsed * 360 / (60 / songBPM * 2);

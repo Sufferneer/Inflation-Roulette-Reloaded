@@ -2,6 +2,18 @@ package irr.states.easterEggStartups;
 
 import flixel.group.FlxSpriteContainer;
 import irr.objects.particles.Explosion;
+import irr.ui.SuffState;
+import flixel.util.FlxTimer;
+import flixel.math.FlxRect;
+import irr.backend.Constants;
+import flixel.addons.display.FlxBackdrop;
+import irr.backend.WindowUtil;
+import irr.backend.Paths;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import irr.backend.Preferences;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Controls;
 
 class IBeesBeesStartupState extends SuffState {
 	var allowToSkip:Bool = true;
@@ -88,7 +100,7 @@ class IBeesBeesStartupState extends SuffState {
 		allowToSkip = false;
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (Controls.justPressed('exit') || Controls.justPressed('shoot') || FlxG.mouse.justPressed) {

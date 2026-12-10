@@ -41,10 +41,12 @@ class UtilitiesMainMenuState extends UtilitiesBaseMenuState {
 
 		if (!initialized) {
 			initialized = true;
+			FlxG.save.bind('editor', Utilities.getSavePath());
 			if (FlxG.save.data.hasOpenedUtilitiesMenu == null) {
 				FlxG.save.data.hasOpenedUtilitiesMenu = true;
 				openWarningPrompt();
 			}
+			FlxG.save.bind('game', Utilities.getSavePath());
 			FlxG.sound.music.onComplete = function() {
 				playRandomMusic();
 			};

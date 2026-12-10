@@ -1,11 +1,10 @@
 package irr.objects.particleEmitters;
 
-import flixel.graphics.FlxGraphic;
-import flixel.effects.particles.FlxEmitter;
-import flixel.effects.particles.FlxEmitter.FlxEmitterMode;
 import irr.objects.particles.Scrap;
 import irr.states.PlayState;
-import irr.shaders.DiscolorationShader;
+import flixel.FlxG;
+import flixel.FlxObject;
+import flixel.util.FlxColor;
 
 class ScrapEmitter extends FlxObject {
 	public function new(x, y, characterID:String, floorY:Float = 690, scrapCount:Int = 4, tint:FlxColor = 0xFFFFFFFF) {

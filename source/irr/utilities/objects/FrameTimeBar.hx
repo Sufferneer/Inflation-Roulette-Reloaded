@@ -1,5 +1,10 @@
 package irr.utilities.objects;
 
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+
 class FrameTimeBar extends FlxSpriteGroup {
 	public function new(x:Float = 0, y:Float = 0, framerate:Int = 24) {
         super();

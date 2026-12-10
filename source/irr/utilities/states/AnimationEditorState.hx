@@ -14,15 +14,25 @@ import irr.substates.ChoicePrompt;
 import irr.utilities.states.CharacterCreatorState;
 import flixel.addons.ui.FlxUIInputText;
 import irr.substates.GenericPrompt;
-import haxe.Exception;
 import irr.substates.ErrorPrompt;
 import flixel.addons.ui.FlxUINumericStepper;
-import flixel.addons.ui.FlxUICheckBox;
 import irr.ui.addons.SuffUICheckBox;
-import flixel.addons.ui.FlxUIButton;
 import flixel.addons.ui.FlxUIAssets;
 import flixel.addons.ui.FlxUITypedButton;
 import flixel.addons.ui.FlxUI9SliceSprite;
+import flixel.group.FlxSpriteGroup;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import irr.backend.Paths;
+import flixel.text.FlxText;
+import flixel.util.FlxStringUtil;
+import sys.FileSystem;
+import irr.ui.SuffState;
+import flixel.math.FlxPoint;
+import flixel.math.FlxMath;
+import sys.io.File;
 
 class AnimationEditorState extends UtilitiesBaseMenuState {
 	public static var frames:Array<FlxGraphic> = [null];
@@ -116,7 +126,7 @@ class AnimationEditorState extends UtilitiesBaseMenuState {
 		characterSize.y = frames[0].height;
 	}
 
-	override function create() {
+	public override function create() {
 		super.create();
 
 		WindowUtil.setTitle(Language.getPhrase('utilitiesMenu.windowDisplay'), Language.getPhrase('animationEditor.windowDisplay'));

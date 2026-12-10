@@ -2,11 +2,9 @@ package irr.objects.particleEmitters;
 
 import flixel.graphics.FlxGraphic;
 import flixel.effects.particles.FlxEmitter;
-import flixel.effects.particles.FlxEmitter.FlxEmitterMode;
-import flixel.effects.particles.FlxParticle;
 import irr.objects.particles.Confetti;
-import irr.states.PlayState;
 import irr.backend.Preferences;
+import irr.backend.Paths;
 
 class ConfettiEmitter extends FlxTypedEmitter<Confetti> {
 	public function new(x:Float, y:Float, angle:Float, floorY:Float = 690) {

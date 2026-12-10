@@ -1,6 +1,12 @@
 package irr.objects.particles;
 
 import irr.states.PlayState;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.FlxG;
+import flixel.tweens.FlxTween;
+import flixel.math.FlxMath;
+import irr.backend.Constants;
 
 class Liquid extends FlxSprite {
 	var floorY:Float = 690;

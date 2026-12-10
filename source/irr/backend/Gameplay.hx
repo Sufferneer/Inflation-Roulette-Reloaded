@@ -6,6 +6,7 @@ import tjson.TJSON.TJSON.parse;
 import tjson.TJSON;
 import irr.backend.typedefs.CharacterCosmeticData;
 import irr.backend.typedefs.StageRulesData;
+import flixel.FlxG;
 
 class Gameplay {
 	public static var globalCharacterList:Array<String> = [];

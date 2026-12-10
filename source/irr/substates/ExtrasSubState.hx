@@ -4,6 +4,13 @@ import irr.ui.objects.SuffIconButton;
 import irr.states.extras.JukeboxState;
 import irr.states.extras.GalleryMainMenuState;
 import irr.ui.objects.BackgroundButton;
+import flixel.FlxSprite;
+import irr.backend.Language;
+import irr.ui.SuffSubState;
+import irr.backend.WindowUtil;
+import flixel.tweens.FlxTween;
+import flixel.FlxG;
+import irr.ui.SuffState;
 
 class ExtrasSubState extends SuffSubState {
 	var exitButton:SuffIconButton;

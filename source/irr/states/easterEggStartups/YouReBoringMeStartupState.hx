@@ -1,11 +1,18 @@
 package irr.states.easterEggStartups;
 import irr.ui.objects.SuffVideoSprite;
+import irr.backend.WindowUtil;
+import irr.ui.SuffState;
+import irr.backend.Preferences;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Paths;
+import flixel.FlxG;
+import irr.backend.Controls;
 
 class YouReBoringMeStartupState extends SuffState {
 	var allowToSkip:Bool = false;
 	var video:SuffVideoSprite;
 
-	override function create() {
+	public override function create() {
 		super.create();
 
 		WindowUtil.setTitle('DO YOU WANT TO PLAY WITH ME?');
@@ -38,7 +45,7 @@ class YouReBoringMeStartupState extends SuffState {
 		SuffState.switchState(new MainMenuState());
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (Controls.justPressed('exit') || FlxG.mouse.justPressed) {

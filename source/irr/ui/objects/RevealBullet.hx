@@ -1,5 +1,8 @@
 package irr.ui.objects;
 
+import irr.backend.Paths;
+import flixel.FlxSprite;
+
 class RevealBullet extends FlxSprite {
 	public function new(x:Float, y:Float, live:Bool = false) {
 		super(x, y);

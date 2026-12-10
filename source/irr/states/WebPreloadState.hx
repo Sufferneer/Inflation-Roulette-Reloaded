@@ -5,18 +5,11 @@ import openfl.display.Sprite;
 import flash.display.Bitmap;
 import flash.display.BitmapData;
 import flash.display.Sprite;
-import flash.text.Font;
-import flash.text.TextField;
-import flash.text.TextFormat;
-import flash.text.TextFormatAlign;
 import flash.Lib;
-import flixel.FlxG;
 
-@:bitmap("assets/images/ui/menus/preload/criDeSadGold.png") class LogoImage extends BitmapData {
-}
+@:bitmap("assets/images/ui/menus/preload/criDeSadGold.png") class LogoImage extends BitmapData {}
 
-@:bitmap("assets/images/ui/menus/preload/loadingText.png") class LoadingTextImage extends BitmapData {
-}
+@:bitmap("assets/images/ui/menus/preload/loadingText.png") class LoadingTextImage extends BitmapData {}
 
 class WebPreloadState extends FlxBasePreloader {
 	public function new(MinDisplayTime:Float = 0, ?AllowedURLs:Array<String>) {

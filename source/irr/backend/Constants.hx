@@ -1,6 +1,7 @@
 package irr.backend;
 
 import irr.backend.enums.AchievementTier;
+import flixel.util.FlxColor;
 
 /**
  * A store of unchanging, globally relevant values.

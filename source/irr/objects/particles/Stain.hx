@@ -1,6 +1,12 @@
 package irr.objects.particles;
 
 import irr.states.PlayState;
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
+import irr.backend.Paths;
+import flixel.FlxG;
+import irr.backend.Preferences;
+import flixel.tweens.FlxTween;
 
 class Stain extends FlxSprite {
 	public function new(x:Float = 0, y:Float = 0, color:FlxColor = 0xFFFFFFFF) {

@@ -1,5 +1,10 @@
 package irr.objects.particles;
 
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.FlxG;
+import irr.ui.SuffState;
+
 class Explosion extends FlxSprite {
 	public function new(x:Float = 0, y:Float = 0, scale:Float = 2, volume:Float = 1, framerateDeviation:Int = 4) {
 		super(x, y);

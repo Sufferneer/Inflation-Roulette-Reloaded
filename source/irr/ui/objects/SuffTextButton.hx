@@ -1,5 +1,9 @@
 package irr.ui.objects;
 
+import flixel.math.FlxPoint;
+import flixel.text.FlxText;
+import irr.backend.Paths;
+
 class SuffTextButton extends SuffButton {
 	public function new(x:Float, y:Float, text:String, visibleBG:Bool = false, size:Float = 48, fontPath:String = null, margin:FlxPoint = null) {
 		if (margin == null) margin = FlxPoint.weak(8, 8);

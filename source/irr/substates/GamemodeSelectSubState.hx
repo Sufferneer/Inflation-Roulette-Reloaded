@@ -9,6 +9,22 @@ import irr.ui.objects.SuffBox;
 import irr.ui.objects.SuffIconButton;
 import irr.ui.objects.SuffSlider;
 import irr.backend.Filler;
+import irr.ui.SuffSubState;
+import flixel.math.FlxPoint;
+import flixel.FlxSprite;
+import flixel.tweens.FlxTween;
+import flixel.group.FlxContainer;
+import irr.ui.objects.SuffButton;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import flixel.FlxG;
+import irr.backend.Paths;
+import irr.backend.ScreenSafeArea;
+import flixel.text.FlxText;
+import flixel.tweens.FlxEase;
+import irr.ui.SuffState;
+import irr.ui.plugins.Tooltip;
+import irr.backend.Controls;
 
 class GamemodeSelectSubState extends SuffSubState {
 	var exitButton:SuffIconButton;
@@ -145,7 +161,7 @@ class GamemodeSelectSubState extends SuffSubState {
 		close();
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (!leaving) {

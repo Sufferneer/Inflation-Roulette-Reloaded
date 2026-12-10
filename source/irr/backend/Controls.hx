@@ -1,6 +1,7 @@
 package irr.backend;
 
 import flixel.input.keyboard.FlxKey;
+import flixel.FlxG;
 
 class Controls {
 	public static var keybinds:Map<String, Array<FlxKey>>;

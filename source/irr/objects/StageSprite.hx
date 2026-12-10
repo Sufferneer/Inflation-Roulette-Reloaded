@@ -1,5 +1,9 @@
 package irr.objects;
 
+import flixel.FlxSprite;
+import flixel.math.FlxPoint;
+import flixel.FlxG;
+
 class StageSprite extends FlxSprite {
 	public var walkStep:Array<Float> = [0, 0];
 	public var walkMovement:Array<Float> = [0, 0];

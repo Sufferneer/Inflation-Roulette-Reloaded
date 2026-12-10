@@ -21,9 +21,18 @@ import irr.substates.ErrorPrompt;
 import flixel.addons.ui.FlxUINumericStepper;
 import irr.ui.addons.SuffUITabMenu;
 import irr.utilities.substates.OffsetEditorSubstate;
-import haxe.DynamicAccess;
-import irr.utilities.typedefs.SpriteProjectSpriteJSON;
+import flixel.group.FlxContainer;
 import Main;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import sys.FileSystem;
+import irr.backend.Utilities;
+import irr.ui.SuffState;
+import sys.io.File;
+
+using StringTools;
 
 class CharacterCreatorState extends UtilitiesBaseMenuState {
 	public static final version:String = '0.0.2';
@@ -129,7 +138,7 @@ class CharacterCreatorState extends UtilitiesBaseMenuState {
 
 	public static var instance:CharacterCreatorState;
 
-	override function create() {
+	public override function create() {
 		super.create();
 
 		WindowUtil.setTitle(Language.getPhrase('utilitiesMenu.windowDisplay'), Language.getPhrase('utilitiesMenu.characterCreator'));

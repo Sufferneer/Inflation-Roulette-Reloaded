@@ -4,6 +4,23 @@ import irr.backend.enums.SuffTransitionStyle;
 import irr.states.MainMenuState;
 import irr.states.PlayState;
 import irr.backend.Gameplay;
+import irr.ui.SuffSubState;
+import irr.ui.objects.SuffButton;
+import flixel.group.FlxGroup;
+import flixel.sound.FlxSound;
+import irr.backend.Language;
+import irr.backend.WindowUtil;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import flixel.text.FlxText;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import irr.backend.ScreenSafeArea;
+import irr.ui.SuffState;
+import irr.backend.Achievements;
+import irr.backend.Controls;
 
 class PauseSubState extends SuffSubState {
 	var menuItems:Array<String> = ['resume', 'restart', 'options', 'exit'];

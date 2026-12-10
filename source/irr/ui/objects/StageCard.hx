@@ -1,5 +1,9 @@
 package irr.ui.objects;
 
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import irr.backend.Utilities;
+
 class StageCard extends SuffButton {
 	var bg:FlxSprite;
 	var outline:FlxSprite;

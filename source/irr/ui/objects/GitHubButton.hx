@@ -1,6 +1,7 @@
 package irr.ui.objects;
 
 import irr.substates.HyperlinkPrompt;
+import flixel.FlxG;
 
 class GitHubButton extends SuffIconButton {
 	public function new(x:Float, y:Float, directory:String = '') {

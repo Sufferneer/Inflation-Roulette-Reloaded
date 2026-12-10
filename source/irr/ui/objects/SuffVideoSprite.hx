@@ -1,6 +1,9 @@
 package irr.ui.objects;
 
 import hxvlc.flixel.FlxVideoSprite;
+import flixel.FlxG;
+import irr.backend.Preferences;
+import flixel.util.FlxTimer;
 
 class SuffVideoSprite extends FlxVideoSprite {
 	public var playbackRate(default, set):Float = 1.0;

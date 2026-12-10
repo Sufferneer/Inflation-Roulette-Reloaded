@@ -1,5 +1,10 @@
 package irr.ui.objects;
 
+import flixel.FlxSprite;
+import flixel.group.FlxSpriteGroup;
+import flixel.util.FlxColor;
+import irr.backend.Paths;
+
 class SuffTransitionBlock extends FlxSpriteGroup {
 	public function new(x:Float, y:Float, suffix:String, size:Int = 160, color:FlxColor = 0xFF000000) {
 		super(x, y);
@@ -14,7 +19,7 @@ class SuffTransitionBlock extends FlxSpriteGroup {
 		add(gold);
     }
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 	}
 }

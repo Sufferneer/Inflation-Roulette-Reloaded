@@ -1,5 +1,8 @@
 package irr.ui.objects;
 
+import flixel.FlxSprite;
+import irr.backend.Paths;
+
 class GameIcon extends FlxSprite {
 	public function new(x:Float, y:Float, tag:String, size:Int = 100) {
         super(x, y);
@@ -7,8 +10,4 @@ class GameIcon extends FlxSprite {
 		setGraphicSize(size, size);
 		updateHitbox();
     }
-
-	override function update(elapsed:Float) {
-		super.update(elapsed);
-	}
 }

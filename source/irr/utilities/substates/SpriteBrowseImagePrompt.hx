@@ -10,6 +10,15 @@ import openfl.display.BitmapData;
 import openfl.utils.ByteArray;
 import openfl.display.PNGEncoderOptions;
 import irr.substates.ErrorPrompt;
+import irr.ui.objects.SuffButton;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import irr.backend.Language;
+import flixel.text.FlxText;
+import irr.backend.Paths;
+import sys.io.File;
+
+using StringTools;
 
 class SpriteBrowseImagePrompt extends UtilitiesBaseMenuSubState {
 	var exitButton:SuffIconButton;

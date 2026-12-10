@@ -2,12 +2,10 @@ package irr.ui.addons;
 
 import flixel.FlxBasic;
 import flixel.FlxG;
-import flixel.FlxObject;
 import flixel.FlxSprite;
 import flixel.addons.ui.FlxUI9SliceSprite;
 import irr.ui.addons.SuffUIButton;
 import flixel.addons.ui.FlxUIGroup;
-import flixel.input.mouse.FlxMouseEvent;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import openfl.geom.Rectangle;

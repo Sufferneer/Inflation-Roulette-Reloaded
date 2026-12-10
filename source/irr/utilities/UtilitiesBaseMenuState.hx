@@ -4,6 +4,13 @@ import irr.states.MainMenuState;
 import flixel.addons.display.FlxGridOverlay;
 import irr.ui.objects.SuffIconButton;
 import irr.utilities.states.UtilitiesMainMenuState;
+import irr.ui.SuffState;
+import flixel.addons.display.FlxBackdrop;
+import irr.backend.Utilities;
+import flixel.FlxG;
+import irr.backend.Controls;
+
+using StringTools;
 
 class UtilitiesBaseMenuState extends SuffState {
 	public var bg:FlxBackdrop;
@@ -16,8 +23,8 @@ class UtilitiesBaseMenuState extends SuffState {
 		loadedPath = value.replace('\\', '/');
 		return value;
 	}
-	
-	override function create() {
+
+	public override function create() {
 		musicList = Utilities.textFileToArray('data/utilities/musicList.txt');
 
 		super.create();
@@ -43,11 +50,10 @@ class UtilitiesBaseMenuState extends SuffState {
 		};
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
-		if (escapeToLeave && Controls.justPressed('exit')) {
+		if (escapeToLeave && Controls.justPressed('exit'))
 			leaveMenu();
-		}
 	}
 
 	public function leaveMenu() {

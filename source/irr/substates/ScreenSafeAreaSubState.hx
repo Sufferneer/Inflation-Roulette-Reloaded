@@ -3,6 +3,15 @@ import irr.ui.objects.SuffSlider;
 import irr.ui.objects.SuffIconButton;
 import irr.backend.ScreenSafeArea;
 import openfl.display.Screen;
+import irr.ui.SuffSubState;
+import flixel.FlxSprite;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import irr.backend.Paths;
+import flixel.FlxG;
+import flixel.text.FlxText;
+import irr.backend.Preferences;
+import irr.backend.Controls;
 
 class ScreenSafeAreaSubState extends SuffSubState {
 	var bounds:FlxSprite;
@@ -80,7 +89,7 @@ class ScreenSafeAreaSubState extends SuffSubState {
 		add(exitButton);
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (Controls.justPressed('exit'))

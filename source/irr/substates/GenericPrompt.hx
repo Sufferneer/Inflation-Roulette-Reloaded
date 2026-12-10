@@ -1,6 +1,12 @@
 package irr.substates;
 
 import irr.ui.objects.SuffBox;
+import irr.ui.SuffSubState;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import flixel.FlxG;
+import irr.backend.Language;
+import irr.ui.objects.SuffButton;
 
 class GenericPrompt extends SuffSubState {
 	public function new(message:String, ?okFunction:Void->Void = null, boxWidth:Int = 640) {
@@ -30,9 +36,5 @@ class GenericPrompt extends SuffSubState {
 			close();
 		}
 		add(okButton);
-	}
-
-	override function update(elapsed:Float) {
-		super.update(elapsed);
 	}
 }

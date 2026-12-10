@@ -12,6 +12,13 @@ import irr.backend.typedefs.CreditsTextData;
 import haxe.Json;
 import irr.substates.HyperlinkPrompt;
 import irr.shaders.OutlineShader;
+import irr.ui.SuffState;
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import irr.backend.Language;
+import irr.backend.WindowUtil;
+import flixel.FlxG;
 
 class CreditsState extends SuffState {
 	var creditsTxt:Array<CreditsTextData> = [];

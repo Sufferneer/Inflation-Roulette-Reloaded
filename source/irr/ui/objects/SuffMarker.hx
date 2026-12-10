@@ -1,5 +1,9 @@
 package irr.ui.objects;
 
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
+import irr.backend.Paths;
+
 class SuffMarker extends FlxSprite {
 	public function new(x:Float = 0, y:Float = 0, ?color:FlxColor = 0xFFFFFFFF) {
 		super(x, y);

@@ -1,6 +1,12 @@
 package irr.ui.objects;
 
 import irr.states.extras.GalleryArtworkViewState;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import irr.backend.Language;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.addons.transition.FlxTransitionableState;
 
 using flixel.util.FlxBitmapDataUtil;
 

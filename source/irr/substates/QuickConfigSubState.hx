@@ -11,6 +11,15 @@ import irr.ui.objects.SuffSlider;
 import flixel.group.FlxSpriteContainer.FlxTypedSpriteContainer;
 import irr.ui.objects.FillerCard;
 import irr.ui.objects.StageMiniCard;
+import irr.ui.SuffSubState;
+import irr.ui.objects.SuffButton;
+import flixel.FlxSprite;
+import flixel.FlxG;
+import flixel.text.FlxText;
+import irr.backend.ScreenSafeArea;
+import irr.backend.Language;
+import irr.backend.Constants;
+import irr.backend.Controls;
 
 class QuickConfigSubState extends SuffSubState {
 	var exitButton:SuffIconButton;
@@ -201,7 +210,7 @@ class QuickConfigSubState extends SuffSubState {
 		close();
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (Controls.justPressed('exit')) {

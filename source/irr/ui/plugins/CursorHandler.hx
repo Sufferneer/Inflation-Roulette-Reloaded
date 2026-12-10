@@ -1,5 +1,9 @@
 package irr.ui.plugins;
 import irr.ui.plugins.CursorHandler;
+import flixel.FlxBasic;
+import flixel.FlxG;
+import irr.backend.Paths;
+import irr.backend.Preferences;
 
 class CursorHandler extends FlxBasic {
 	public static var instance:Null<CursorHandler> = null;

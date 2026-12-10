@@ -1,5 +1,10 @@
 package irr.ui.objects;
 
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxSprite;
+import irr.backend.Preferences;
+import irr.backend.Paths;
+
 class JukeboxRecord extends FlxSpriteGroup {
 	var label:FlxSprite;
 	var base:FlxSprite;

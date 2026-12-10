@@ -1,5 +1,17 @@
 package irr.states.easterEggStartups;
 
+import irr.ui.SuffState;
+import irr.backend.WindowUtil;
+import flixel.FlxSprite;
+import irr.backend.Constants;
+import flixel.group.FlxContainer;
+import flixel.sound.FlxSound;
+import flixel.util.FlxTimer;
+import irr.backend.Paths;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Controls;
+import flixel.FlxG;
+
 class ClassicStartupState extends SuffState {
 	public override function create() {
 		super.create();
@@ -71,7 +83,7 @@ class ClassicStartupState extends SuffState {
 		});
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (Controls.justPressed('exit') || Controls.justPressed('shoot') || FlxG.mouse.justPressed) {

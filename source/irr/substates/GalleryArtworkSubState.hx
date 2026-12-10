@@ -6,6 +6,18 @@ import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
 import irr.backend.typedefs.GalleryArtworkMetadata;
 import tjson.TJSON as Json;
 import irr.shaders.CheckerboardShader;
+import flixel.FlxSprite;
+import irr.ui.SuffSubState;
+import flixel.text.FlxText;
+import flixel.FlxG;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import irr.backend.Paths;
+import irr.backend.ScreenSafeArea;
+import irr.backend.Controls;
+import flixel.math.FlxMath;
+import irr.backend.Language;
+import irr.backend.Preferences;
 
 class GalleryArtworkSubState extends SuffSubState {
 	var allowInput:Bool = false;

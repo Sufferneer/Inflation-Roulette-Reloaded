@@ -1,6 +1,10 @@
 package irr.ui.objects;
 
 import irr.backend.typedefs.AddonMetadata;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.backend.Paths;
+import sys.FileSystem;
 
 class AddonMenuItem extends SuffButton {
 	public static final spacing:Int = 10;

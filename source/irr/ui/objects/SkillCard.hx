@@ -1,6 +1,11 @@
 package irr.ui.objects;
 
 import irr.backend.Skill;
+import flixel.text.FlxText;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import irr.backend.Utilities;
+import irr.backend.Language;
 
 class SkillCard extends SuffButton {
 	public var skill:Skill;

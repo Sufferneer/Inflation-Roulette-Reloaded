@@ -1,6 +1,11 @@
 package irr.objects.particles;
 
 import irr.states.PlayState;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import irr.backend.Constants;
+import flixel.FlxG;
+import flixel.tweens.FlxTween;
 
 class HoseboundChain extends FlxSprite {
 	public function new(x:Float = 0, y:Float = 0, playerIndex:Int = 0) {

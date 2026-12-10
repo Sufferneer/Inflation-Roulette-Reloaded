@@ -1,5 +1,9 @@
 package irr.ui.objects;
 
+import irr.backend.Preferences;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+
 class GameLogo extends FlxSprite {
 	public static final logoScale:Float = 0.4;
 
@@ -11,9 +15,5 @@ class GameLogo extends FlxSprite {
 		loadGraphic(Paths.getImage('ui/menus/gameLogo'));
 		scale.set(logoScale, logoScale);
 		updateHitbox();
-	}
-
-	public override function update(elapsed:Float) {
-		super.update(elapsed);
 	}
 }

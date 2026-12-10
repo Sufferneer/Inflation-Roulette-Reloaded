@@ -14,6 +14,16 @@ import irr.utilities.states.CharacterCreatorState;
 import irr.ui.objects.SuffTextButton;
 import irr.ui.objects.SuffSlider;
 import irr.objects.Character;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import flixel.math.FlxPoint;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import flixel.FlxG;
+import irr.ui.objects.SuffButton;
+import irr.backend.Paths;
+import sys.FileSystem;
+import irr.backend.Controls;
 
 class OffsetEditorSubstate extends UtilitiesBaseMenuSubState {
 	var sprite:FlxSprite;
@@ -134,7 +144,7 @@ class OffsetEditorSubstate extends UtilitiesBaseMenuSubState {
 		super.leaveMenu();
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		var stepSize:Int = 1;
 		if (FlxG.keys.anyPressed([SHIFT, CONTROL])) stepSize = 10;
 		if (Controls.justPressed('left')) {

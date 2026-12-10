@@ -1,6 +1,10 @@
 package irr.objects.particles;
 
 import irr.states.PlayState;
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.FlxG;
+import flixel.math.FlxMath;
 
 class Puff extends FlxSprite {
 	var floorY:Float = 690;

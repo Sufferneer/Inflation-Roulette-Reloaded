@@ -1,6 +1,12 @@
 package irr.substates;
 
 import irr.ui.objects.SuffBox;
+import irr.ui.SuffSubState;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.ui.objects.SuffButton;
+import irr.backend.Language;
+import flixel.FlxG;
 
 class ChoicePrompt extends SuffSubState {
 	public function new(message:String, ?yesFunction:Void->Void = null, ?noFunction:Void->Void = null, boxWidth:Float = 640, flipChoices:Bool = false) {

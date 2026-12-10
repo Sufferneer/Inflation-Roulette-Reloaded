@@ -1,5 +1,10 @@
 package irr.objects.particles;
 
+import flixel.FlxSprite;
+import irr.backend.Paths;
+import flixel.FlxG;
+import irr.backend.Preferences;
+
 class Sparkle extends FlxSprite {
 	static final framerates:Array<Int> = [18, 30];
 	public var finishCallback:Sparkle->Void = null;

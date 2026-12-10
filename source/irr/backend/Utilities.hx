@@ -6,6 +6,17 @@ import openfl.Lib;
 import lime.utils.Assets;
 import openfl.utils.Assets as OpenFlAssets;
 import hre.RegExp;
+import flixel.FlxSprite;
+import flixel.util.FlxColor;
+import flixel.FlxG;
+import flixel.math.FlxMath;
+import flixel.math.FlxPoint;
+import flixel.util.FlxSave;
+import flixel.input.keyboard.FlxKey;
+import sys.FileSystem;
+import sys.io.File;
+
+using StringTools;
 
 /**
  * Utilities for various functions.
