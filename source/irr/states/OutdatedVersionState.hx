@@ -7,6 +7,8 @@ import irr.backend.Language;
 import flixel.text.FlxText;
 import irr.ui.objects.SuffButton;
 import flixel.FlxG;
+import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Controls;
 
 class OutdatedVersionState extends SuffState {
 	var exiting:Bool = false;

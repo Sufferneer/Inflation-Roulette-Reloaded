@@ -1,5 +1,6 @@
 package irr.substates;
 
+import flash.net.FileFilter;
 import irr.ui.objects.SuffBoolean;
 import irr.ui.objects.SuffIconButton;
 import irr.ui.objects.SuffSlider;
@@ -26,6 +27,14 @@ import irr.ui.plugins.Tooltip;
 import flixel.text.FlxText;
 import irr.ui.objects.SuffButton;
 import irr.backend.Controls;
+import flixel.util.FlxColor;
+import irr.backend.FileDialogHandler;
+import sys.io.File;
+import tjson.TJSON as Json;
+import haxe.DynamicAccess;
+import irr.backend.Achievements;
+import irr.backend.Trinkets;
+import haxe.io.Error;
 
 class OptionsSubState extends SuffSubState {
 	public static var notInGame:Bool = true;
@@ -240,6 +249,14 @@ class OptionsSubState extends SuffSubState {
 		// AUDIO SETTINGS
 		createHeading('audio');
 
+		createSliderOption('masterVolume', function(value:Float) {
+			Preferences.data.masterVolume = value;
+			FlxG.sound.volume = Preferences.data.masterVolume;
+			SuffState.playSound(Paths.getSoundRandom('game/weapon', 1, 3));
+		}, 0.0, 1.0, 0.05, function(value:Float) {
+			return Math.round(value * 100) + '%';
+		}, Preferences.data.masterVolume, LOGARITHMIC);
+
 		createSliderOption('musicVolume', function(value:Float) {
 			Preferences.data.musicVolume = value;
 			if (notInGame)
@@ -346,11 +363,47 @@ class OptionsSubState extends SuffSubState {
 
 		if (notInGame) {
 			createHeading('save');
+			createButtonOption('importSaveData', function() {
+				var fileDialog = new FileDialogHandler();
+				fileDialog.open(null, Language.getPhrase('option.importSaveData.name'), [new FileFilter('JSON', 'json')], function () {
+					openSubState(new DangerChoicePrompt(Language.getPhrase('overrideSave.prompt'), function() {
+						var backupAchievements:Map<String, Dynamic> = Achievements.progress.copy();
+						var backupTrinkets:Map<String, Bool> = Trinkets.progress.copy();
+						var backupCurrency:Int = Trinkets.currency;
+						try {
+							var rawJson = File.getContent(fileDialog.path);
+							var saveData:DynamicAccess<Dynamic> = Json.parse(rawJson);
+							var achievementData:DynamicAccess<Dynamic> = saveData.get('achievements');
+							if (achievementData != null) {
+								for (key => value in achievementData)
+									Achievements.progress[key] = value;
+							}
+							var trinketsData:DynamicAccess<Bool> = saveData.get('trinkets');
+							if (trinketsData != null) {
+								for (key => value in trinketsData)
+									Trinkets.progress[key] = value;
+							}
+							var currencyData:Int = saveData.get('currency');
+							Trinkets.currency = currencyData ?? 0;
+
+							FlxG.save.data.achievements = Achievements.progress;
+							FlxG.save.data.trinkets = Trinkets.progress;
+							FlxG.save.data.currency = Trinkets.currency;
+							FlxG.save.flush();
+						} catch(e:Dynamic) {
+							Achievements.progress = backupAchievements;
+							Trinkets.progress = backupTrinkets;
+							Trinkets.currency = backupCurrency;
+							openSubState(new ErrorPrompt('Error importing save JSON:\n\n' + e + '\n\nAll overrides mid-way are reversed.'));
+						}
+					}));
+				});
+			});
 			createButtonOption('exportSaveData', function() {
 				var save = new FlxSave();
 				save.bind('game', Utilities.getSavePath());
-				var saveText = haxe.Json.stringify(save.data, '\t');
-				trace(saveText);
+				var fileDialog = new FileDialogHandler();
+				fileDialog.save('irr_saveData.json', haxe.Json.stringify(save.data, '\t'));
 			});
 			createHeading('danger');
 			createButtonOption('resetToDefault', function() {

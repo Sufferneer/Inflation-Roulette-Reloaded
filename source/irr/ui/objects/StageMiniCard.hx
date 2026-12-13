@@ -8,6 +8,7 @@ import flixel.math.FlxPoint;
 import flixel.math.FlxRect;
 import irr.backend.Utilities;
 import irr.backend.Language;
+import flixel.util.FlxColor;
 
 class StageMiniCard extends SuffButton {
 	public var stage:String;

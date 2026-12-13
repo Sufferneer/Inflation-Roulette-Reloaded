@@ -1,6 +1,10 @@
 package irr.substates;
 
 import irr.states.AchievementsState;
+import irr.backend.Language;
+import irr.ui.SuffState;
+import irr.backend.Paths;
+import irr.backend.Achievements;
 
 class ResetAchievementPrompt extends DangerChoicePrompt {
 	public function new(id:String) {

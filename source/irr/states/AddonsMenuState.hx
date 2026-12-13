@@ -20,6 +20,7 @@ import flixel.math.FlxMath;
 import sys.FileSystem;
 import flixel.tweens.FlxTween;
 import irr.backend.Controls;
+import flixel.util.FlxColor;
 
 using StringTools;
 

@@ -19,6 +19,16 @@ import irr.backend.Paths;
 import irr.backend.Language;
 import irr.backend.WindowUtil;
 import flixel.FlxG;
+import flixel.util.FlxTimer;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.text.FlxText;
+import flixel.util.FlxColor;
+import irr.ui.objects.SuffButton;
+import irr.backend.ScreenSafeArea;
+import flixel.math.FlxMath;
+import irr.backend.Preferences;
+import irr.backend.Controls;
 
 class CreditsState extends SuffState {
 	var creditsTxt:Array<CreditsTextData> = [];

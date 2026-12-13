@@ -227,8 +227,6 @@ class GalleryEntryState extends SuffState {
 	var descriptionRate:Float = 1;
 	var descriptionCurChar:Int = 0;
 
-	final PAUSE_PUNCTUATION:String = ',.?!:;~';
-
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
@@ -246,7 +244,7 @@ class GalleryEntryState extends SuffState {
 				SuffState.playUISound(Paths.getSound('ui/typeEnter'));
 			}
 			descriptionTick = 0;
-			if (PAUSE_PUNCTUATION.contains(curChar))
+			if (Language.dialoguePausedCharacters.contains(curChar))
 				descriptionTick = -0.125;
 			descriptionCurChar++;
 			if (descriptionCurChar == descriptionText.length)

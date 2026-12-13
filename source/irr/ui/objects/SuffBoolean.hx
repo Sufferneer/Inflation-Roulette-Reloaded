@@ -2,6 +2,7 @@ package irr.ui.objects;
 
 import flixel.FlxSprite;
 import irr.backend.Paths;
+import flixel.FlxG;
 
 class SuffBoolean extends SuffButton {
 	public var currentValue(default, set):Bool;

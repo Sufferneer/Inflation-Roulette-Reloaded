@@ -7,7 +7,16 @@ import irr.utilities.substates.NewSpriteProjectPrompt;
 import irr.substates.GenericPrompt;
 import irr.ui.objects.SuffIconButton;
 import irr.utilities.backend.LangFileConvert;
-import openfl.net.FileFilter;
+import flash.net.FileFilter;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import irr.backend.Utilities;
+import irr.ui.SuffState;
+import sys.FileSystem;
+import flixel.util.FlxSave;
+import flixel.FlxG;
+import irr.ui.objects.SuffButton;
+import sys.io.File;
 
 using StringTools;
 
@@ -23,7 +32,7 @@ class UtilitiesMainMenuState extends UtilitiesBaseMenuState {
 	final buttonSpacing:Float = 20;
 	public static var initialized:Bool = false;
 
-	override function create() {
+	public override function create() {
 		super.create();
 
 		resetTitle();

@@ -1,7 +1,5 @@
 package irr.substates;
 
-import irr.states.extras.GalleryMainMenuState;
-import irr.states.extras.JukeboxState;
 import irr.ui.objects.SuffIconButton;
 import irr.ui.objects.BackgroundButton;
 import irr.ui.SuffSubState;
@@ -14,6 +12,7 @@ import flixel.text.FlxText;
 import flixel.tweens.FlxEase;
 import irr.backend.ScreenSafeArea;
 import irr.backend.Controls;
+import flixel.util.FlxColor;
 
 class SocialsSubState extends SuffSubState {
 	var exitButton:SuffIconButton;

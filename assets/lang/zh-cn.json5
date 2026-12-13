@@ -80,7 +80,8 @@
     "mainMenu.addons": "附加包",
     // Utilities means Modding Utilities
     "mainMenu.utilities": "制作工具",
-    "mainMenu.extras": "额外",
+    // "mainMenu.extras": "额外",
+    "mainMenu.trinkets": "饰品",
     "mainMenu.socials": "社群媒体",
 
 	"socialsMenu.windowDisplay": "社群媒体",
@@ -148,6 +149,8 @@
     "optionsMenu.heading.cursor": "光标",
     "optionsMenu.heading.technical": "技术",
     "optionsMenu.heading.debugText": "调试文字",
+    "optionsMenu.heading.save": "存档",
+    "optionsMenu.heading.danger": "危险区域",
 
     "option.skipEliminatedPlayers.name": "跳过淘汰者",
     "option.skipEliminatedPlayers.description": "被击败的玩家在轮到他们行动时不会播放动画。",
@@ -173,6 +176,7 @@
     "option.controls.debug": "调试",
     "option.controls.keybind.debug1": "调试键 #1",
     "option.controls.keybind.debug2": "调试键 #2",
+    "option.controls.danger": "危险区域",
     
     // 1: Keybind Name, 2: Key Orientation (Primary/Secondary)
     "option.controls.bindingKey.title": "配置%1\n%2键",
@@ -274,6 +278,8 @@
     "option.showMusicToast.description": "播放背景音乐时，会显示音乐名称及其作者的通知。",
     "option.enableLetterbox.name": "黑边",
     "option.enableLetterbox.description": "在玩家动画和过场动画期间，在屏幕顶部和底部两侧显示黑边。",
+    "option.masterVolume.name": "主音量",
+    "option.masterVolume.description": "所有声音的音量百分比。",
     "option.musicVolume.name": "音乐音量",
     "option.musicVolume.description": "背景音乐的音量百分比。",
     "option.gameSoundVolume.name": "游戏音量",
@@ -308,6 +314,17 @@
     "option.showMemoryUsageOnDebugText.description": "在调试文字中显示垃圾回收功能使用的内存量。",
     "option.showCurrentStateOnDebugText.name": "目前菜单",
     "option.showCurrentStateOnDebugText.description": "在调试文字中显示目前正在浏览的菜单。",
+    "option.resetToDefault.name": "重设为预设值",
+    "option.resetToDefault.description": "将所有快捷键与各项设定还原至初始状态。",
+    "option.importSaveData.name": "汇入存档资料",
+    "option.importSaveData.description": "从 JSON 档案汇入存档资料。",
+    "option.exportSaveData.name": "汇出存档资料",
+    "option.exportSaveData.description": "将目前的存档资料汇出为 JSON 档案，包含成就进度与已购买的饰品。",
+
+    "overrideSave.prompt": "这将覆盖所有的成就进度与饰品购买纪录。\n确定要继续吗？",
+    "resetSave.prompt": "这将重置所有的成就进度与饰品购买纪录。\n确定要继续吗？",
+    "resetOptionsMenu.prompt": "这将把所有选项重置为初始状态，包含所有的快捷键与设定。\n确定要继续吗？",
+    "resetKeybindsMenu.prompt": "这将把所有的快捷键重置为初始状态。\n确定要继续吗？",
 
     "addonsMenu.windowDisplay": "附加包",
     "addonsMenu.authors": "作者名单：",
@@ -428,7 +445,7 @@
     "stage.shitfucks.description": "出名的咖啡店。里面绝对没有任何不可告人的事。",
     // Paprika Beachside: Beach themed background. Held in somewhere of a beach resort.
     // You do not have to transliterate Paprika.
-    "stage.beach.name": "红椒海滩俱乐部",
+    "stage.beach.name": "红椒海滩度假村",
     "stage.beach.description": "一家海滨度假村。以其夜总会和蜜月胜地而闻名。",
     // Orchid Labs: Independent laboratory, this time they're testing the Pump Gun.
     // They are doing... product testing. Certainly, no test subjects were harmed.
@@ -770,9 +787,9 @@
 
     "filler.air.name": "空气",
     "filler.air.description": "默认选项。子弹内装满了压缩二氧化碳。",
-    "filler.water.name": "开水",
+    "filler.water.name": "水",
     "filler.water.description": "过量饮用可能导致口漏。",
-    "filler.soda.name": "汽水",
+    "filler.soda.name": "苏打水",
     "filler.soda.description": "甘甜和有气的饮料品牌。",
     "filler.slime.name": "史莱姆",
     "filler.slime.description": "发光的藻类，在肠道内进行繁殖。会在宿主体内蠕动，吸取宿主的DNA。",
@@ -810,5 +827,162 @@
         "正在祈求怜悯"
     ],
 
-	"hyperlink.prompt": "确定在浏览器中开启此连结吗？\n\n%1"
+	"hyperlink.prompt": "确定在浏览器中开启此连结吗？\n\n%1",
+    "dialogue.silentCharacters": [
+        ",", ".", ";", ":", "!", "?", "~", "(", ")", "-",
+        "，", "。", "；", "：", "！", "？", "～", "（", "）", "—"
+    ],
+    "dialogue.pausedCharacters": [
+        ",", ".", ";", ":", "!", "?", "~",
+        "，", "。", "；", "：", "！", "？", "～"
+    ],
+
+    "trinketsMenu.windowDisplay": "珍奇小物宝库",
+    "trinketsMenu.dialogue.firstOpen": [
+        "你好，欢迎来到我的「珍奇小物宝库」！～",
+        "我就是打理这儿的那位女士～",
+        "看样子你是第一次来我店里吧？来，让我带你逛逛～",
+        "在你左手边，是我放着所有珍奇宝物的地方。",
+        "按理说，这个架子是不对外展示的……不过嘛……既然你看起来挺有格调，那我就让你看看吧。",
+        "嘿，看来你已经拿到第一批代币了！这些就是你可以用来消费！所以，想买什么就尽管买吧！……前提是你的代币足够哦～",
+        "在您右侧，就是我所说的店里\"额外区域\"，里面收录了你曾遇见过的人物的图片和背景资料。",
+        "你还可以欣赏我亲自创作的音乐！我可是花了很多心血才完成的……",
+        "好啦，去吧！逛逛这里，看看内容，听听我的音乐；要是你打算花点钱，那就买些我的小玩意儿吧！我会在这里等你哦～"
+    ],
+    "trinketsMenu.dialogue.open": [
+        "欢迎光临！",
+        "嗨～",
+        "随便看看！",
+        "想听听我的混音带吗？",
+        "想尝尝我的水果宾治吗？"
+    ],
+    "trinketsMenu.dialogue.close": [
+        "再见！",
+        "拜拜！",
+        "欢迎下次光临！"
+    ],
+    "trinketsMenu.dialogue.shopOpen": [
+        "想买什么？",
+        "商品已备好！",
+        "你想要什么？",
+        "任你挑选！"
+    ],
+    "trinketsMenu.dialogue.shopOpenPurchasedAll": [
+        "你已经买光了！",
+        "你全买光了！",
+        "你想看看货架吗？"
+    ],
+    "trinketsMenu.dialogue.shopPurchase": [
+        "谢谢惠顾！",
+        "是你的了，朋友～",
+        "给你！",
+        "请享用！",
+        "很高兴与你交易～"
+    ],
+    "trinketsMenu.dialogue.extrasOpen": [
+        "看看！",
+        "瞧瞧～",
+        "有喜欢的吗？"
+    ],
+    "trinketsMenu.dialogue.talkOpen": [
+        "你想聊什么？",
+        "最近怎样？",
+        "聊聊吧！"
+    ],
+    "trinketsMenu.dialogue.talkRepeated": [
+        "我发誓我以前回答过这个问题…",
+        "如果你上次没听见…",
+        "让我再说一遍…"
+    ],
+    "trinketsMenu.talk.whoAreYou": "你是誰？",
+    "trinketsMenu.talk.whereAreWe": "我們在哪裡？",
+    "trinketsMenu.talk.offers": "你提供什麼？",
+    "trinketsMenu.talk.favoriteItem": "最喜歡的物品？",
+    "trinketsMenu.talk.maxPressure": "可承受多少個泵？",
+    "trinketsMenu.dialogue.talk.whoAreYou": [
+        "我是店主呀，傻瓜～",
+        "我是你的供应商、朋友、商业伙伴……随你怎么称呼都行！",
+        "吓？想让我说得更具体点？嗯……你可以叫我\"米拉\"。",
+        "我是射手座。同时也是收藏家、机械师和音乐家。",
+        "这家店不久前才开的，毕竟我终于想好该怎么发挥自己的专长了。",
+        "总之，随时欢迎找我聊天，或是欣赏一下我的作品哦～"
+    ],
+    "trinketsMenu.dialogue.talk.whereAreWe": [
+        "我们现在身处\"奇珍异宝藏宝库\"。",
+        "这里是各种机械、化学与神秘玩意的集中地！",
+        "我才刚签下租约没多久，不过我可没打算把这地方收拾好。",
+        "东西只要还能用，就没必要去修它，对吧？",
+        "至于具体位置呢……我们位于某地，座落在某时。"
+    ],
+    "trinketsMenu.dialogue.talk.offers": [
+        "我这儿提供各式各样的商品与服务。",
+        "像是玩具、古董机器、于法律边缘的武器……",
+        "我还可以帮你拟定契约、签署文件，甚至升级你的武器！",
+        "不过，唯独有一样东西我不提供……",
+        "我不提供「表演」类的服务。",
+        "我这人……比较害羞嘛……",
+        "但如果还有什么需要帮忙的，随时来找找我吧～"
+    ],
+    "trinketsMenu.dialogue.talk.favoriteItem": [
+        "我最喜欢的东西绝对是*自动点唱机*。",
+        "因为不仅每个齿轮和线路都是我从零开始制作的，连音乐也是我创作的！",
+        "绝对是我的毕生杰作。有时候连我自己都舍不得它……",
+        "不过你要是拿走也没关系。我家里还有好几个呢。"
+    ],
+    "trinketsMenu.dialogue.talk.maxPressure": [
+        "哦，真是个奇怪的问题～",
+        "这到底是什么意思～……",
+        "……",
+        "……",
+        "三。"
+    ],
+
+    "trinket.contractSynda.name": "演员合约（鲜达）",
+    "trinket.contractSynda.description": "解锁鲜西娅・达阿斯。",
+    "trinket.contractSynda.dialogue": "这小姐说她需要钱动手术。不过，她看起来也挺迷人呢～",
+    "trinket.contractJacob.name": "演员合约（雅各布・哥丁顿）",
+    "trinket.contractJacob.description": "解锁雅各布・哥丁顿。",
+    "trinket.contractJacob.dialogue": "签名看起来像是伪造的。你确定他想加入吗？",
+    "trinket.contractDrey.name": "演员合约（德雷）",
+    "trinket.contractDrey.description": "解锁德雷・史嘉莉。",
+    "trinket.contractDrey.dialogue": "你之前给过她钱吗？我猜她这是在回报你呢。",
+    "trinket.contractLephore.name": "演员合约（雷福尔）",
+    "trinket.contractLephore.description": "解锁雷福尔・弗鲁蒂格。",
+    "trinket.contractLephore.dialogue": "上面写她是以前的成员。很高兴看到她想再次加入呢～",
+    "trinket.contractBun.name": "演员合约（小邦）",
+    "trinket.contractBun.description": "解锁小邦。",
+    "trinket.contractBun.dialogue": "他看起来就像那种空有外表、毫无才艺的\"网红预备役\"，笑死。",
+    "trinket.permitLab.name": "拍摄许可证（紫甄实验室）",
+    "trinket.permitLab.description": "解锁紫甄实验室。",
+    "trinket.permitLab.dialogue": "听说这间实验室没有遵守工作安全条例……",
+    "trinket.permitBeach.name": "拍摄许可证（红椒海滩度假村）",
+    "trinket.permitBeach.description": "解锁红椒海滩度假村。",
+    "trinket.permitBeach.dialogue": "你一定要去夜总会看看哦～不过我自己是比较喜欢海滩。",
+    "trinket.permitStripclub.name": "拍摄许可证（霓虹气球俱乐部）",
+    "trinket.permitStripclub.description": "解锁霓虹气球俱乐部。",
+    "trinket.permitStripclub.dialogue": "你在里面到底在拍什么呀，真的淘气～",
+    "trinket.canisterWater.name": "气枪用罐（水）",
+    "trinket.canisterWater.description": "解锁水（填充物）。",
+    "trinket.canisterWater.dialogue": "他们到底是怎么把那么多水，塞进这颗小小的颗粒里的！",
+    "trinket.canisterSoda.name": "气枪用罐（苏打水）",
+    "trinket.canisterSoda.description": "解锁苏打水（填充物）。",
+    "trinket.canisterSoda.dialogue": "橙味汽水……嗯……",
+    "trinket.canisterSlime.name": "气枪用罐（史莱姆）",
+    "trinket.canisterSlime.description": "解锁史莱姆（填充物）。",
+    "trinket.canisterSlime.dialogue": "这是我在实验室里找到的……来自犯罪现场……别问了……",
+    "trinket.canisterBerry.name": "气枪用罐（蓝莓）",
+    "trinket.canisterBerry.description": "解锁史莱姆（填充物）。",
+    "trinket.canisterBerry.dialogue": "我不确定这东西安不安全……标签上写着它经过强烈辐射照射？",
+    "trinket.artifactStageMusic.name": "自动点唱机",
+    "trinket.artifactStageMusic.description": "解锁背景专属音乐。",
+    "trinket.artifactStageMusic.dialogue": "里面收录了我亲手制作的混音作品哦～它会根据你身处的环境，自动变换音乐！",
+    "trinket.artifactRubbing.name": "机㭜手套",
+    "trinket.artifactRubbing.description": "解锁揉肚。",
+    "trinket.artifactRubbing.dialogue": "它可以在半空悬浮！就像某种……幽灵手一样～",
+    "trinket.artifactPlayerCountSlider.name": "打卡机",
+    "trinket.artifactPlayerCountSlider.description": "解锁玩家人数滑杆。",
+    "trinket.artifactPlayerCountSlider.dialogue": "虽然看起来有点过时，但在派对游戏里相当有用呢！",
+    "trinket.artifactStageRules.name": "谜之药水",
+    "trinket.artifactStageRules.description": "解锁背景专属的游戏规则。",
+    "trinket.artifactStageRules.dialogue": "从各处随手找来的东西做成的～"
 }

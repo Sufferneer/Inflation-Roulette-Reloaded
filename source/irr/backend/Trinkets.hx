@@ -1,7 +1,7 @@
 package irr.backend;
 
-import irr.backend.typedefs.AchievementData;
 import irr.backend.typedefs.TrinketData;
+import flixel.FlxG;
 
 class Trinkets {
 	public static var IDs:Array<String> = [];
@@ -36,8 +36,9 @@ class Trinkets {
 		IDs = [];
 		list = [];
 
-		var saveCurrency:Null<Int> = FlxG.save.data.currency;
-		currency = saveCurrency ?? 0;
+		if (FlxG.save.data == null || FlxG.save.data.currency == null)
+			FlxG.save.data.currency = 0;
+		currency = FlxG.save.data.currency;
 
 		initTrinket('contractSynda', {
 			price: 60,

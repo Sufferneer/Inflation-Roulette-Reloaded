@@ -11,6 +11,11 @@ import irr.backend.WindowUtil;
 import flixel.tweens.FlxTween;
 import flixel.FlxG;
 import irr.ui.SuffState;
+import flixel.util.FlxColor;
+import flixel.text.FlxText;
+import flixel.tweens.FlxEase;
+import irr.backend.ScreenSafeArea;
+import irr.backend.Controls;
 
 class ExtrasSubState extends SuffSubState {
 	var exitButton:SuffIconButton;

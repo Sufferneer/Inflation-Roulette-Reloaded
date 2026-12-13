@@ -25,6 +25,9 @@ class Language {
 	public static var phrasesCount:Map<String, Int> = [];
 	public static var languageFormats:Map<String, LanguageFormat> = []; // Language ID => LanguageFormat
 
+	public static var dialogueSilentCharacters:Array<String> = [',', '.', ';', ':', '!', '?', '~', '(', ')', '-'];
+	public static var dialoguePausedCharacters:Array<String> = [',', '.', ';', ':', '!', '?', '~'];
+
 	public static function initialize() {
 		var prefLang = Preferences.data.language.split('-');
 		if (prefLang.length > 1) {
@@ -46,6 +49,9 @@ class Language {
 			fallbackKeys = fetchKeys(defaultLanguage);
 
 		FlxAssets.FONT_DEFAULT = Paths.getFont('default');
+
+		dialogueSilentCharacters = getPhraseArray('dialogue.silentCharacters');
+		dialoguePausedCharacters = getPhraseArray('dialogue.pausedCharacters');
 	}
 
 	public static function getCompletionProgress(languageKey:String) {
@@ -304,7 +310,7 @@ class Language {
 		return phrase;
 	}
 
-	public static function getPhraseList(key:String, parameters:Array<Dynamic> = null, placeholder:Array<String> = null):Array<String> {
+	public static function getPhraseArray(key:String, parameters:Array<Dynamic> = null, placeholder:Array<String> = null):Array<String> {
 		var phrase:Array<String> = phrases.get(key);
 		if (phrase == null) // Fallback to the default language if the phrase does not exist in the current language
 			phrase = fallbackPhrases.get(key);

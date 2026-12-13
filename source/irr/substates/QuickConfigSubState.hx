@@ -1,13 +1,9 @@
 package irr.substates;
 
 import irr.backend.Filler;
-import irr.backend.Gamemode;
 import irr.backend.Gameplay;
-import irr.states.CharacterSelectState;
 import irr.states.PlayState;
-import irr.ui.objects.SuffBox;
 import irr.ui.objects.SuffIconButton;
-import irr.ui.objects.SuffSlider;
 import flixel.group.FlxSpriteContainer.FlxTypedSpriteContainer;
 import irr.ui.objects.FillerCard;
 import irr.ui.objects.StageMiniCard;
@@ -20,6 +16,7 @@ import irr.backend.ScreenSafeArea;
 import irr.backend.Language;
 import irr.backend.Constants;
 import irr.backend.Controls;
+import flixel.util.FlxColor;
 
 class QuickConfigSubState extends SuffSubState {
 	var exitButton:SuffIconButton;

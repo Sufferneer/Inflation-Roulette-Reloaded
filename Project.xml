@@ -5,7 +5,7 @@
 	package="com.nicklysuffer.inflationroulette" packageName="com.nicklysuffer.inflationroulette"
 	main="Main" company="NicklySuffer" />
 
-	<set name="versionState" value="b.2" />
+	<set name="versionState" value="b.3" />
 	<haxedef name="versionState" value="${versionState}" />
 
 	<section if="android">
@@ -141,7 +141,7 @@
 	<!--<haxedef name="FLX_NO_GAMEPAD" />-->
 
 	<!--Disable the Flixel core sound tray-->
-	<!--<haxedef name="FLX_NO_SOUND_TRAY" />-->
+	<haxedef name="FLX_NO_SOUND_TRAY" />
 
 	<!--Disable the Flixel core focus lost screen-->
 	<haxedef name="FLX_NO_FOCUS_LOST_SCREEN" />

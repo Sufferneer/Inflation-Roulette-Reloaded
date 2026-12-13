@@ -49,7 +49,7 @@ class LunarDate {
 			var leYearSuffix = LunarDateConstants.YEAR;
 
 			return '$leYear$leYearSuffix（$leStem$leBranch$leYearSuffix）・農曆$leMonthPrefix$leMonth$leDate・$leZodiac$leYearSuffix';
-		} catch (e:Dynamic) {
+		} catch(e:Dynamic) {
 			return '${year}, ${month}-${date}';
 		}
 	}

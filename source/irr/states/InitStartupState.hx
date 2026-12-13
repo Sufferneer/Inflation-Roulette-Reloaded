@@ -12,6 +12,7 @@ import flixel.addons.transition.FlxTransitionableState;
 import flixel.util.FlxTimer;
 import flixel.FlxG;
 import irr.ui.SuffState;
+import irr.backend.Utilities;
 
 class InitStartupState extends SuffState {
 	public override function create() {
@@ -30,6 +31,7 @@ class InitStartupState extends SuffState {
 			}
 			#end
 			#if _ALLOW_EASTER_EGGS
+			FlxG.save.bind('preferences', Utilities.getSavePath());
 			if (FlxG.save.data != null && FlxG.save.data.easterEggStartup != null)
 				startupState = FlxG.save.data.easterEggStartup;
 			else {
@@ -37,6 +39,7 @@ class InitStartupState extends SuffState {
 			}
 			#end
 			FlxG.save.flush();
+			FlxG.save.bind('game', Utilities.getSavePath());
 			switch (startupState) {
 				#if _ALLOW_EASTER_EGGS
 				case 'imhighoncrack':

@@ -3,6 +3,9 @@ package irr.backend;
 import irr.backend.enums.AchievementTier;
 import irr.backend.enums.AchievementType;
 import irr.backend.typedefs.AchievementData;
+import flixel.math.FlxMath;
+import irr.ui.plugins.AchievementToast;
+import flixel.FlxG;
 
 class Achievements {
 	public static var list:Map<String, AchievementData> = new Map<String, AchievementData>();
@@ -81,7 +84,7 @@ class Achievements {
 		createAchievement('allCharacterWins', {
 			tier: GOOD,
 			type: LIST,
-			items: ['goober', 'shib', 'chester', 'asimo', 'synda', 'jacob', 'drey'],
+			items: ['goober', 'shib', 'chester', 'asimo', 'synda', 'jacob', 'drey', 'lephore', 'bun'],
 			itemTranslationKey: 'character.%.name.short'
 		});
 		createAchievement('allFillerWins', {
@@ -138,7 +141,7 @@ class Achievements {
 		}
 	}
 
-	public static function advanceProgress(id:String, progress:Array<Dynamic>) {
+	public static function advanceProgress(id:String, targetProgress:Array<Dynamic>) {
 		if (!enabled && Achievements.list[id]?.alwaysAchievable != true) {
 			trace('Cannot advance $id; Achievements disabled');
 			return;
@@ -152,10 +155,10 @@ class Achievements {
 			case BOOLEAN:
 				progress[id][0] = true;
 			case NUMBER:
-				progress[id][0] = Std.int(FlxMath.bound(progress[id][0] + progress[0], 0, Achievements.list[id].target));
+				progress[id][0] = Std.int(FlxMath.bound(progress[id][0] + targetProgress[0], 0, Achievements.list[id].target));
 			case LIST:
 				var requirements:Array<String> = progress.get(id);
-				for (item in progress) {
+				for (item in targetProgress) {
 					if (!requirements.contains(item))
 						requirements.push(item);
 				}

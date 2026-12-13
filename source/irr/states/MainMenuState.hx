@@ -33,6 +33,22 @@ import flixel.text.FlxText;
 import irr.ui.objects.SuffButton;
 import flixel.group.FlxSpriteGroup;
 import flixel.math.FlxPoint;
+import irr.backend.Paths;
+import irr.backend.WindowUtil;
+import flixel.FlxG;
+import flixel.math.FlxMath;
+import flixel.tweens.FlxTween;
+import irr.backend.Language;
+import irr.backend.ScreenSafeArea;
+import irr.backend.Preferences;
+import irr.backend.Constants;
+import flixel.tweens.FlxEase;
+import irr.backend.Utilities;
+import irr.backend.Achievements;
+import flixel.input.keyboard.FlxKey;
+import flixel.util.FlxColor;
+
+using StringTools;
 
 class MainMenuState extends SuffState {
 	public static var initialized:Bool = false;
@@ -68,7 +84,7 @@ class MainMenuState extends SuffState {
 		#end
 		['achievements'],
 		['options', 'language'],
-		['extras', 'socials']
+		['trinkets', 'socials']
 	];
 
 	var disabledMenuItems:Array<String> = [];
@@ -331,8 +347,8 @@ class MainMenuState extends SuffState {
 				SuffState.switchState(new LanguageSelectState());
 			case 'achievements':
 				SuffState.switchState(new AchievementsState());
-			case 'extras':
-				openSubState(new ExtrasSubState());
+			case 'trinkets':
+				SuffState.switchState(new TrinketsState());
 			case 'credits':
 				SuffState.switchState(new CreditsState());
 			case 'socials':
@@ -414,13 +430,12 @@ class MainMenuState extends SuffState {
 			}
 
 			if (FlxG.mouse.overlaps(bottomInfoTextGroup.members[bottomInfoTextGroup.members.length - 1])
-				&& FlxG.mouse.justPressed
-				&& (FlxG.save.data.easterEggStartup.length > 0 || currentEasterEggInput.length > 0)) {
+				&& FlxG.mouse.justPressed) {
 				currentEasterEggInput = '';
+				FlxG.save.bind('preferences', Utilities.getSavePath());
 				FlxG.save.data.easterEggStartup = '';
 				FlxG.save.flush();
-
-				SuffState.playUISound(Paths.getSound('ui/startup/transition'), 0.75, 3);
+				FlxG.save.bind('game', Utilities.getSavePath());
 			}
 
 			splashTextChangeTimer += elapsed;
@@ -442,8 +457,10 @@ class MainMenuState extends SuffState {
 				for (easterEgg in Constants.EASTER_EGG_INPUTS) {
 					var formattedInput = currentEasterEggInput.toLowerCase();
 					if (currentEasterEggInput.toLowerCase() == easterEgg) {
+						FlxG.save.bind('preferences', Utilities.getSavePath());
 						FlxG.save.data.easterEggStartup = formattedInput;
 						FlxG.save.flush();
+						FlxG.save.bind('game', Utilities.getSavePath());
 						SuffState.switchState(new InitStartupState(), INTERMISSION, true);
 						break;
 					}

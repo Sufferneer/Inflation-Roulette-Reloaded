@@ -70,7 +70,7 @@ class EditImagePrompt extends UtilitiesBaseMenuSubState {
 		loadFileButton.btnTextSize = 32;
 		loadFileButton.onClick = function() {
 			var fileDialog:FileDialogHandler = new FileDialogHandler();
-			fileDialog.open(null, Language.getPhrase('utilitiesMenu.browseImage'), [new FileFilter('PNG', 'png'), new FileFilter('TGA', 'tga')], function () {
+			fileDialog.open(null, Language.getPhrase('utilitiesMenu.browseImage'), [new FileFilter('PNG', 'png')], function () {
 				var bitmapData:BitmapData = BitmapData.fromFile(fileDialog.path);
 				loadSprite(bitmapData);
 			});

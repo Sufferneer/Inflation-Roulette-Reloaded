@@ -2,6 +2,9 @@ package irr.backend;
 
 import irr.backend.WindowUtil;
 import Main;
+import flixel.input.keyboard.FlxKey;
+import flixel.util.FlxSave;
+import flixel.FlxG;
 
 /**
  * Default list of settings to be used in-game.
@@ -23,6 +26,7 @@ class SaveVariables {
 	public var useBuiltInCursor:Bool = true;
 	public var hideHUD:Bool = false;
 	public var hideTooltip:Bool = false;
+	public var masterVolume:Float = 1.0;
 	public var musicVolume:Float = 0.35;
 	public var gameSoundVolume:Float = 1;
 	public var uiSoundVolume:Float = 0.5;

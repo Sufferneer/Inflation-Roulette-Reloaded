@@ -80,7 +80,8 @@
 	"mainMenu.addons": "Add-Ons",
 	// Utilities means Modding Utilities
 	"mainMenu.utilities": "Utilities",
-	"mainMenu.extras": "Extras",
+	// "mainMenu.extras": "Extras",
+	"mainMenu.trinkets": "Trinkets",
 	"mainMenu.socials": "Socials",
 
 	"socialsMenu.windowDisplay": "Socials",
@@ -277,6 +278,8 @@
 	"option.showMusicToast.description": "A notification containing the current background music name and its author will be shown whenever a music track is played.",
 	"option.enableLetterbox.name": "Letterboxing",
 	"option.enableLetterbox.description": "Show black bars on top and bottom sides of the screen during player animations and cutscenes.",
+	"option.masterVolume.name": "Master Volume",
+	"option.masterVolume.description": "The volume percentage of all sounds.",
 	"option.musicVolume.name": "Music Volume",
 	"option.musicVolume.description": "The volume percentage of background music.",
 	"option.gameSoundVolume.name": "Game Sound Volume",
@@ -312,11 +315,15 @@
 	"option.showCurrentStateOnDebugText.name": "Current State",
 	"option.showCurrentStateOnDebugText.description": "Displays the current menu being navigated on the Debug Text.",
 	"option.resetToDefault.name": "Reset To Default",
-	"option.resetToDefault.description": "Reset all keybinds, preferences, and settings to its initial state.",
+	"option.resetToDefault.description": "Reset all keybinds and settings to its initial state.",
+	"option.importSaveData.name": "Import Save Data",
+	"option.importSaveData.description": "Import save data from a JSON file.",
 	"option.exportSaveData.name": "Export Save Data",
-	"option.exportSaveData.description": "Export current save data, including achievement progress, purchases, and statistics into a JSON file.",
+	"option.exportSaveData.description": "Export current save data into a JSON file, including achievement progress and trinket purchases.",
 
-	"resetOptionsMenu.prompt": "This will reset all options to its initial state, including all keybinds, preferences, and settings.\nAre you sure you want to continue?",
+	"overrideSave.prompt": "This will override all achievement progress and trinket purchases.\nAre you sure you want to continue?",
+	"resetSave.prompt": "This will reset all achievement progress and trinket purchases.\nAre you sure you want to continue?",
+	"resetOptionsMenu.prompt": "This will reset all options to its initial state, including all keybinds and settings.\nAre you sure you want to continue?",
 	"resetKeybindsMenu.prompt": "This will reset all keybinds to its initial state.\nAre you sure you want to continue?",
 
 	"addonsMenu.windowDisplay": "Addons",
@@ -792,7 +799,7 @@
 	"menu.decline": "Decline",
 
 	"filler.air.name": "Air",
-	"filler.air.description": "The default pick. Bullets full of compressed carbon dioxide.",
+	"filler.air.description": "The default pick. Bullets full of compressed air.",
 	"filler.water.name": "Water",
 	"filler.water.description": "Overconsumption may cause involuntary oral leakages.",
 	"filler.soda.name": "Soda",
@@ -833,34 +840,33 @@
 		"Praying for mercy"
 	],
 
+	"hyperlink.prompt": "Do you want to open this link in your browser?\n\n%1",
+	"dialogue.silentCharacters": [",", ".", ";", ":", "!", "?", "~", "(", ")", "-"],
+	"dialogue.pausedCharacters": [",", ".", ";", ":", "!", "?", "~"],
+
 	"trinketsMenu.windowDisplay": "Treasure Trove of Trinkets",
 	"trinketsMenu.dialogue.firstOpen": [
 		"Hello and welcome to my Treasure Trove of Trinkets!~",
-		"I'm the fine gentle-woman that runs this place~",
+		"I'm the fine gentlewoman that runs this place~",
 		"Since I think this is your first time in my shop, lemme give you a little tour~",
 		"On your left side, it is where I keep all my wonderful trinkets.",
 		"Now normally, this shelf is not for public viewing, buuttt... I'll let you in since you look like someone fancy.",
 		"I see you got your first batch of tokens! That's what you're going to spend! So feel free to get anything!... as long as you got enough~",
 		"And on your right, that's what I call the \"extra section\" of the shop, where I keep some pictures and background information on the people you met.",
-		"You can also listen to the music I composed myself! I worked really hard on those-",
+		"You can also listen to the music I composed myself! I worked really hard on those~",
 		"Alright, now go! Check this place out, read stuff, listen to my music, and if you're ready to spend some cash, go buy my trinkets! I'll be waiting~"
 	],
 	"trinketsMenu.dialogue.open": [
 		"Welcome!",
 		"Hiya~",
 		"Feel free to look around!",
-		"Check out my mixtape!",
-		"You wanna try my cognac?"
+		"You wanna check out my mixtape?",
+		"You wanna try my fruit punch?"
 	],
 	"trinketsMenu.dialogue.close": [
 		"See ya!",
 		"Bye bye!",
-		"Goodbye!",
 		"Come back again!"
-	],
-	"trinketsMenu.dialogue.closeQuick": [
-		"Weh.",
-		"Bleh."
 	],
 	"trinketsMenu.dialogue.shopOpen": [
 		"Whatcha buying?",
@@ -871,7 +877,6 @@
 	"trinketsMenu.dialogue.shopOpenPurchasedAll": [
 		"You've already bought everything!",
 		"You've bought it all!",
-		"Nothing here but us chickens!",
 		"You wanna see the shelf?"
 	],
 	"trinketsMenu.dialogue.shopPurchase": [
@@ -905,7 +910,7 @@
 		"I'm the shopkeep, silly~",
 		"I'm your supplier, your friend, your business partner, anything you can think of!",
 		"Oh, you want me to be more specific? Well, you can call me *Mira*.",
-		"Pronouns she/her. Collector, mechanic, and musician.",
+		"Zodiac sign Sagittarius. Collector, mechanic, and musician.",
 		"I set up this place not long ago, since I figured out what to do with my skills.",
 		"Anyways, feel free to talk to me or admire my work~"
 	],
@@ -914,11 +919,11 @@
 		"Home for things mechanical, chemical, and subliminal!",
 		"I just got my lease signed not long ago, but I ain't planning to tidy up the place.",
 		"After all, you don't have to fix something if it already works, right?",
-		"If you're speaking of where exactly, we're located in the middle of somewhere, localized in the middle of sometime~"
+		"If you're speaking of where exactly, we're located in the middle of somewhere, localized in the middle of sometime."
 	],
 	"trinketsMenu.dialogue.talk.offers": [
 		"We offer a lot of goods and services here.",
-		"There's toys and vintage machines...",
+		"There's toys, vintage machines, barely legal weaponry...",
 		"I can also write you a contract, sign permits, and upgrade your weapons!",
 		"But there's only one thing that I won't offer...",
 		"I don't offer performance services.",
@@ -956,13 +961,13 @@
 	"trinket.contractBun.dialogue": "They look like one of those wannabe Internet celebs with no talent and all the looks, lol.",
 	"trinket.permitLab.name": "Filming Permit (Orchid Labs)",
 	"trinket.permitLab.description": "Unlocks Orchid Labs.",
-	"trinket.permitLab.dialogue": "I've heard that this lab does not follow FDA guidelines...",
+	"trinket.permitLab.dialogue": "I've heard that this lab does not follow OSHA guidelines...",
 	"trinket.permitBeach.name": "Filming Permit (Paprika Beachside)",
 	"trinket.permitBeach.description": "Unlocks Paprika Beachside.",
 	"trinket.permitBeach.dialogue": "You should definitely join the night club~ I personally like the beach tho.",
 	"trinket.permitStripclub.name": "Filming Permit (Neon Balloons)",
 	"trinket.permitStripclub.description": "Unlocks Neon Balloons.",
-	"trinket.permitStripclub.dialogue": "You naughty cutie~ This place is a strip club~",
+	"trinket.permitStripclub.dialogue": "What are you even filming in there, you naughty cutie~",
 	"trinket.canisterWater.name": "Gun Canister (Water)",
 	"trinket.canisterWater.description": "Unlocks the Water filler.",
 	"trinket.canisterWater.dialogue": "These guys somehow put all that water into this small pellet!",
@@ -975,10 +980,10 @@
 	"trinket.canisterBerry.name": "Gun Canister (Berry)",
 	"trinket.canisterBerry.description": "Unlocks the Berry filler.",
 	"trinket.canisterBerry.dialogue": "I'm not sure if this is safe... the label says it's blasted with radiation?",
-	"trinket.artifactStageMusic.name": "Dynamic Jukebox",
+	"trinket.artifactStageMusic.name": "Automated Jukebox",
 	"trinket.artifactStageMusic.description": "Unlocks stage-specific music.",
 	"trinket.artifactStageMusic.dialogue": "It's got some mixes from yours truly~ It changes music according to your surroundings!",
-	"trinket.artifactRubbing.name": "Robotic Hand",
+	"trinket.artifactRubbing.name": "Robotic Glove",
 	"trinket.artifactRubbing.description": "Unlocks belly rubbing.",
 	"trinket.artifactRubbing.dialogue": "It floats in the air! Like some kind of.. ghost hand~",
 	"trinket.artifactPlayerCountSlider.name": "Attendance Machine",
@@ -986,7 +991,5 @@
 	"trinket.artifactPlayerCountSlider.dialogue": "May look outdated, but it comes in handy for party games!",
 	"trinket.artifactStageRules.name": "Suspicious Brews",
 	"trinket.artifactStageRules.description": "Unlocks stage-specific game modifiers.",
-	"trinket.artifactStageRules.dialogue": "I made these with random stuff from random places~",
-
-	"hyperlink.prompt": "Do you want to open this link in your browser?\n\n%1"
+	"trinket.artifactStageRules.dialogue": "I made these with random stuff from random places~"
 }

@@ -15,6 +15,9 @@ import flixel.util.FlxSave;
 import irr.backend.Utilities;
 import sys.FileSystem;
 import irr.ui.SuffState;
+import sys.io.File;
+
+using StringTools;
 
 class NewSpriteProjectPrompt extends UtilitiesBaseMenuSubState {
 	var exitButton:SuffIconButton;

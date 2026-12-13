@@ -1,18 +1,20 @@
 package irr.ui.objects;
 
-import irr.backend.enums.AchievementType;
-import irr.backend.typedefs.AchievementData;
-import flixel.group.FlxSpriteGroup;
 import flixel.FlxSprite;
-import flixel.text.FlxText;
-import irr.backend.Paths;
-import flixel.tweens.FlxTween;
-import irr.backend.Preferences;
-import irr.backend.Achievements;
-import flixel.tweens.FlxEase;
+import flixel.group.FlxSpriteGroup;
 import flixel.math.FlxRect;
-import irr.backend.Utilities;
+import flixel.text.FlxText;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import irr.backend.Achievements;
+import irr.backend.enums.AchievementType;
 import irr.backend.Language;
+import irr.backend.Paths;
+import irr.backend.Preferences;
+import irr.backend.typedefs.AchievementData;
+import irr.backend.Utilities;
+
+using StringTools;
 
 class AchievementProgressBar extends FlxSpriteGroup {
 	var completion:FlxSprite;

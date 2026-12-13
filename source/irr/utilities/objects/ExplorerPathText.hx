@@ -4,6 +4,7 @@ import irr.ui.objects.SuffTextButton;
 import irr.utilities.states.CharacterCreatorState;
 import flixel.group.FlxSpriteGroup;
 import flixel.text.FlxText;
+import flixel.math.FlxPoint;
 
 class ExplorerPathText extends FlxSpriteGroup {
 	public var fullPath:Array<String> = [];

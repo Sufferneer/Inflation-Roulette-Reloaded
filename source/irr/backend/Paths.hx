@@ -491,7 +491,7 @@ class Paths {
 				#else
 				sound = OpenFlAssets.getSound(file);
 				#end	
-			} catch(e) {
+			} catch (e) {
 				trace('Sound $path/$key does not exist. Using placeholder sound');
 				return null;
 			}

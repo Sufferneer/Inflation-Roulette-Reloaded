@@ -8,9 +8,26 @@ import irr.ui.objects.AchievementPlaque;
 import irr.ui.objects.AchievementProgressBar;
 import irr.ui.objects.SuffIconButton;
 import irr.objects.particleEmitters.SparkleEmitter;
-#if FLX_ACCELEROMETER
-import openfl.sensors.Accelerometer;
-#end
+import irr.ui.SuffState;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import irr.ui.objects.SuffButton;
+import flixel.group.FlxContainer;
+import flixel.FlxG;
+import irr.backend.Constants;
+import irr.backend.Paths;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import irr.backend.Preferences;
+import irr.backend.Achievements;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import irr.backend.ScreenSafeArea;
+import irr.backend.Utilities;
+import flixel.math.FlxPoint;
+import flixel.FlxObject;
+import flixel.math.FlxMath;
+import irr.backend.Controls;
 
 class AchievementsState extends SuffState {
 	var enableInput:Bool = false;

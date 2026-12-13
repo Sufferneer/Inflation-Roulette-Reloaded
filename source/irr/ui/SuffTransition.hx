@@ -13,6 +13,7 @@ import flixel.tweens.FlxEase;
 import irr.backend.WindowUtil;
 import irr.backend.Language;
 import flixel.util.FlxTimer;
+import flixel.util.FlxColor;
 
 class SuffTransition extends SuffSubState {
 	public static var finishCallback:Void->Void;
@@ -98,9 +99,9 @@ class SuffTransition extends SuffSubState {
 
 		var leText = '';
 		if (FlxG.random.bool(10)) {
-			leText = FlxG.random.getObject(Language.getPhraseList('loading.messages'));
+			leText = FlxG.random.getObject(Language.getPhraseArray('loading.messages'));
 		} else {
-			leText = FlxG.random.getObject(Language.getPhraseList('loading.messagesRare'));
+			leText = FlxG.random.getObject(Language.getPhraseArray('loading.messagesRare'));
 		}
 
 		loadingTxt = new FlxText(0, 0, FlxG.width / 2, Language.getPhrase('loading.message.format', [leText]).toUpperCase());

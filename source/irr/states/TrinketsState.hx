@@ -11,13 +11,27 @@ import flixel.math.FlxPoint;
 import flixel.FlxObject;
 import flixel.math.FlxMath;
 import irr.backend.Controls;
+import flixel.FlxCamera;
+import irr.backend.ScreenSafeArea;
+import flixel.util.FlxTimer;
 
-class TrinketState extends SuffState {
-	var enableInput:Bool = false;
+class TrinketsState extends SuffState {
+	var shopkeeper:FlxSprite;
 	var dialogueBox:DialogueBox;
+
+	var camGame:FlxCamera;
+	var camHUD:FlxCamera;
+
 	public override function create() {
 		Paths.clearUnusedMemory();
 		Paths.clearStoredMemory();
+
+		camGame = new FlxCamera();
+		camHUD = new FlxCamera();
+		camHUD.bgColor.alpha = 0;
+
+		FlxG.cameras.reset(camGame);
+		FlxG.cameras.add(camHUD, false);
 
 		super.create();
 
@@ -26,20 +40,37 @@ class TrinketState extends SuffState {
 		FlxG.camera.follow(cameraPosLerped, LOCKON);
 
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/bg'));
-		bg.setGraphicSize(FlxG.width, FlxG.height);
+		bg.setGraphicSize(FlxG.width + 64, FlxG.height + 64);
 		bg.updateHitbox();
 		bg.screenCenter();
+		bg.scrollFactor.set(0.6, 0.6);
 		add(bg);
 
-		dialogueBox = new DialogueBox(0, 0, FlxG.width - 80, FlxG.height / 3);
+		shopkeeper = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/shopkeeper'));
+		shopkeeper.screenCenter(X);
+		shopkeeper.y = FlxG.height - shopkeeper.height + 32;
+		add(shopkeeper);
+
+		var desk:FlxSprite = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/desk'));
+		desk.screenCenter(X);
+		desk.y = FlxG.height - desk.height + 32;
+		add(desk);
+
+		dialogueBox = new DialogueBox(0, 0, FlxG.width - 80, FlxG.height / 4);
+		dialogueBox.screenCenter(X);
+		dialogueBox.y = FlxG.height - dialogueBox.height - 40;
+		dialogueBox.camera = camHUD;
+		dialogueBox.setQueue(Language.getPhraseArray('trinketsMenu.dialogue.firstOpen'));
+		add(dialogueBox);
+
+		new FlxTimer().start(0.2, function(_) {
+			dialogueBox.nextDialogue();
+		});
 
 		SuffState.playMusic('trinkets');
 	}
 
 	function exitMenu() {
-		if (!enableInput)
-			return;
-		enableInput = true;
 		SuffState.playMusic('mainMenu');
 		SuffState.switchState(new MainMenuState());
 	}

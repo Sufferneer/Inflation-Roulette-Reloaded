@@ -9,6 +9,7 @@ import flixel.math.FlxPoint;
 import irr.backend.Paths;
 import irr.backend.Utilities;
 import irr.backend.Preferences;
+import flixel.util.FlxColor;
 import flixel.FlxG;
 import flixel.math.FlxMath;
 

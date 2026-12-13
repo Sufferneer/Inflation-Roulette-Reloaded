@@ -1,6 +1,6 @@
 package irr.ui.objects;
 
-import tjson.TJSON as Json;
+import flixel.util.FlxColor;
 import irr.backend.Filler;
 import flixel.FlxSprite;
 import flixel.text.FlxText;

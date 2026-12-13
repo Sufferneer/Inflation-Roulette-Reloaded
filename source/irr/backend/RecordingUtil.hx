@@ -2,6 +2,8 @@ package irr.backend;
 
 import sys.io.Process;
 
+using StringTools;
+
 class RecordingUtil {
 	public static var isRecording:Bool = false;
 
@@ -40,7 +42,7 @@ class RecordingUtil {
 				// pgrep returns exit code 0 if process is found
 				isRecording = (code == 0);
 			}
-		} catch (e:Dynamic) {
+		} catch(e:Dynamic) {
 			trace("Error checking for OBS Studio: " + e);
 			isRecording = false;
 		}

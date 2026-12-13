@@ -10,6 +10,8 @@ import flixel.util.FlxColor;
 import irr.backend.Language;
 import flixel.math.FlxMath;
 
+using StringTools;
+
 class GalleryEnvelope extends SuffButton {
 	var base:FlxSprite;
 	var string:FlxSprite;

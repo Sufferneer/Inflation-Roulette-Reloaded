@@ -1,9 +1,7 @@
 package irr.ui.objects;
 
 import irr.backend.typedefs.CharacterData;
-import irr.backend.typedefs.SkillData;
-import irr.backend.enums.CharacterSelectSubstring;
-import irr.ui.objects.GameIcon;
+import flixel.util.FlxColor;
 import flixel.text.FlxText;
 import irr.backend.Paths;
 import irr.backend.Language;

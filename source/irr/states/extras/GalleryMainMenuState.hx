@@ -19,6 +19,7 @@ import flixel.tweens.FlxTween;
 import flixel.math.FlxPoint;
 import flixel.tweens.FlxEase;
 import irr.backend.Controls;
+import flixel.util.FlxColor;
 
 class GalleryMainMenuState extends SuffState {
 	var allowInput:Bool = false;

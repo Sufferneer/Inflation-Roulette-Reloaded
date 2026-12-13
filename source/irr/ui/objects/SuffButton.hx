@@ -89,7 +89,7 @@ class SuffButton extends FlxSpriteGroup {
 		var btnBGRect = new Rectangle(0, 0, leWidth / bgScale, leHeight / bgScale);
 		var nineSlice = [20, 10, 44, 22];
 
-		btnBG = new FlxUI9SliceSprite(0, 0, Paths.getImagePath('ui/boxes/boxBase'), btnBGRect, nineSlice, 0x11);
+		btnBG = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/boxes/boxBase'), btnBGRect, nineSlice, 0x11);
 		btnBG.setGraphicSize(Std.int(leWidth), Std.int(leHeight));
 		btnBG.updateHitbox();
 		btnBG.color = btnBGColor;
@@ -97,7 +97,7 @@ class SuffButton extends FlxSpriteGroup {
 		btnBG.visible = visibleBG;
 		add(btnBG);
 
-		btnOutline = new FlxUI9SliceSprite(0, 0, Paths.getImagePath('ui/boxes/boxOutline'), btnBGRect, nineSlice, 0x11);
+		btnOutline = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/boxes/boxOutline'), btnBGRect, nineSlice, 0x11);
 		btnOutline.setGraphicSize(Std.int(leWidth), Std.int(leHeight));
 		btnOutline.updateHitbox();
 		btnOutline.color = btnOutlineColor;

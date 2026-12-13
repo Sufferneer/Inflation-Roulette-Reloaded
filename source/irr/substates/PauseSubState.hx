@@ -21,6 +21,7 @@ import irr.backend.ScreenSafeArea;
 import irr.ui.SuffState;
 import irr.backend.Achievements;
 import irr.backend.Controls;
+import flixel.util.FlxColor;
 
 class PauseSubState extends SuffSubState {
 	var menuItems:Array<String> = ['resume', 'restart', 'options', 'exit'];

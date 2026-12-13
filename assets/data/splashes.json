@@ -11,7 +11,7 @@
 		{
 			"useLunarCalender": false,
 			"start": "12-01",
-			"end": "12-27",
+			"end": "12-28",
 			"id": "holidaySeason",
 			"name": "Holiday Season",
 			"colors": ["#00C000", "#FF2030"],
@@ -22,7 +22,7 @@
 				"Don't drink too much!",
 				"ho ho holy shit",
 				"The defrosting is real",
-				"Don't forget about Jesus!",
+				"Jesus is watching you!",
 				"he sees you when you're sleeping",
 				"he knows when you're awake",
 				"Indulge yourself!",

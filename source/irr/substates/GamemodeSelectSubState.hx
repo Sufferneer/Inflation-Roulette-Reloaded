@@ -1,14 +1,11 @@
 package irr.substates;
 
-import irr.states.PlayState;
 import irr.backend.Gameplay;
 import irr.backend.Gamemode;
-import irr.backend.Gameplay;
 import irr.states.CharacterSelectState;
 import irr.ui.objects.SuffBox;
 import irr.ui.objects.SuffIconButton;
 import irr.ui.objects.SuffSlider;
-import irr.backend.Filler;
 import irr.ui.SuffSubState;
 import flixel.math.FlxPoint;
 import flixel.FlxSprite;
@@ -25,6 +22,9 @@ import flixel.tweens.FlxEase;
 import irr.ui.SuffState;
 import irr.ui.plugins.Tooltip;
 import irr.backend.Controls;
+import flixel.util.FlxColor;
+
+using StringTools;
 
 class GamemodeSelectSubState extends SuffSubState {
 	var exitButton:SuffIconButton;

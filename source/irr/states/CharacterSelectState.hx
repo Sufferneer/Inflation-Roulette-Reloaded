@@ -45,6 +45,8 @@ import flixel.util.FlxTimer;
 import irr.backend.Preferences;
 import irr.backend.Achievements;
 
+using StringTools;
+
 class CharacterSelectState extends SuffState {
 	var curPlayer:Int = 0;
 	var curPage:Int = 0;
@@ -249,8 +251,8 @@ class CharacterSelectState extends SuffState {
 
 		var save = new FlxSave();
 		save.bind('preferences', Utilities.getSavePath());
-		var CPUControlled:String = save.data.characterCPUControlled ?? '01111111';
-		var SkillLevel:String = save.data.characterSkillLevel ?? '22222222';
+		var CPUControlled:String = save.data.characterCPUControlled ?? "01111111";
+		var SkillLevel:String = save.data.characterSkillLevel ?? "22222222";
 		for (i in 0...Gameplay.currentCharacterList.length) {
 			var int = CPUControlled.charAt(i);
 			if (int.length <= 0)

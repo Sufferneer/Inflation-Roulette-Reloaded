@@ -9,6 +9,7 @@ import irr.backend.Utilities;
 import flixel.FlxG;
 import flixel.math.FlxMath;
 import irr.ui.plugins.Tooltip;
+import flixel.util.FlxColor;
 
 class SuffSlider extends FlxSpriteGroup {
 	public var currentValue:Float;

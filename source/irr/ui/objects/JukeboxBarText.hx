@@ -1,9 +1,12 @@
 package irr.ui.objects;
+
 import irr.ui.objects.JukeboxBarText.JukeboxBarTextCharacter;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxSprite;
 import irr.backend.Preferences;
 import irr.backend.Paths;
+
+using StringTools;
 
 class JukeboxBarText extends FlxSpriteGroup {
 	public function new(x, y, text = '') {

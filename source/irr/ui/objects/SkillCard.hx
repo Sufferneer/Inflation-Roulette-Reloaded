@@ -6,6 +6,7 @@ import flixel.FlxSprite;
 import irr.backend.Paths;
 import irr.backend.Utilities;
 import irr.backend.Language;
+import flixel.util.FlxColor;
 
 class SkillCard extends SuffButton {
 	public var skill:Skill;

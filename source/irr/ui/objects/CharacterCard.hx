@@ -7,6 +7,7 @@ import irr.backend.Constants;
 import irr.backend.Paths;
 import irr.backend.Utilities;
 import irr.backend.Language;
+import flixel.util.FlxColor;
 
 typedef SimpleCharacterData = {
 	id:String,

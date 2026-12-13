@@ -91,7 +91,7 @@ class ControlsOptionsSubState extends SuffSubState {
 		addHeading('danger');
 		var resetButton:SuffButton = new SuffButton(0, controlsY, Language.getPhrase('option.resetToDefault.name'), 320 - 64, 64);
 		resetButton.x = (FlxG.width - resetButton.width) / 2;
-		add(resetButton);
+		controlsGroup.add(resetButton);
 
 		if (controlsGroup.height > FlxG.height) {
 			controlMenuMax = controlsGroup.height - FlxG.height + 64;

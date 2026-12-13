@@ -2,11 +2,10 @@ package irr.backend;
 
 import irr.backend.Gamemode;
 import irr.backend.Gameplay.Gameplay.setPlayerCount;
-import tjson.TJSON.TJSON.parse;
 import tjson.TJSON;
 import irr.backend.typedefs.CharacterCosmeticData;
-import irr.backend.typedefs.StageRulesData;
 import flixel.FlxG;
+import sys.FileSystem;
 
 class Gameplay {
 	public static var globalCharacterList:Array<String> = [];

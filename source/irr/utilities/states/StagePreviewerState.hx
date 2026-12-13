@@ -13,6 +13,22 @@ import irr.utilities.enums.StageEditorObjectType;
 import irr.backend.FileDialogHandler;
 #end
 import Main;
+import flixel.FlxCamera;
+import flixel.FlxObject;
+import flixel.group.FlxContainer;
+import flixel.FlxSprite;
+import flixel.text.FlxText;
+import flixel.FlxG;
+import irr.backend.WindowUtil;
+import irr.backend.Language;
+import sys.io.File;
+import irr.backend.Paths;
+import flixel.math.FlxMath;
+import irr.ui.plugins.CursorHandler;
+import irr.backend.Controls;
+import irr.ui.SuffState;
+
+using StringTools;
 
 class StagePreviewerState extends UtilitiesBaseMenuState {
 	public static final version:String = '2.0.0';
@@ -265,7 +281,7 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 		stageUI.visible = objectListUI.visible = cameraTxt.visible = characterGroup.visible = pumpGun.visible = true;
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (Controls.justPressed('exit')) {

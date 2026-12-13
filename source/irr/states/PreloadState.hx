@@ -2,10 +2,7 @@ package irr.states;
 
 import irr.backend.Addons;
 import irr.backend.Gameplay;
-import irr.backend.Gameplay;
 import irr.backend.SplashManager;
-import openfl.utils.Assets.Assets.getBitmapData;
-import openfl.utils.Assets;
 import irr.backend.AndroidUtil;
 import irr.ui.SuffState;
 import flixel.FlxSprite;
@@ -24,6 +21,9 @@ import irr.ui.plugins.AchievementToast;
 import irr.backend.ScreenSafeArea;
 import irr.ui.plugins.Tooltip;
 import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Trinkets;
+
+using StringTools;
 
 class PreloadState extends SuffState {
 	#if !html5
@@ -90,6 +90,7 @@ class PreloadState extends SuffState {
 					#end
 				case 'achievements':
 					Achievements.initialize();
+					Trinkets.initialize();
 				case 'toasts':
 					// MusicToast.initialize();
 					AchievementToast.initialize();

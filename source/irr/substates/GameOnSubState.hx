@@ -1,18 +1,17 @@
 package irr.substates;
 
-import irr.backend.Gameplay;
-import irr.states.PlayState;
-import irr.ui.SuffSubState;
+import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.text.FlxText;
-import irr.ui.SuffState;
-import flixel.FlxG;
-import irr.backend.Paths;
+import flixel.tweens.FlxEase;
+import flixel.tweens.FlxTween;
+import flixel.util.FlxColor;
+import flixel.util.FlxTimer;
 import irr.backend.Constants;
 import irr.backend.Language;
-import flixel.tweens.FlxTween;
-import flixel.tweens.FlxEase;
-import flixel.util.FlxTimer;
+import irr.backend.Paths;
+import irr.ui.SuffState;
+import irr.ui.SuffSubState;
 
 class GameOnSubState extends SuffSubState {
 	var slashBGDim:FlxSprite;

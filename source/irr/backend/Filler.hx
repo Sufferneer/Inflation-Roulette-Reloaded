@@ -7,6 +7,7 @@ import irr.objects.particles.Puff;
 import irr.objects.particles.Liquid;
 import flixel.FlxSprite;
 import flixel.util.FlxColor;
+import flixel.math.FlxMath;
 
 class Filler {
 	public var id:String = 'nameless';

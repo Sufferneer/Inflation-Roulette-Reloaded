@@ -18,6 +18,7 @@ import irr.backend.Controls;
 import flixel.math.FlxMath;
 import irr.backend.Language;
 import irr.backend.Preferences;
+import flixel.util.FlxColor;
 
 class GalleryArtworkSubState extends SuffSubState {
 	var allowInput:Bool = false;

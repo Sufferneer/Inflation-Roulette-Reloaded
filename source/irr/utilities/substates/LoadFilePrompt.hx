@@ -2,8 +2,7 @@ package irr.utilities.substates;
 
 #if _ALLOW_UTILITIES
 import irr.backend.FileDialogHandler;
-import openfl.net.FileFilter;
-import irr.substates.ErrorPrompt;
+import flash.net.FileFilter;
 #end
 import irr.substates.ErrorPrompt;
 import irr.ui.objects.SuffButton;
