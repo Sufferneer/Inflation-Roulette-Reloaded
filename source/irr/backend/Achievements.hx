@@ -93,6 +93,17 @@ class Achievements {
 			items: ['air', 'water', 'soda', 'slime', 'berry'],
 			itemTranslationKey: 'filler.%.name'
 		});
+		createAchievement('allTrinketPurchases', {
+			tier: GOOD,
+			type: LIST,
+			items: Trinkets.IDs.copy(),
+			itemTranslationKey: 'trinket.%.name'
+		});
+		createAchievement('earn2000Coins', {
+			tier: EPIC,
+			type: NUMBER,
+			target: 2000
+		});
 
 		createAchievement('noLife', {
 			tier: LAME,
@@ -148,6 +159,10 @@ class Achievements {
 		}
 		if (!Achievements.IDs.contains(id)) {
 			trace('Achievement $id does not exist');
+			return;
+		}
+		if (!isLocked(id)) {
+			trace('Achievement $id already got. Skipping');
 			return;
 		}
 		var prevLocked:Bool = isLocked(id);

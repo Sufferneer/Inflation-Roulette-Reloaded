@@ -12,21 +12,55 @@ import flixel.FlxObject;
 import flixel.math.FlxMath;
 import irr.backend.Controls;
 import flixel.FlxCamera;
-import irr.backend.ScreenSafeArea;
+import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
+import flixel.group.FlxSpriteGroup;
+import flixel.group.FlxSpriteContainer;
+import irr.backend.Trinkets;
+import irr.ui.objects.Trinket;
+import irr.ui.objects.SuffScrollBar;
+import flixel.text.FlxText;
+import irr.backend.typedefs.TrinketData;
+import irr.ui.objects.SuffButton;
+import irr.ui.objects.CoinCounter;
+import irr.states.TrinketsState;
+import irr.backend.Achievements;
+import irr.ui.objects.Coin;
+import flixel.group.FlxContainer;
+import irr.backend.ScreenSafeArea;
+
+enum TrinketsStateCurrentMenu {
+	NONE;
+	SHOP;
+	EXTRAS;
+}
 
 class TrinketsState extends SuffState {
 	var shopkeeper:FlxSprite;
-	var dialogueBox:DialogueBox;
+	public var dialogueBox:DialogueBox;
+	public var coinCounter:CoinCounter;
+	public var coinParticles:FlxTypedContainer<Coin>;
 
-	var camGame:FlxCamera;
-	var camHUD:FlxCamera;
+	var shopMenu:ShopMenu;
+	var extrasMenu:ExtrasMenu;
+
+	public var camGame:FlxCamera;
+	public var camHUD:FlxCamera;
+
+	public var currentMenu:TrinketsStateCurrentMenu = NONE;
+
+	public static var instance:TrinketsState;
+
+	public var allowInput:Bool = false;
 
 	public override function create() {
 		Paths.clearUnusedMemory();
 		Paths.clearStoredMemory();
 
 		camGame = new FlxCamera();
+		camGame.bgColor = 0xFF3D2F27;
 		camHUD = new FlxCamera();
 		camHUD.bgColor.alpha = 0;
 
@@ -35,9 +69,17 @@ class TrinketsState extends SuffState {
 
 		super.create();
 
+		instance = this;
+
 		WindowUtil.setTitle(Language.getPhrase('trinketsMenu.windowDisplay'));
 
 		FlxG.camera.follow(cameraPosLerped, LOCKON);
+
+		FlxG.camera.fade(FlxColor.BLACK, 0.5, true);
+		FlxG.camera.zoom = 0.9;
+		FlxTween.tween(FlxG.camera, {zoom: 1}, 0.5, {
+			ease: FlxEase.quintOut
+		});
 
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/bg'));
 		bg.setGraphicSize(FlxG.width + 64, FlxG.height + 64);
@@ -56,18 +98,122 @@ class TrinketsState extends SuffState {
 		desk.y = FlxG.height - desk.height + 32;
 		add(desk);
 
-		dialogueBox = new DialogueBox(0, 0, FlxG.width - 80, FlxG.height / 4);
-		dialogueBox.screenCenter(X);
-		dialogueBox.y = FlxG.height - dialogueBox.height - 40;
-		dialogueBox.camera = camHUD;
-		dialogueBox.setQueue(Language.getPhraseArray('trinketsMenu.dialogue.firstOpen'));
-		add(dialogueBox);
+		coinParticles = new FlxTypedContainer<Coin>(60);
+		add(coinParticles);
 
-		new FlxTimer().start(0.2, function(_) {
+		coinCounter = new CoinCounter();
+		coinCounter.scrollFactor.set();
+		coinCounter.x = FlxG.width;
+		coinCounter.y = 16;
+		// coinCounter.camera = camHUD;
+		add(coinCounter);
+
+		shopMenu = new ShopMenu();
+		shopMenu.scrollFactor.set();
+		// shopMenu.camera = camHUD;
+		add(shopMenu);
+
+		extrasMenu = new ExtrasMenu();
+		extrasMenu.scrollFactor.set();
+		// extrasMenu.camera = camHUD;
+		add(extrasMenu);
+
+		dialogueBox = new DialogueBox(0, 0, FlxG.width - 80, 220);
+		dialogueBox.x = 40;
+		dialogueBox.y = FlxG.height - dialogueBox.height - 20;
+		dialogueBox.camera = camHUD;
+		dialogueBox.setQueue(Language.getPhraseArray('trinketsMenu.dialogue.firstOpen'), false);
+		dialogueBox.onQueueEnd = function() {
+			allowInput = true;
+		}
+		dialogueBox.onCharacter = function(char:String) {
+			switch (char) {
+				case '\uF000':
+					switchMenu(NONE, false, false);
+				case '\uF001':
+					switchMenu(SHOP, false, false);
+				case '\uF002':
+					switchMenu(EXTRAS, false, false);
+			}
+		};
+		add(dialogueBox);
+		new FlxTimer().start(0.25, function(_) {
 			dialogueBox.nextDialogue();
 		});
 
 		SuffState.playMusic('trinkets');
+	}
+
+	var dialogueBoxXTween:FlxTween;
+
+	function tweenDialogueBox(x:Float, width:Float, twnOnComplete:Void->Void = null) {
+		if (dialogueBoxXTween != null)
+			dialogueBoxXTween.cancel();
+		dialogueBoxXTween = FlxTween.tween(dialogueBox, {'x': x, 'bgRect.width': width}, 0.375, {
+			ease: FlxEase.quadInOut,
+			// framerate: 24,
+			onUpdate: function(_) {
+				dialogueBox.resize(dialogueBox.bgRect.width, null);
+			},
+			onComplete: function(_) {
+				if (twnOnComplete != null)
+					twnOnComplete();
+			}
+		});
+	}
+
+	public function switchMenu(menu:TrinketsStateCurrentMenu, playDialogue:Bool = true, clearDialogue:Bool = true) {
+		currentMenu = menu;
+		switch (currentMenu) {
+			case NONE:
+				cameraPos.x = FlxG.width / 2;
+				if (shopMenu.enabled) {
+					shopMenu.enabled = false;
+					FlxTween.cancelTweensOf(coinCounter);
+					FlxTween.tween(coinCounter, {x: FlxG.width}, 0.375, {
+						ease: FlxEase.quadInOut
+					});
+				}
+				if (extrasMenu.enabled)
+					extrasMenu.enabled = false;
+				if (clearDialogue)
+					dialogueBox.setQueue([], true);
+				tweenDialogueBox(40, FlxG.width - 80);
+			case SHOP:
+				cameraPos.x = (FlxG.width - shopMenu.bg.width) / 2;
+				if (!shopMenu.enabled) {
+					shopMenu.enabled = true;
+					SuffState.playUISound(Paths.getSound('ui/trinkets/menuOpen'));
+					FlxTween.cancelTweensOf(coinCounter);
+					FlxTween.tween(coinCounter, {x: FlxG.width - coinCounter.width - 20 - 16 - ScreenSafeArea.X}, 0.5, {
+						ease: FlxEase.quadInOut
+					});
+				}
+				if (extrasMenu.enabled)
+					extrasMenu.enabled = false;
+				tweenDialogueBox(shopMenu.bg.width + 20, FlxG.width - (shopMenu.bg.width + 20) - 40, function() {
+					if (playDialogue) {
+						if (Achievements.isLocked('allTrinketPurchases')) {
+							dialogueBox.setQueue(Language.getPhraseFromRandom('trinketsMenu.dialogue.shopOpen'), true);
+						} else {
+							dialogueBox.setQueue(Language.getPhraseFromRandom('trinketsMenu.dialogue.shopOpenPurchasedAll'), true);
+						}
+					}
+				});
+			case EXTRAS:
+				cameraPos.x = (FlxG.width + (FlxG.width - extrasMenu.bg.width)) / 2;
+				if (shopMenu.enabled)
+					shopMenu.enabled = false;
+				if (!extrasMenu.enabled) {
+					extrasMenu.enabled = true;
+					SuffState.playUISound(Paths.getSound('ui/trinkets/menuOpen'));
+				}
+				tweenDialogueBox(40, FlxG.width - (extrasMenu.bg.width + 20) - 40, function() {
+					if (playDialogue) {
+						dialogueBox.setQueue(Language.getPhraseFromRandom('trinketsMenu.dialogue.extrasOpen'), true);
+					}
+				});
+		}
 	}
 
 	function exitMenu() {
@@ -82,20 +228,293 @@ class TrinketsState extends SuffState {
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
+		for (coin in coinParticles) {
+			if (coin.y >= FlxG.height) {
+				coin.kill();
+			}
+		}
+
 		#if FLX_ACCELEROMETER
 		if (FlxG.accelerometer.isSupported) {
-			cameraPos.x = FlxG.width / 2 + (FlxG.accelerometer.x) * 64;
-			cameraPos.y = FlxG.height / 2 + (FlxG.accelerometer.y) * 32;
+			cameraPosOffset.x = FlxG.accelerometer.x * 64;
+			cameraPosOffset.y = FlxG.accelerometer.y * 32;
 		} else #end {
-			cameraPos.x = FlxG.width / 2 + (FlxG.mouse.getScreenPosition().x - FlxG.width / 2) / 32;
-			cameraPos.y = FlxG.height / 2 + (FlxG.mouse.getScreenPosition().y - FlxG.height / 2) / 16;
+			cameraPosOffset.x = (FlxG.mouse.getViewPosition().x - FlxG.width / 2) / 32;
+			cameraPosOffset.y = (FlxG.mouse.getViewPosition().y - FlxG.height / 2) / 16;
 		}
 
-		cameraPosLerped.x = FlxMath.lerp(cameraPosLerped.x, cameraPos.x - cameraPosOffset.x, elapsed * 8);
-		cameraPosLerped.y = FlxMath.lerp(cameraPosLerped.y, cameraPos.y - cameraPosOffset.y, elapsed * 8);
+		cameraPosLerped.x = FlxMath.lerp(cameraPosLerped.x, cameraPos.x + cameraPosOffset.x, elapsed * 6);
+		cameraPosLerped.y = FlxMath.lerp(cameraPosLerped.y, cameraPos.y + cameraPosOffset.y, elapsed * 6);
 
 		if (Controls.justPressed('exit')) {
-			exitMenu();
+			if (currentMenu == NONE)
+				exitMenu();
+			else
+				switchMenu(NONE);
 		}
+		if (Controls.justPressed('left')) {
+			if (currentMenu == NONE)
+				switchMenu(EXTRAS);
+			else if (currentMenu == SHOP)
+				switchMenu(NONE);
+		} else if (Controls.justPressed('right')) {
+			if (currentMenu == NONE)
+				switchMenu(SHOP);
+			else if (currentMenu == EXTRAS)
+				switchMenu(NONE);
+		}
+	}
+
+	public static function shutterBounceOut(t:Float):Float {
+		if (t <= 0) return 0;
+		if (t >= 1) return 1;
+		if (t < 0.5) {
+			final p:Float = t / 0.5;
+			return p * p;
+		}
+		final p:Float = (t - 0.5) / (1 - 0.5);
+		final rebound:Float = 4 * 0.25 * p * (1 - p);
+		return 1 - rebound;
+	}
+}
+
+class ShopMenu extends FlxSpriteContainer {
+	public var bg:FlxSprite;
+	var fg:FlxSprite;
+	var fgTrinketName:FlxText;
+	var fgTrinketDescription:FlxText;
+	var costTag:FlxSprite;
+	var costText:FlxText;
+	var purchaseButton:SuffButton;
+	var scrollBar:SuffScrollBar;
+	var scrollableItems:FlxSpriteGroup;
+
+	var currentTrinketId:String = '';
+	var currentTrinketData:TrinketData = null;
+	var trinketIdToTrinketItem:Map<String, Trinket> = [];
+
+	var navButton:MenuNavigationButton;
+
+	public var enabled(default, set):Bool = false;
+	function set_enabled(value:Bool):Bool {
+		if (value) {
+			currentTrinketId = '';
+			currentTrinketData = null;
+			updateTrinketInteractivity();
+			reloadDisplays();
+			scrollBar.disabled = false;
+		} else {
+			scrollableItems.forEachOfType(Trinket, function(otherTrinket:Trinket) {
+				otherTrinket.disabled = true;
+				otherTrinket.selected = false;
+			});
+			scrollBar.disabled = true;
+		}
+		navButton.enabled = value;
+		FlxTween.cancelTweensOf(this, ['x']);
+		FlxTween.tween(this, {x: value ? 0 + ScreenSafeArea.X : -650 + ScreenSafeArea.X}, 0.625, {ease: value ? TrinketsState.shutterBounceOut : FlxEase.quadInOut});
+		return enabled = value;
+	}
+
+	var priceTween:FlxTween;
+	function reloadDisplays() {
+		if (currentTrinketId == '') {
+			fgTrinketName.text = Language.getPhrase('shopMenu.title');
+			fgTrinketDescription.text = Language.getPhrase('shopMenu.description');
+		} else {
+			fgTrinketName.text = Language.getPhrase('trinket.' + currentTrinketId + '.name');
+			fgTrinketDescription.text = Trinkets.progress.get(currentTrinketId) ? Language.getPhrase('trinket.' + currentTrinketId + '.description') : '?????';
+		}
+		if (currentTrinketId == '' || Trinkets.progress.get(currentTrinketId)) {
+			costTag.visible = costText.visible = purchaseButton.visible = false;
+			return;
+		}
+		costTag.visible = costText.visible = purchaseButton.visible = true;
+		purchaseButton.visible = TrinketsState.instance.allowInput;
+		purchaseButton.disabled = Trinkets.coins < currentTrinketData.price;
+		if (priceTween != null) priceTween.cancel();
+		costText.color = Trinkets.coins >= currentTrinketData.price ? 0xC08000 : 0x800000;
+		priceTween = FlxTween.num(0, currentTrinketData.price, 0.25, function(f:Float) {
+			costText.text = '${Std.int(f)}';
+		});
+	}
+
+	public function new() {
+		super(-650 + ScreenSafeArea.X, 0);
+
+		bg = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/sideMenuBg'));
+
+		scrollableItems = new FlxSpriteGroup();
+		for (i in 0...Math.ceil(Trinkets.IDs.length / 4)) {
+			var tray:FlxSprite = new FlxSprite(0, 150 + 180 * i).loadGraphic(Paths.getImage('ui/menus/trinkets/shop/shelf'));
+			scrollableItems.add(tray);
+		}
+		for (index => id in Trinkets.IDs) {
+			var trinket:Trinket = new Trinket(id, 0 + Trinket.trinketSize * (index % 4), 50 + 180 * Std.int(index / 4));
+			trinket.purchased = Trinkets.progress.get(id);
+			trinket.onClick = function() {
+				scrollableItems.forEachOfType(Trinket, function(otherTrinket:Trinket) {
+					otherTrinket.selected = false;
+				});
+				trinket.selected = true;
+				currentTrinketId = id;
+				currentTrinketData = Trinkets.list.get(id);
+				if (TrinketsState.instance.allowInput && !Trinkets.progress.get(id))
+					TrinketsState.instance.dialogueBox.setQueue(Language.getPhrase('trinket.' + id + '.dialogue'), true);
+				reloadDisplays();
+			}
+			trinketIdToTrinketItem.set(id, trinket);
+			scrollableItems.add(trinket);
+		}
+
+		fg = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/sideMenuFg'));
+		fg.y = bg.height - fg.height;
+
+		fgTrinketName = new FlxText(16, fg.y + 32, fg.width - 64, '', 32);
+		fgTrinketDescription = new FlxText(16, fgTrinketName.y + fgTrinketName.height, fg.width - 64, '', 32);
+		fgTrinketDescription.color = 0xC08000;
+		fgTrinketDescription.font = Paths.getFont('small');
+
+		costTag = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/shop/priceTag'));
+		costTag.setPosition(16, fg.y + fg.height - costTag.height - 16);
+
+		costText = new FlxText(costTag.x + costTag.height, costTag.y, costTag.width - costTag.height, '---', 48);
+		costText.y = Std.int(costTag.y + (costTag.height - costText.height) / 2);
+		costText.font = Paths.getFont('default', false);
+		costText.alignment = CENTER;
+
+		purchaseButton = new SuffButton(0, 0, Language.getPhrase('shopMenu.purchase'), costTag.width, costTag.height);
+		purchaseButton.setPosition(fg.x + fg.width - purchaseButton.width - 16, fg.y + fg.height - purchaseButton.height - 16);
+		purchaseButton.btnBGColorHovered = 0xFF70503E;
+		purchaseButton.btnBGColor = purchaseButton.btnBGColorClicked = purchaseButton.btnTextColorDisabled = 0xFF4C3B31;
+		purchaseButton.btnOutlineColor = purchaseButton.btnBGColorDisabled = purchaseButton.btnOutlineColorDisabled = 0xFF21130D;
+		purchaseButton.btnOutlineColorHovered = purchaseButton.btnOutlineColorClicked = 0xFFFFFFFF;
+		purchaseButton.btnTextColor = purchaseButton.btnTextColorHovered = purchaseButton.btnTextColorClicked = 0xFFC08000;
+		purchaseButton.onClick = function() {
+			Trinkets.purchaseTrinket(currentTrinketId);
+			trinketIdToTrinketItem.get(currentTrinketId).purchased = true;
+			SuffState.playUISound(Paths.getSound('ui/trinkets/purchase'));
+			TrinketsState.instance.coinCounter.tweenValue(Trinkets.coins, 2, {ease: FlxEase.expoOut}, function(f:Int) {
+				TrinketsState.instance.coinCounter.x = FlxG.width - TrinketsState.instance.coinCounter.width - 20 - 16 - ScreenSafeArea.X;
+				var coin:Coin = TrinketsState.instance.coinParticles.recycle(Coin, () -> new Coin(TrinketsState.instance.coinCounter.x, TrinketsState.instance.coinCounter.y));
+				coin.reset(TrinketsState.instance.coinCounter.x, TrinketsState.instance.coinCounter.y);
+				coin.color = 0xFFC0C0C0;
+				coin.scale.setXY(0.75);
+				coin.scrollFactor.set();
+				coin.velocity.x = FlxG.random.float(-128, 128);
+				coin.velocity.y = FlxG.random.float(-512, 0);
+				coin.angle = FlxG.random.float(-180, 180);
+				coin.angularVelocity = FlxG.random.float(-90, 90);
+				coin.acceleration.y = FlxG.height * 4;
+				// TrinketsState.instance.coinParticles.add(coin);
+			});
+			TrinketsState.instance.dialogueBox.setQueue(Language.getPhraseFromRandom('trinketsMenu.dialogue.shopPurchase'), true);
+			reloadDisplays();
+		}
+
+		reloadDisplays();
+
+		scrollBar = new SuffScrollBar(bg.width - 25 - 25, 0, function(scroll:Float) {
+			scrollableItems.y = FlxMath.lerp(0, fg.y - scrollableItems.height - 75, scroll);
+			updateTrinketInteractivity();
+		}, 24, fg.y, [-24, FlxG.width]);
+
+		navButton = new MenuNavigationButton(bg.x + bg.width - 16, 60, 'Shop');
+		navButton.onClick = function() {
+			if (!enabled) {
+				TrinketsState.instance.switchMenu(SHOP);
+			} else {
+				TrinketsState.instance.switchMenu(NONE);
+			}
+		}
+
+		add(bg);
+		add(scrollableItems);
+		add(scrollBar);
+		add(fg);
+		add(fgTrinketName);
+		add(fgTrinketDescription);
+		add(costTag);
+		add(costText);
+		add(purchaseButton);
+		add(navButton);
+	}
+
+	function updateTrinketInteractivity() {
+		scrollableItems.forEachOfType(Trinket, function(trinket:Trinket) { // Ensure offscreen trinkets are unclickable
+			trinket.disabled = (trinket.y < trinket.height * -0.75 || trinket.y > fg.y - trinket.height * 0.25);
+		});
+	}
+}
+
+class ExtrasMenu extends FlxSpriteGroup {
+	public var bg:FlxSprite;
+	var navButton:MenuNavigationButton;
+
+	public var enabled(default, set):Bool = false;
+	function set_enabled(value:Bool):Bool {
+		navButton.enabled = value;
+		FlxTween.cancelTweensOf(this, ['x']);
+		FlxTween.tween(this, {x: value ? FlxG.width - bg.width - ScreenSafeArea.X : FlxG.width - 20 - ScreenSafeArea.X}, 0.625, {ease: value ? TrinketsState.shutterBounceOut : FlxEase.quadInOut});
+		return enabled = value;
+	}
+
+	public function new() {
+		super(FlxG.width - 20 - ScreenSafeArea.X, 0);
+
+		bg = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/sideMenuBg'));
+		bg.flipX = true;
+
+		navButton = new MenuNavigationButton(0, 60 + 90, 'Extras', true);
+		navButton.x = bg.x - navButton.width + 16;
+		navButton.onClick = function() {
+			if (!enabled) {
+				TrinketsState.instance.switchMenu(EXTRAS);
+			} else {
+				TrinketsState.instance.switchMenu(NONE);
+			}
+		}
+
+		add(bg);
+		add(navButton);
+	}
+}
+
+class MenuNavigationButton extends SuffButton {
+	var bg:FlxSprite;
+	var text:FlxText;
+
+	public var enabled(default, set):Bool = false;
+
+	function set_enabled(value:Bool):Bool {
+		bg.animation.play(value ? 'open' : 'closed');
+		return this.enabled = value;
+	}
+
+	public function new(x:Float, y:Float, label:String = 'unnamed label lol', ?flipX:Bool = false) {
+		super(x, y, '', 240, 80, false);
+
+		var bgGraphic = Paths.getImage('ui/menus/trinkets/sideMenuButton');
+		bg = new FlxSprite().loadGraphic(bgGraphic, true, bgGraphic.width, Std.int(bgGraphic.height / 2));
+		bg.flipX = flipX;
+		bg.animation.add('closed', [0]);
+		bg.animation.add('open', [1]);
+		bg.animation.play('closed');
+
+		text = new FlxText(16, 0, label, 48);
+		if (text.width > 170) {
+			text.scale.set(170 / text.width, 1);
+			text.updateHitbox();
+		} else {
+			if (flipX)
+				text.x = 52;
+			else
+				text.x = 16 + 170 - text.width;
+		}
+		text.y = Std.int((bg.height - text.height) / 2);
+
+
+		add(bg);
+		add(text);
 	}
 }

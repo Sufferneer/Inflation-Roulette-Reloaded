@@ -1,11 +1,11 @@
 package irr.backend;
 
 import irr.backend.Gamemode;
-import irr.backend.Gameplay.Gameplay.setPlayerCount;
 import tjson.TJSON;
 import irr.backend.typedefs.CharacterCosmeticData;
 import flixel.FlxG;
 import sys.FileSystem;
+import irr.backend.enums.EarningMode;
 
 class Gameplay {
 	public static var globalCharacterList:Array<String> = [];
@@ -105,7 +105,21 @@ class Gameplay {
 		cpuLevel = [for (i in 0...value) 2];
 	}
 
+	inline public static function getHumanPlayers() {
+		return [for (i in cpuControlled) if (!i) i].length;
+	}
+
+	inline public static function getCpuPlayers() {
+		return cpuControlled.length - getHumanPlayers();
+	}
+
 	public static function isMultiplayer() {
-		return [for (i in cpuControlled) if (!i) i].length > 1;
+		return getHumanPlayers() > 1;
+	}
+
+	public static function getCurrentEarningMode():EarningMode {
+		if (isMultiplayer()) return MULTIPLAYER;
+		if (getHumanPlayers() == 1) return SINGLEPLAYER;
+		return AUTOPLAY;
 	}
 }

@@ -1,6 +1,6 @@
 package irr.states;
 
-import irr.backend.typedefs.ScoreData;
+import irr.backend.typedefs.ResultData;
 import flixel.group.FlxSpriteContainer;
 import flixel.effects.FlxFlicker;
 import flixel.util.FlxGradient;
@@ -26,6 +26,7 @@ import irr.backend.Utilities;
 import flixel.tweens.FlxEase;
 import flixel.util.FlxTimer;
 import irr.backend.Preferences;
+import flixel.addons.transition.FlxTransitionableState;
 
 using StringTools;
 
@@ -46,20 +47,24 @@ class ResultsState extends SuffState {
 	var goodPlayersText:FlxBackdrop;
 	var badPlayersText:FlxBackdrop;
 	var blackGroup:FlxSpriteGroup;
-	public static var data:Array<ScoreData> = [];
+	public static var data:Array<ResultData> = [];
 	var achievementsToEarn:Array<String> = [];
-	var totalScore:Array<Int> = [];
+	public static var totalScores:Array<Int> = [];
 	var highestScore:Float = 0;
-	var highestScoreIndices:Array<Int> = [];
+	public static var highestScoreIndices:Array<Int> = [];
 	override public function create():Void {
 		Paths.clearUnusedMemory();
 		Paths.clearStoredMemory();
 
+		totalScores = [];
+		trace(data);
 		for (num => what in data) {
 			var jesus = what.winBonus + what.edgingBonus + what.skillBonus;
 			if (jesus > highestScore) highestScore = jesus;
-			totalScore.push(jesus);
+			totalScores.push(jesus);
 		}
+		trace(totalScores);
+		highestScoreIndices = [];
 		for (num => what in data) {
 			var jesus = what.winBonus + what.edgingBonus + what.skillBonus;
 			if (jesus == highestScore)
@@ -141,8 +146,8 @@ class ResultsState extends SuffState {
 		leaderboardGroup = new FlxTypedSpriteContainer<FlxText>();
 		var ranks = [for (i in 0...data.length) i];
 		ranks.sort((a, b) -> {
-			if (totalScore[a] > totalScore[b]) return -1;
-			else if (totalScore[a] < totalScore[b]) return 1;
+			if (totalScores[a] > totalScores[b]) return -1;
+			else if (totalScores[a] < totalScores[b]) return 1;
 			return 0;
 		});
 		for (i in 0...ranks.length) {
@@ -160,11 +165,11 @@ class ResultsState extends SuffState {
 			var isWinner:Bool = highestScoreIndices.contains(playerNum);
 			var hasDuplicate:Bool = [for (char in data) if (char.charID == leData.charID) char.charID].length > 1;
 			var playerStr = Language.getPhrase('resultsMenu.leaderboard.player' + (hasDuplicate ? 'Duplicate' : '') + 'Format', [Language.getPhrase('resultsMenu.leaderboard.playerType.' + (isCPU ? 'cpu' : 'human'), [], ''), Language.getPhrase('character.${leData.charID}.name.short'), playerNum + 1]);
-			var str = Language.getPhrase('resultsMenu.leaderboard.format' + (isWinner ? '' : '.reversed'), ['${rank + 1}', playerStr, totalScore[playerNum], ScoringUtil.gradePercent(ScoringUtil.calculateScoreToPercent(totalScore[playerNum]))]);
+			var str = Language.getPhrase('resultsMenu.leaderboard.format' + (isWinner ? '' : '.reversed'), ['${rank + 1}', playerStr, totalScores[playerNum], ScoringUtil.gradePercent(ScoringUtil.calculateScoreToPercent(totalScores[playerNum]))]);
 			var text = new FlxText(0, 0, str, 32);
 			text.y = barUp.height + rank * (text.height + 8);
 			text.color = Constants.PLAYER_COLORS[playerNum];
-			if (leData.charPressure > 1) {
+			if (leData.charPressurePercent > 1) {
 				var outlineColor = text.color;
 				text.setBorderStyle(OUTLINE, outlineColor, 0.25);
 			}
@@ -230,7 +235,7 @@ class ResultsState extends SuffState {
 			if (charResultsData?.scale != null)
 				char.scale.set(charResultsData.scale[0], charResultsData.scale[1]);
 			char.antialiasing = charResultsData?.antialiasing ?? false;
-			var suffix = data[i].charPressure <= 1 ? 'Standing' : 'Defeated';
+			var suffix = data[i].charPressurePercent <= 1 ? 'Standing' : 'Defeated';
 			char.animation.addByPrefix('idle', 'idle${suffix}0', 24, true);
 			char.animation.addByPrefix('win', 'win${suffix}0', FlxG.random.int(18, 30), false);
 			char.animation.addByPrefix('win-loop', 'win${suffix}Loop0', 24, true);
@@ -273,7 +278,7 @@ class ResultsState extends SuffState {
 			var edgingBonusTxt:FlxText = new FlxText(winBonusTxt.x, winBonusTxt.y + winBonusTxt.height + textSpacing, winBonusTxt.width, Language.getPhrase('resultsMenu.edgingBonus'), 32);
 			edgingBonusTxt.ID = i;
 			edgingBonusTxt.font = winBonusTxt.font;
-			if (data[i].charPressure <= 0) edgingBonusTxt.text = Language.getPhrase('resultsMenu.edgingBonus.alt');
+			if (data[i].charPressurePercent <= 0) edgingBonusTxt.text = Language.getPhrase('resultsMenu.edgingBonus.alt');
 			while (edgingBonusTxt.height > 96) {
 				edgingBonusTxt.size -= 8;
 			}
@@ -419,13 +424,13 @@ class ResultsState extends SuffState {
 	function doTotalScoreShit() {
 		for (num => score in totalScoreGroup.members) {
 			FlxTween.tween(blackGroup.members[num], {alpha: 0.375}, 0.3);
-			FlxTween.num(0, totalScore[num], 2.2, {ease: FlxEase.quadOut}, function(num:Float) {
+			FlxTween.num(0, totalScores[num], 2.2, {ease: FlxEase.quadOut}, function(num:Float) {
 				score.text = '${Std.int(num)}';
 			});
 		}
 		new FlxTimer().start(2.2, function(_) {
 			for (num => black in blackGroup.members) {
-				var isHighest = totalScore[num] >= highestScore;
+				var isHighest = totalScores[num] >= highestScore;
 				if (isHighest) {
 					if (Preferences.data.enablePhotosensitiveMode) {
 						black.alpha = 0;
@@ -446,8 +451,6 @@ class ResultsState extends SuffState {
 		var loseNum = 0;
 		var startX = 350 - 25 * (highestScoreIndices.length - 1);
 		var offset = 280 - 40 * (highestScoreIndices.length - 1);
-		var order:Array<Int> = [];
-		trace(order);
 		var loseSum = characterGroup.members.length - highestScoreIndices.length;
 		for (charNum => char in characterGroup) {
 			var moveLeft = false;
@@ -570,7 +573,8 @@ class ResultsState extends SuffState {
 						FlxTween.tween(FlxG.sound.music, {pitch: 0.5}, 0.4);
 					}
 				});
-				SuffState.switchState(new MainMenuState(), TILES, true);
+				FlxTransitionableState.skipNextTransOut = true;
+				SuffState.switchState(new EarningsState(), TILES);
 			}
 		}
 		super.update(elapsed);

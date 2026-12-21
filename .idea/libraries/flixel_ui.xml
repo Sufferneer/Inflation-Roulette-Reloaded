@@ -1,11 +1,11 @@
 <component name="libraryTable">
   <library name="flixel-ui" type="Haxe">
     <CLASSES>
-      <root url="file://$PROJECT_DIR$/.haxelib/flixel-ui/2,6,4" />
+      <root url="file://$PROJECT_DIR$/.haxelib/flixel-ui/2,6,5" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>
-      <root url="file://$PROJECT_DIR$/.haxelib/flixel-ui/2,6,4" />
+      <root url="file://$PROJECT_DIR$/.haxelib/flixel-ui/2,6,5" />
     </SOURCES>
   </library>
 </component>

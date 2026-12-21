@@ -1266,7 +1266,7 @@ class PlayState extends SuffState {
 
 	function finishEndCutscene() {
 		SuffState.playMusic('null');
-		var characters:Array<Character> = [for (char in characterMap) char];
+		var characters:Array<Character> = [for (i in 0...Gameplay.cpuControlled.length) characterMap.get(i)];
 		ResultsState.data = ScoringUtil.judgeGame(characters);
 		FlxTransitionableState.skipNextTransOut = true;
 		SuffState.switchState(new ResultsState(), FADE);
@@ -1849,10 +1849,9 @@ class PlayState extends SuffState {
 				}
 			}
 
-			var switchCursor:Bool = false;
 			for (player in characterMap) {
 				if (player.cursorOnBelly)
-					switchCursor = true;
+					CursorHandler.setCursorStyle('rub');
 				if (player.velocity.x != 0 && player.velocity.y != 0) {
 					if (player.x < camGame.minScrollX) {
 						player.x = camGame.minScrollX;
@@ -1874,7 +1873,7 @@ class PlayState extends SuffState {
 					}
 				}
 			}
-			CursorHandler.currentCursorStyle = (switchCursor ? 'rub' : 'default');
+			// CursorHandler.currentCursorStyle = (switchCursor ? 'rub' : 'default');
 		}
 	}
 }

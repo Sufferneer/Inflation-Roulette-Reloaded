@@ -291,7 +291,7 @@
 	"option.screenSafeZone.name": "Безопасная Зона",
 	"option.screenSafeZone.description": "Настраивайте ползунки, пока белая зона не покроет все доступные участки вашего экрана.\n(Интерфейс обновится после выхода)",
 	"option.decreaseDetail.name": "Низкая Графика",
-	"option.decreaseDetail.description": "Уменьшает количество необязательных эффектов. Может помочь на слабых устройствах.",
+	"option.decreaseDetail.description": "Уменьшает количество эффектов. Может помочь на слабых устройствах.",
 
 	"addonsMenu.windowDisplay": "Аддоны",
 	"addonsMenu.authors": "Авторы:",

@@ -261,7 +261,7 @@
 	"option.screenSafeArea.description": "Ajuste o slider até que a área branca cubra todas as áreas não obstruídas da sua tela.\n(Mudanças na Interface de Usuário serão atualizadas após sair do jogo)",
 	// Yes. This DOES mean Forced Aliasing as in like forcing to turn off anti-aliasing
 	"option.decreaseDetail.name": "Detalhes Reduzidos",
-	"option.decreaseDetail.description": "Diminui efeitos de partícula não essenciais. Pode ajudar com dispositivos mais fracos.",
+	"option.decreaseDetail.description": "Diminui efeitos não essenciais. Pode ajudar com dispositivos mais fracos.",
 	"option.decreaseSounds.name": "Sons Reduzidos",
 	"option.decreaseSounds.description": "Diminui efeitos sonoros não essenciais. Pode ajudar com dispositivos mais fracos.",
 	"option.enableForcedAliasing.name": "Pixelização Forçada",

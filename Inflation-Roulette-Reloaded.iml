@@ -42,13 +42,13 @@
     <orderEntry type="library" name="source" level="project" />
     <orderEntry type="library" name="tjon" level="project" />
     <orderEntry type="module-library">
-      <library name="haxelib: flixel 6.1.2">
+      <library name="haxelib: flixel 6.2.1">
         <CLASSES>
-          <root url="file://$MODULE_DIR$/.haxelib/flixel/6,1,2/" />
+          <root url="file://$MODULE_DIR$/.haxelib/flixel/6,2,1/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES>
-          <root url="file://$MODULE_DIR$/.haxelib/flixel/6,1,2/" />
+          <root url="file://$MODULE_DIR$/.haxelib/flixel/6,2,1/" />
         </SOURCES>
       </library>
     </orderEntry>
@@ -75,13 +75,13 @@
       </library>
     </orderEntry>
     <orderEntry type="module-library">
-      <library name="haxelib: flixel-ui 2.6.4">
+      <library name="haxelib: flixel-ui 2.6.5">
         <CLASSES>
-          <root url="file://$MODULE_DIR$/.haxelib/flixel-ui/2,6,4/" />
+          <root url="file://$MODULE_DIR$/.haxelib/flixel-ui/2,6,5/" />
         </CLASSES>
         <JAVADOC />
         <SOURCES>
-          <root url="file://$MODULE_DIR$/.haxelib/flixel-ui/2,6,4/" />
+          <root url="file://$MODULE_DIR$/.haxelib/flixel-ui/2,6,5/" />
         </SOURCES>
       </library>
     </orderEntry>

@@ -11,6 +11,7 @@ import flixel.FlxSprite;
 import flixel.tweens.FlxTween;
 import flixel.FlxG;
 import irr.ui.plugins.Tooltip;
+import irr.ui.plugins.CursorHandler;
 
 /**
  * Custon button object used in UIs.
@@ -89,7 +90,7 @@ class SuffButton extends FlxSpriteGroup {
 		var btnBGRect = new Rectangle(0, 0, leWidth / bgScale, leHeight / bgScale);
 		var nineSlice = [20, 10, 44, 22];
 
-		btnBG = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/boxes/boxBase'), btnBGRect, nineSlice, 0x11);
+		btnBG = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/boxes/boxBase', true, false), btnBGRect, nineSlice, 0x11);
 		btnBG.setGraphicSize(Std.int(leWidth), Std.int(leHeight));
 		btnBG.updateHitbox();
 		btnBG.color = btnBGColor;
@@ -97,7 +98,7 @@ class SuffButton extends FlxSpriteGroup {
 		btnBG.visible = visibleBG;
 		add(btnBG);
 
-		btnOutline = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/boxes/boxOutline'), btnBGRect, nineSlice, 0x11);
+		btnOutline = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/boxes/boxOutline', true, false), btnBGRect, nineSlice, 0x11);
 		btnOutline.setGraphicSize(Std.int(leWidth), Std.int(leHeight));
 		btnOutline.updateHitbox();
 		btnOutline.color = btnOutlineColor;
@@ -232,8 +233,10 @@ class SuffButton extends FlxSpriteGroup {
 		return btnOutlineColor;
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		if (FlxG.mouse.overlaps(btnBG, this.camera) && visible) {
+			if (!disabled)
+				CursorHandler.setCursorStyle('press');
 			if (!hovered) {
 				hoverButton();
 				if (!disabled && onHover != null)

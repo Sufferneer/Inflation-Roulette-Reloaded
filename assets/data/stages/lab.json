@@ -166,7 +166,7 @@
 			"walkStep": [10, 0],
 			"walkMovement": [0, 2],
 			"color": "#C0C0C0",
-			"respawnTime": 40
+			"respawnTime": 60
 		},
 		{
 			"id": "doodler",

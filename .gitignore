@@ -2,4 +2,5 @@ export/
 private/
 **/*.zip
 .haxelib/
+installer/
 *.keystore

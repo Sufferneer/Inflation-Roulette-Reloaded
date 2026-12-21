@@ -241,7 +241,7 @@
 	"option.screenSafeArea.name": "螢幕安全區",
 	"option.screenSafeArea.description": "調整滑桿，直到白色區域覆蓋螢幕上所有無遮蔽區域。\n（退出後介面將更新）",
 	"option.decreaseDetail.name": "降低細節",
-	"option.decreaseDetail.description": "減少不必要的粒子效果。可對低階裝置有幫助。",
+	"option.decreaseDetail.description": "減少不必要的效果。可對低階裝置有幫助。",
 	"option.decreaseSounds.name": "降低聲音",
 	"option.decreaseSounds.description": "減少不必要的音效。可對低階裝置有幫助。",
 	"option.enableForcedAliasing.name": "強迫像素化",
@@ -296,6 +296,10 @@
 	"option.importSaveData.description": "從 JSON 檔案匯入存檔資料。",
 	"option.exportSaveData.name": "匯出存檔資料",
 	"option.exportSaveData.description": "將目前的存檔資料匯出為 JSON 檔案，包含成就進度與已購買的飾品。",
+	"option.playStageMusic.name": "背景專屬音樂",
+	"option.playStageMusic.description": "根據目前背景播放背景音樂。",
+	"option.enableStageRules.name": "背景專屬規則",
+	"option.enableStageRules.description": "啟用僅限當前背景的遊戲規則。",
 
 	"overrideSave.prompt": "這將覆蓋所有的成就進度與飾品購買紀錄。\n確定要繼續嗎？",
 	"resetSave.prompt": "這將重置所有的成就進度與飾品購買紀錄。\n確定要繼續嗎？",
@@ -734,7 +738,7 @@
 
 	"hyperlink.prompt": "確定在瀏覽器中開啟此連結嗎？\n\n%1",
 	"dialogue.silentCharacters": [
-		",", ".", ";", ":", "!", "?", "~", "(", ")", "-",
+		" ", ",", ".", ";", ":", "!", "?", "~", "(", ")", "-",
 		"，", "。", "；", "：", "！", "？", "～", "（", "）", "—"
 	],
 	"dialogue.pausedCharacters": [
@@ -744,150 +748,154 @@
 
 	"trinketsMenu.windowDisplay": "奇珍異寶藏寶庫",
 	"trinketsMenu.dialogue.firstOpen": [
-		"哈囉，歡迎來到我的「奇珍異寶藏寶庫」！～",
-		"我就是經營這裡的女士啦～",
-		"看樣子你是第一次光臨本店吧？來，讓我帶你逛逛～",
-		"在你左手邊，是我放著所有珍奇寶物的地方。",
-		"平時這架子是不對外開放的……不過呢，既然你看起來這麼有品味，那我就讓你看看吧。",
-		"咦？看你拿到第一批代幣了！這就是用來消費的貨幣啦！想買什麼儘管選！……只要代幣夠的話～",
-		"至於右手邊，是我店裡的「額外區域」，裡面收錄了你曾遇見過的人物的圖片和背景資料。",
-		"你還可以欣賞我親自創作的音樂！我可是花了很多心血才完成的……",
-		"好啦，去逛逛吧！看看這裡的東西、讀讀資料、聽聽我的音樂；如果你打算花點錢，就去買些小玩意吧！我會在這裡等你哦～"
+		"\uF004哈囉，歡迎來到我的「奇珍異寶藏寶庫」！～",
+		"\uF007我就是經營這裡的女士了～",
+		"\uF003看樣子你是第一次光臨本店吧？來，讓我帶你逛逛～",
+		"\uF001\uF005在你左手邊，是我放著所有珍奇寶物的地方。",
+		"\uF003平時這架子是不對外開放的……不過呢，既然你看起來這麼有品味，那我就讓你看看吧～",
+		"\uF009咦？看你拿到第一批代幣了！這就是用來消費的貨幣了！",
+		"\uF00C想買什麼儘管選吧！……前提是你的代幣夠哦～",
+		"\uF000\uF013\uF002至於右手邊，是我店裡的「額外區域」，裡面收錄了我收藏下來的圖片。",
+		"\uF007你還可以欣賞我親自創作的音樂！我可是花了很多心血才完成的……",
+		"\uF000\uF008好啦，去逛逛吧！看看這裡的東西、讀讀資料、聽聽我的音樂；如果你打算花點錢，就去買些小玩意吧！我會在這裡等你哦～"
 	],
 	"trinketsMenu.dialogue.open": [
-		"歡迎光臨！",
-		"嗨～",
-		"隨便看看！",
-		"想聽聽我的混音帶嗎？",
-		"想嚐嚐我的雜果賓治嗎？"
+		"\uF004歡迎光臨！",
+		"\uF00C嗨～",
+		"\uF003想聽聽我的混音帶嗎？",
+		"\uF003想嚐嚐我的雜果賓治嗎？"
 	],
 	"trinketsMenu.dialogue.close": [
-		"下次見！",
-		"拜拜！",
-		"歡迎下次光臨！"
+		"\uF004下次見！",
+		"\uF004拜拜！",
+		"\uF004歡迎下次光臨！"
 	],
 	"trinketsMenu.dialogue.shopOpen": [
-		"想買什麼？",
-		"商品已備好！",
-		"你想要什麼？",
-		"任你挑選！"
+		"\uF003想買什麼？",
+		"\uF003商品已備好！",
+		"\uF003你想要什麼？",
+		"\uF003任你挑選！"
 	],
 	"trinketsMenu.dialogue.shopOpenPurchasedAll": [
-		"你已經買光了！",
-		"你全買光了！",
-		"你想看看貨架嗎？"
+		"\uF008你已經買光了！",
+		"\uF008你全買光了！",
+		"\uF008你想看看貨架的內面嗎？"
 	],
 	"trinketsMenu.dialogue.shopPurchase": [
-		"謝謝惠顧！",
-		"是你的了，朋友～",
-		"給你！",
-		"請享用！",
-		"很高興與你交易～"
+		"\uF008謝謝惠顧！",
+		"\uF003是你的了，朋友～",
+		"\uF008給你！",
+		"\uF008請享用！",
+		"\uF003很高興與你交易～"
 	],
 	"trinketsMenu.dialogue.extrasOpen": [
-		"看看！",
-		"瞧瞧～",
-		"有喜歡的嗎？"
+		"\uF003看看！",
+		"\uF003瞧一瞧吧～",
+		"\uF003有喜歡的嗎？",
+		"\uF003隨便看看！"
 	],
 	"trinketsMenu.dialogue.talkOpen": [
-		"你想聊什麼？",
-		"最近怎樣？",
-		"聊聊吧！"
+		"\uF003你想聊什麼？",
+		"\uF003最近怎樣？",
+		"\uF003聊聊吧！"
 	],
 	"trinketsMenu.dialogue.talkRepeated": [
-		"我發誓我以前回答過這個問題…",
-		"如果你上次沒聽清楚…",
-		"讓我再說一次…"
+		"\uF00A我發誓我以前回答過這個問題…",
+		"\uF00A如果你上次沒聽清楚…",
+		"\uF00A讓我再說一次…"
 	],
-	"trinketsMenu.talk.whoAreYou": "你是谁？",
-	"trinketsMenu.talk.whereAreWe": "我们在哪里？",
-	"trinketsMenu.talk.offers": "你提供什么？",
-	"trinketsMenu.talk.favoriteItem": "最喜欢的物品？",
-	"trinketsMenu.talk.maxPressure": "可承受多少个泵？",
+	"trinketsMenu.talk.whoAreYou": "你是誰？",
+	"trinketsMenu.talk.whereAreWe": "我們在哪裡？",
+	"trinketsMenu.talk.offers": "你提供什麼？",
+	"trinketsMenu.talk.favoriteItem": "最喜歡的物品？",
+	"trinketsMenu.talk.maxPressure": "可承受多少個泵？",
 	"trinketsMenu.dialogue.talk.whoAreYou": [
-		"我是店主呀，傻瓜～",
-		"我是你的供應商、朋友、商業夥伴……隨你怎麼稱呼都行！",
-		"吓？想聽得更具體一點嗎？嗯……你可以叫我*米拉*。",
+		"\uF003我是店主呀，傻瓜～",
+		"\uF007我是你的供應商、朋友、商業夥伴……隨你怎麼稱呼都行！",
+		"\uF00B吓？想聽得更具體一點嗎？\uF007嗯……你可以叫我*米拉*。",
 		"星座是射手座。身兼收藏家、機械師和音樂家。",
-		"這家店不久前才開的，畢竟我終於搞清楚該怎麼發揮自己的專長了。",
-		"總之，隨時歡迎找我聊天，或是欣賞一下我的作品哦～"
+		"\uF003這家店不久前才開的，畢竟我終於搞清楚該怎麼發揮自己的專長了。",
+		"\uF00C總之，隨時歡迎找我聊天，或是欣賞一下我的作品哦～"
 	],
 	"trinketsMenu.dialogue.talk.whereAreWe": [
-		"我們現在身處「奇珍異寶藏寶庫」。",
-		"這裡是各種機械、化學與神祕玩意的集中地！",
-		"我才剛簽下租約沒多久，不過我可沒打算把這地方收拾好。",
+		"\uF008我們現在身處大名鼎鼎的「奇珍異寶藏寶庫」。",
+		"\uF007這裡是各種機械、化學與神祕玩意的集中地！",
+		"\uF003我才剛簽下租約沒多久，不過我可沒打算把這地方收拾好。",
 		"東西只要還能用，就沒必要去修它，對吧？",
-		"至於具體位置呢……我們位於某地，座落在某時。"
+		"\uF00C至於具體位置呢……我們位於某地，座落在某時。"
 	],
 	"trinketsMenu.dialogue.talk.offers": [
-		"我這兒提供各式各樣的商品與服務。",
-		"像是玩具、古董機器、於法律邊緣的武器……",
-		"我還可以幫你擬定契約、簽署文件，甚至升級你的武器！",
-		"不過，唯獨有一樣東西我不提供……",
-		"我不提供「表演」類的服務。",
-		"我……比較害羞啦……",
-		"但如果還有什麼需要幫忙的，隨時來找找我吧～"
+		"\uF003我這兒提供各式各樣的商品與服務。",
+		"\uF008像是玩具、古董機器、於法律邊緣的武器……",
+		"\uF009我還可以幫你擬定契約、簽署文件，甚至升級你的武器！",
+		"\uF003不過，唯獨有一樣東西我不提供……",
+		"\uF00A我不提供「表演」類的服務。",
+		"\uF00D我……比較害羞啦……",
+		"\uF004但如果還有什麼需要幫忙的，隨時來找找我吧～"
 	],
 	"trinketsMenu.dialogue.talk.favoriteItem": [
-		"我最喜歡的東西絕對是*自動點唱機*。",
+		"\uF007我最喜歡的東西絕對是*自動點唱機*。",
 		"因為不僅每個齒輪和線路都是我從零開始製作的，連音樂也是我創作的！",
 		"絕對是我的畢生傑作。有時候連我自己都捨不得它…",
-		"不過你要是拿走也沒關係。我家裡還有好幾個呢。"
+		"\uF003不過你要是拿走也沒關係。\uF00E我家裡還有好幾個呢。"
 	],
 	"trinketsMenu.dialogue.talk.maxPressure": [
-		"哦，真是個奇怪的問題～",
+		"\uF00E哦，真是個奇怪的問題～",
 		"這到底是什麼意思～……",
-		"……",
-		"……",
-		"三。"
+		"\uF00F……",
+		"\uF010……",
+		"\uF00D三。"
 	],
 
-	"trinket.contractSynda.name": "演員合約（鮮達）",
+	"shopMenu.title": "選購飾品！",
+	"shopMenu.description": "選擇一件物品以查看其價格。",
+	"shopMenu.purchase": "購買！",
+	"trinket.contractSynda.name": "匆忙簽署的演員合約",
 	"trinket.contractSynda.description": "解鎖鮮西婭・達阿斯。",
-	"trinket.contractSynda.dialogue": "這小姐說她需要錢動手術。不過，她看起來也挺迷人呢～",
-	"trinket.contractJacob.name": "演員合約（雅各布・哥丁頓）",
+	"trinket.contractSynda.dialogue": "\uF011這小姐說她需要錢動手術。\uF00D不過，她看起來也挺迷人呢～",
+	"trinket.contractJacob.name": "偽造的演員合約",
 	"trinket.contractJacob.description": "解鎖雅各布・哥丁頓。",
-	"trinket.contractJacob.dialogue": "簽名看起來像是偽造的。你確定他想加入嗎？",
-	"trinket.contractDrey.name": "演員合約（德雷）",
+	"trinket.contractJacob.dialogue": "\uF011簽名看起來像是偽造的。\uF012你確定他想加入嗎？",
+	"trinket.contractDrey.name": "草寫的演員合約",
 	"trinket.contractDrey.description": "解鎖德雷・史嘉莉。",
-	"trinket.contractDrey.dialogue": "你之前有給她錢嗎？我猜她這是在回報你呢。",
-	"trinket.contractLephore.name": "演員合約（雷福爾）",
+	"trinket.contractDrey.dialogue": "\uF012你之前有給她錢嗎？\uF003我猜她這是在回報你呢。",
+	"trinket.contractLephore.name": "精心簽署的演員合約",
 	"trinket.contractLephore.description": "解鎖雷福爾・弗魯蒂格。",
-	"trinket.contractLephore.dialogue": "上面寫她是以前的成員。很高興看到她想再次加入呢～",
-	"trinket.contractBun.name": "演員合約（小邦）",
+	"trinket.contractLephore.dialogue": "\uF011上面寫她是以前的成員。\uF003很高興看到她想再次加入呢～",
+	"trinket.contractBun.name": "電子簽署的演員合約",
 	"trinket.contractBun.description": "解鎖小邦。",
-	"trinket.contractBun.dialogue": "他看來像那種沒有才華靠臉子想紅的人，笑死。",
-	"trinket.permitLab.name": "拍攝許可證（紫甄實驗室）",
+	"trinket.contractBun.dialogue": "\uF00E他看來像那種沒有才華靠臉子想紅的人，笑死。",
+	"trinket.permitLab.name": "打字書寫的拍攝許可證",
 	"trinket.permitLab.description": "解鎖紫甄實驗室。",
-	"trinket.permitLab.dialogue": "聽說這間實驗室沒有遵守工作安全條例……",
-	"trinket.permitBeach.name": "拍攝許可證（紅椒海灘度假村）",
+	"trinket.permitLab.dialogue": "\uF012聽說這間實驗室沒有遵守工作安全條例……",
+	"trinket.permitBeach.name": "沙子覆蓋的拍攝許可證",
 	"trinket.permitBeach.description": "解鎖紅椒海灘度假村。",
-	"trinket.permitBeach.dialogue": "你一定要去夜總會看看哦～不過我自己是比較喜歡海灘。",
-	"trinket.permitStripclub.name": "拍攝許可證（霓虹氣球俱樂部）",
+	"trinket.permitBeach.dialogue": "\uF008你一定要去夜總會看看哦～\uF00C不過我自己是比較喜歡海灘。",
+	"trinket.permitStripclub.name": "螢光閃爍的拍攝許可證",
 	"trinket.permitStripclub.description": "解鎖霓虹氣球俱樂部。",
-	"trinket.permitStripclub.dialogue": "你在裡面到底在拍什麼呀，真的淘氣～",
-	"trinket.canisterWater.name": "氣槍用罐（水）",
+	"trinket.permitStripclub.dialogue": "\uF00C你在裡面到底在拍什麼呀，真的淘氣～",
+	"trinket.canisterWater.name": "濕淋淋的氣槍用罐",
 	"trinket.canisterWater.description": "解鎖水（填充物）。",
-	"trinket.canisterWater.dialogue": "他們到底是怎麼把那麼多水，塞進這顆小小的顆粒裡的！",
-	"trinket.canisterSoda.name": "氣槍用罐（蘇打水）",
+	"trinket.canisterWater.dialogue": "\uF00B他們到底是怎麼把那麼多水，塞進這顆小小的顆粒裡的！",
+	"trinket.canisterSoda.name": "香甜的氣槍用罐",
 	"trinket.canisterSoda.description": "解鎖蘇打水（填充物）。",
-	"trinket.canisterSoda.dialogue": "橙味汽水……嗯……",
-	"trinket.canisterSlime.name": "氣槍用罐（史莱姆）",
+	"trinket.canisterSoda.dialogue": "\uF003橙味汽水……嗯……",
+	"trinket.canisterSlime.name": "黏糊糊的氣槍用罐",
 	"trinket.canisterSlime.description": "解鎖史莱姆（填充物）。",
-	"trinket.canisterSlime.dialogue": "這是我在實驗室裡找到的……來自犯罪現場……別問了……",
-	"trinket.canisterBerry.name": "氣槍用罐（藍莓）",
+	"trinket.canisterSlime.dialogue": "\uF00A這是我在實驗室裡找到的……\uF010來自犯罪現場……\uF00A別問了……",
+	"trinket.canisterBerry.name": "生化危害的氣槍用罐",
 	"trinket.canisterBerry.description": "解鎖藍莓（填充物）。",
-	"trinket.canisterBerry.dialogue": "我不確定這東西安不安全……標籤上寫著它經過強烈輻射照射？",
+	"trinket.canisterBerry.dialogue": "\uF012我不確定這東西安不安全……標籤上寫著它經過強烈輻射照射？",
 	"trinket.artifactStageMusic.name": "自動點唱機",
-	"trinket.artifactStageMusic.description": "解鎖背景專屬音樂。",
-	"trinket.artifactStageMusic.dialogue": "裡面收錄了我親手製作的混音作品哦～它會根據你身處的環境，自動變換音樂！",
+	"trinket.artifactStageMusic.description": "解鎖背景專屬音樂。（可透過選項選單存取。）",
+	"trinket.artifactStageMusic.dialogue": "\uF007裡面收錄了我親手製作的混音作品哦～\uF008它會根據你身處的環境，自動變換音樂！",
 	"trinket.artifactRubbing.name": "機㭜手套",
-	"trinket.artifactRubbing.description": "解鎖揉肚。",
-	"trinket.artifactRubbing.dialogue": "它可以在半空懸浮！就像某種……幽靈手一樣～",
+	"trinket.artifactRubbing.description": "解鎖揉肚。（可透過選項選單存取。）",
+	"trinket.artifactRubbing.dialogue": "\uF00C它可以在半空懸浮！就像某種……\uF003幽靈手一樣～",
 	"trinket.artifactPlayerCountSlider.name": "打咭鐘",
 	"trinket.artifactPlayerCountSlider.description": "解鎖玩家人數滑桿。",
-	"trinket.artifactPlayerCountSlider.dialogue": "雖然看起來有點過時，但在派對遊戲裡相當有用呢！",
+	"trinket.artifactPlayerCountSlider.dialogue": "\uF00C雖然看起來有點過時，但在派對遊戲裡相當有用呢！",
 	"trinket.artifactStageRules.name": "謎之藥水",
-	"trinket.artifactStageRules.description": "解鎖背景專屬的遊戲規則。",
-	"trinket.artifactStageRules.dialogue": "從各處隨手找來的東西做成的～"
+	"trinket.artifactStageRules.description": "解鎖背景專屬的遊戲規則。（可透過選項選單存取。）",
+	"trinket.artifactStageRules.dialogue": "\uF00E從各處隨手找來的東西做成的～"
 }

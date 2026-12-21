@@ -110,7 +110,7 @@ class SuffSlider extends FlxSpriteGroup {
 	}
 
 	function updateSlider() {
-		parentActualX += FlxG.mouse.deltaScreenX;
+		parentActualX += FlxG.mouse.deltaViewX;
 		if (parentActualX < minX) {
 			parentActualX = minX;
 		} else if (parentActualX > maxX) {

@@ -107,7 +107,7 @@ class AchievementProgressBar extends FlxSpriteGroup {
 		});
 
 		progressList.clear();
-		if (data.type != LIST)
+		if (data.type != LIST || data.items.length > 9)
 			return;
 		var leWidth = this.width;
 		var leHeight = this.height;

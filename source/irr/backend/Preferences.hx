@@ -37,7 +37,6 @@ class SaveVariables {
 	public var enableDiscoloration:Bool = true;
 	public var enableOralLeaking:Bool = false;
 	public var enableNavelLeaking:Bool = false;
-	public var enableBellyRubbing:Bool = true;
 	public var cacheOnGPU:Bool = false;
 	public var showDebugText:Bool = false;
 	public var showFramerateOnDebugText:Bool = true;
@@ -49,6 +48,10 @@ class SaveVariables {
 	public var decreaseSounds:Bool = false;
 	public var language:String = 'en-us';
 	public var resolution:Array<Int> = [0, 0]; // Unset, will be calculated by game
+
+	public var enableBellyRubbing:Bool = false;
+	public var playStageMusic:Bool = false;
+	public var enableStageRules:Bool = false;
 
 	public function new() {
 	}
@@ -95,6 +98,14 @@ class Preferences {
 			else
 				Reflect.setField(save.data, key, Reflect.field(data, key));
 		}
+
+		if (!Trinkets.progress.get('artifactRubbing'))
+			save.data.enableBellyRubbing = data.enableBellyRubbing = false;
+		if (!Trinkets.progress.get('artifactStageRules'))
+			save.data.enableStageRules = data.enableStageRules = false;
+		if (!Trinkets.progress.get('artifactStageMusic'))
+			save.data.playStageMusic = data.playStageMusic = false;
+
 		save.flush();
 
 		var save:FlxSave = new FlxSave();

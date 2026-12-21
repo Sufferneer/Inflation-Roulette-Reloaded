@@ -48,7 +48,7 @@ class ControlsOptionsSubState extends SuffSubState {
 
 		scrollBar = new SuffScrollBar(0, 0, function(percent:Float) {
 			controlsGroup.y = FlxMath.lerp(0, FlxG.height - (controlsGroup.height + 64), percent);
-		}, 32, controlsGroup.height + 64);
+		}, 32, FlxG.height, controlsGroup.height + 64, [FlxG.width * -1, 0]);
 		scrollBar.x = FlxG.width - scrollBar.width;
 		scrollBar.camera = this.camera;
 		add(scrollBar);
@@ -89,7 +89,7 @@ class ControlsOptionsSubState extends SuffSubState {
 		// addKeybind('debug5');
 
 		addHeading('danger');
-		var resetButton:SuffButton = new SuffButton(0, controlsY, Language.getPhrase('option.resetToDefault.name'), 320 - 64, 64);
+		var resetButton:SuffButton = new SuffButton(0, controlsY, Language.getPhrase('option.resetToDefault.name'), 480, 96);
 		resetButton.x = (FlxG.width - resetButton.width) / 2;
 		controlsGroup.add(resetButton);
 
@@ -100,7 +100,7 @@ class ControlsOptionsSubState extends SuffSubState {
 
 	var controlsY:Float = 32;
 	var controlMenuMax:Float = 0;
-	var controlMenuY:Float = 0;
+	// var controlMenuY:Float = 0;
 
 	function addHeading(heading:String) {
 		var text:FlxText = new FlxText(0, controlsY, 960, Language.getPhrase('option.controls.$heading'), 64);

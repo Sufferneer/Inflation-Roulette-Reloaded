@@ -11,44 +11,49 @@ import flixel.FlxG;
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
 import irr.backend.Language;
+import irr.ui.plugins.CursorHandler;
+
+using StringTools;
 
 class DialogueBox extends FlxSpriteGroup {
 	static final DEFAULT_DELAY = 1 / 32;
 	static final EXTENDED_DELAY = 1 / 8;
-	static final SOUND_DELAY = 1 / 16;
 
 	var bg:FlxUI9SliceSprite;
-	var bgRect:Rectangle;
-	var bgTween:FlxTween;
+	public var bgRect:Rectangle;
+	// var bgTween:FlxTween;
 	var dialogue:FlxText;
 	var nextArrow:FlxSprite;
 	var nextArrowTick:Float = 0;
 
-	public var onFinish:Void->Void = null;
+	public var onNext:Void->Void = null;
 	public var onSkip:Void->Void = null;
+	public var onCharacter:String->Void = null;
+	public var onQueueStart:Void->Void = null;
+	public var onQueueEnd:Void->Void = null;
 
 	public var dialogueQueue:Array<String> = []; // First item is dequeued
 	public var currentDialogue:String = '';
 	public var currentLetterIndex = -1;
 	public var speedMultiplier:Float = 1;
 	var isOpen:Bool = false;
+	var canClick:Bool = false;
 	var letterTimer:Float = DEFAULT_DELAY;
-	var soundTimer:Float = DEFAULT_DELAY;
 
 	public function new(x:Float = 0, y:Float = 0, width:Float = 1200, height:Float = 240) {
-		super();
+		super(x, y);
 
 		bgRect = new Rectangle(0, 0, Std.int(width), Std.int(height));
 		var nineSlice = [4, 4, 124, 124];
 
-		bg = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/menus/trinkets/dialogueBox'), bgRect, nineSlice, 0x11);
+		bg = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/menus/trinkets/dialogueBox', true, false), bgRect, nineSlice, 0x11);
 		bg.color = 0xFF000000;
 		bg.alpha = 0.4;
 		add(bg);
 
 		dialogue = new FlxText(32, 32, width - 64, '', 32);
 		dialogue.color = 0xFFFFFFFF;
-		dialogue.setBorderStyle(OUTLINE, 0xFF000000, 1.25);
+		// dialogue.setBorderStyle(OUTLINE, 0xFF000000, 1.25);
 		add(dialogue);
 
 		nextArrow = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/next'));
@@ -56,8 +61,6 @@ class DialogueBox extends FlxSpriteGroup {
 		nextArrow.y = bg.y + bg.height - nextArrow.height - 32;
 		nextArrow.visible = false;
 		add(nextArrow);
-
-		resize(0, bgRect.height);
 	}
 
 	override private function get_width() {
@@ -71,47 +74,38 @@ class DialogueBox extends FlxSpriteGroup {
 	function dequeue() {
 		currentDialogue = dialogueQueue[0] ?? '';
 		dialogueQueue.shift();
-		dialogue.text = currentDialogue;
-		if (dialogue.height > bgRect.height - 64)
-			dialogue.y = this.y + (bgRect.height - dialogue.height) / 2;
-		else
-			dialogue.y = this.y + 32;
 		currentLetterIndex = -1;
+		updateTextPosition();
 		dialogue.text = '';
 		letterTimer = 0;
-		soundTimer = 0;
 		nextArrow.visible = false;
 	}
 
 	public function nextDialogue() {
-		if (dialogueQueue[0] == null) {
-			dialogue.visible = nextArrow.visible = isOpen = false;
-			if (bgTween != null) bgTween.cancel();
-			bgTween = FlxTween.num(bg.width, 0, 0.5, {
-				ease: FlxEase.quadInOut,
-				onComplete: function(_) {
-					bg.visible = false;
-				},
-				framerate: 24
-			}, function(f:Float) {
-				resize(f, null);
-			});
-		} else if (!isOpen) {
+		if (dialogueQueue.length <= 0 && isOpen) {
+			dialogue.visible = nextArrow.visible = isOpen = canClick = false;
+			if (onQueueEnd != null)
+				onQueueEnd();
+			bg.visible = false;
+		} else if (dialogueQueue.length > 0 && !isOpen) {
 			bg.visible = true;
-			if (bgTween != null) bgTween.cancel();
-			bgTween = FlxTween.num(bg.width, bgRect.width, 0.5, {
-				ease: FlxEase.quadInOut,
-				onComplete: function(_) {
-					isOpen = true;
-					dequeue();
-				},
-				framerate: 24
-			}, function(f:Float) {
-				resize(f, null);
-			});
+			dialogue.visible = true;
+			isOpen = true;
+			canClick = true;
+			if (onQueueStart != null)
+				onQueueStart();
+			dequeue();
 		} else {
 			dequeue();
 		}
+	}
+
+	function updateTextPosition() {
+		var test = new FlxText(0, 0, dialogue.fieldWidth, currentDialogue, 32);
+		if (test.height > bgRect.height - 64)
+			dialogue.y = Std.int(this.y + (bgRect.height - test.height) / 2);
+		else
+			dialogue.y = this.y + 32;
 	}
 
 	public function resize(width:Null<Float> = null, height:Null<Float> = null) {
@@ -121,56 +115,72 @@ class DialogueBox extends FlxSpriteGroup {
 		var newHeight:Int = Std.int(height ?? bg.height);
 		bg.resize(newWidth, newHeight);
 		dialogue.fieldWidth = newWidth - 64;
+		updateTextPosition();
 		nextArrow.setPosition(this.x + newWidth - nextArrow.width - 32, this.y + newHeight - nextArrow.height - 32);
 	}
 
 	override public function update(elapsed:Float) {
 		super.update(elapsed);
-		if (currentDialogue.length > 0) {
-			letterTimer -= elapsed;
-			if (soundTimer > 0) soundTimer -= elapsed;
-		}
+		if (currentDialogue.length <= 0) return;
+		letterTimer -= elapsed;
 		nextArrow.offset.y = Math.pow(Math.sin(nextArrowTick), 2) * 8;
 		nextArrowTick = FlxMath.mod(nextArrowTick + elapsed * 2, Math.PI * 2);
 		if (letterTimer <= 0 && currentLetterIndex < (currentDialogue.length - 1)) {
 			currentLetterIndex ++;
 			var currentLetter:String = currentDialogue.charAt(currentLetterIndex);
-			letterTimer = (Language.dialoguePausedCharacters.contains(currentLetter) ? EXTENDED_DELAY : DEFAULT_DELAY) * speedMultiplier;
-			dialogue.text = dialogue.text + currentLetter;
-
-			if (soundTimer <= 0 && !Language.dialogueSilentCharacters.contains(currentLetter)) {
-				soundTimer = SOUND_DELAY;
-				SuffState.playUISound(Paths.getSound('ui/trinkets/dialogue'));
-			}
+			var currentLetterCode = currentLetter.charCodeAt(0);
+			if (!FlxMath.inBounds(currentLetterCode, 0xF000, 0xF012)) {
+				letterTimer = (Language.dialoguePausedCharacters.contains(currentLetter) ? EXTENDED_DELAY : DEFAULT_DELAY) * speedMultiplier;
+				dialogue.text = dialogue.text + currentLetter;
+				if (!Language.dialogueSilentCharacters.contains(currentLetter)) {
+					SuffState.playUISound(Paths.getSound('ui/trinkets/dialogue'), 1, FlxG.random.float(0.9, 1.1));
+				}
+			} else if (currentLetterCode == 0xF013)
+				letterTimer = 0.625;
+			if (onCharacter != null)
+				onCharacter(currentLetter);
 			if (currentLetterIndex == (currentDialogue.length - 1)) {
 				finishDialogue(false);
 			}
 		}
-		if (FlxG.mouse.overlaps(bg, this.camera) && FlxG.mouse.justPressed) {
-			if (currentLetterIndex < (currentDialogue.length - 1))
-				finishDialogue(true);
-			else
-				nextDialogue();
+		if (FlxG.mouse.overlaps(bg, this.camera) && currentDialogue.length > 0) {
+			CursorHandler.setCursorStyle('press');
+			if (FlxG.mouse.justPressed) {
+				if (currentLetterIndex < (currentDialogue.length - 1))
+					finishDialogue(true);
+				else
+					nextDialogue();
+			}
 		}
 	}
 
-	function finishDialogue(isSkipped:Bool = false) {
+	public function finishDialogue(isSkipped:Bool = false) {
+		for (i in currentLetterIndex...currentDialogue.length) {
+			var char = currentDialogue.charAt(i);
+			if (onCharacter != null)
+				onCharacter(char);
+		}
 		currentLetterIndex = (currentDialogue.length - 1);
 		dialogue.text = currentDialogue;
 		nextArrow.visible = true;
 		if (onSkip != null && isSkipped)
 			onSkip();
-		if (onFinish != null)
-			onFinish();
+		if (onNext != null)
+			onNext();
 	}
 
-	public function setQueue(newQueue:Dynamic) {
+	public function setQueue(newQueue:Dynamic, autoNextDialogue:Bool = true) {
 		if (newQueue == null) return;
 		if (newQueue is Array) {
 			var queue:Array<String> = cast newQueue;
 			dialogueQueue = queue.copy();
+			if (dialogueQueue.length <= 0 && autoNextDialogue) {
+				currentDialogue = '';
+			}
 		} else if (newQueue is String) {
 			dialogueQueue = [newQueue];
 		}
+		if (autoNextDialogue)
+			nextDialogue();
 	}
 }

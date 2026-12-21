@@ -35,7 +35,7 @@ class Paths {
 	public static var dumpExclusions:Array<String> = [
 		'assets/music/',
 		// 'text',
-		'assets/images/ui/plugins/',
+		'assets/images/ui/cursor/',
 		'plugins/',
 		'assets/images/ui/menus/achievements/icons/'
 	];
@@ -157,7 +157,7 @@ class Paths {
 	 * @param fileFormat The file format to check for the scanned items. (the period is excluded)
 	 * @param addons Whether the function checks the addon folders as well.
 	 */
-	inline public static function readDirectories(path:String, listPath:String = '', fileFormat:String = '', addons:Bool = true) {
+	inline public static function readDirectories(path:String, listPath:String = '', fileFormat:String = '', addons:Bool = true):Array<String> {
 		var pathsInFolder:Array<String> = Utilities.textFileToArray(listPath);
 		#if sys
 		// Main folder
@@ -199,7 +199,7 @@ class Paths {
 	 * @param fileToCheck The relative path of the file to be checked for it to be included.
 	 * @param addons Whether the function checks the addon folders as well.
 	 */
-	public static function readFolderDirectories(path:String, listPath:String = '', fileToCheck:String = '', addons:Bool = true) {
+	public static function readFolderDirectories(path:String, listPath:String = '', fileToCheck:String = '', addons:Bool = true):Array<String> {
 		var pathsInFolder:Array<String> = Utilities.textFileToArray(listPath);
 		#if sys
 		// Main folder

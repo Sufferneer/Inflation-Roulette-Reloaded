@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="coin.png">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="coin0000" x="0" y="0" width="80" height="80" pivotX="0" pivotY="0"/>
+	<SubTexture name="coin0001" x="0" y="0" width="80" height="80"/>
+	<SubTexture name="coin0002" x="0" y="0" width="80" height="80"/>
+	<SubTexture name="coin0003" x="0" y="0" width="80" height="80"/>
+	<SubTexture name="coin0004" x="80" y="0" width="80" height="80"/>
+	<SubTexture name="coin0005" x="80" y="0" width="80" height="80"/>
+	<SubTexture name="coin0006" x="80" y="0" width="80" height="80"/>
+	<SubTexture name="coin0007" x="160" y="0" width="80" height="80"/>
+	<SubTexture name="coin0008" x="160" y="0" width="80" height="80"/>
+	<SubTexture name="coin0009" x="240" y="0" width="80" height="80"/>
+	<SubTexture name="coin0010" x="240" y="0" width="80" height="80"/>
+	<SubTexture name="coin0011" x="240" y="0" width="80" height="80"/>
+	<SubTexture name="coin0012" x="320" y="0" width="80" height="80"/>
+	<SubTexture name="coin0013" x="320" y="0" width="80" height="80"/>
+	<SubTexture name="coin0014" x="320" y="0" width="80" height="80"/>
+	<SubTexture name="coin0015" x="320" y="0" width="80" height="80"/>
+	<SubTexture name="coin0016" x="400" y="0" width="80" height="80"/>
+	<SubTexture name="coin0017" x="400" y="0" width="80" height="80"/>
+	<SubTexture name="coin0018" x="400" y="0" width="80" height="80"/>
+	<SubTexture name="coin0019" x="480" y="0" width="80" height="80"/>
+	<SubTexture name="coin0020" x="480" y="0" width="80" height="80"/>
+	<SubTexture name="coin0021" x="560" y="0" width="80" height="80"/>
+	<SubTexture name="coin0022" x="560" y="0" width="80" height="80"/>
+	<SubTexture name="coin0023" x="560" y="0" width="80" height="80"/>
+</TextureAtlas>

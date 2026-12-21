@@ -108,6 +108,8 @@
 	<section if="desktop">
 		<assets path='importantFile.png'/>
 		<assets path='dev/readme.txt' rename='README.txt'/>
+		<assets path='LICENSE.md'/>
+		<assets path='CHANGELOG.md'/>
 	</section>
 	<!-- _______________________________ Libraries ______________________________ -->
 

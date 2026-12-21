@@ -51,8 +51,6 @@ class ReadySign extends SuffButton {
 	static function initShader() {
 		if (!Preferences.data.enableGLSL || outlineShader != null) return;
 		outlineShader = new OutlineShader(0xFFFFFFFF, 4);
-		outlineShader.lineBoil = true;
-		outlineShader.lineBoilStep = 6;
 		outlineShader.enabled = false;
 	}
 	
@@ -103,7 +101,7 @@ class ReadySign extends SuffButton {
 		chainRight.setPosition(this.x + chainRightPos.x, this.y + chainRightPos.y);
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		if (outlineShader != null) {

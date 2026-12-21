@@ -292,7 +292,7 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 			} else
 				leaveMenu();
 		}
-		if (inScreenshotMode && FlxG.mouse.deltaScreenX >= 50 * (60 / FlxG.updateFramerate)) {
+		if (inScreenshotMode && FlxG.mouse.deltaViewX >= 50 * (60 / FlxG.updateFramerate)) {
 			exitScreenshotMode();
 		}
 		moveRate = FlxG.keys.pressed.SHIFT ? 5 : 1;

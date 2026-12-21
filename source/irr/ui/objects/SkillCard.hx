@@ -41,12 +41,12 @@ class SkillCard extends SuffButton {
 		skillDescription.setFormat(Paths.getFont('small'), 16, FlxColor.WHITE);
 		skillDescription.alpha = 0.5;
 
-		costIcon = new GameIcon(usedImage.height, usedImage.height - 35, 'stats/confidence', 32);
+		costIcon = new GameIcon(usedImage.height, usedImage.height - 24 - 5, 'stats/confidence', 24);
 		costIcon.color = 0xFF4A4399;
 
 		skillCost = new FlxText(usedImage.height + costIcon.width + 2, costIcon.y, 0, '' + skill.cost);
-		skillCost.setFormat(Paths.getFont('default'), 32, costIcon.color);
-		skillCost.y = costIcon.y + (costIcon.height - skillCost.height) / 2;
+		skillCost.setFormat(Paths.getFont('small'), 32, costIcon.color);
+		skillCost.y = costIcon.y + (costIcon.height - skillCost.height) / 2 + 4;
 
 		add(skillTitle);
 		add(skillDescription);

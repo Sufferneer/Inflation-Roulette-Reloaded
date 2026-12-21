@@ -28,13 +28,13 @@ class SuffBox extends FlxSpriteGroup {
 		var bgRect = new Rectangle(0, 0, Std.int(width / bgScale), Std.int(height / bgScale));
 		var nineSlice = [40, 20, 88, 44];
 
-		bg = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/boxes/box2xBase'), bgRect, nineSlice, 0x11);
+		bg = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/boxes/box2xBase', true, false), bgRect, nineSlice, 0x11);
 		bg.setGraphicSize(Std.int(width), Std.int(height));
 		bg.updateHitbox();
 		bg.color = bgColor;
 		add(bg);
 
-		outline = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/boxes/box2xOutline'), bgRect, nineSlice, 0x11);
+		outline = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/boxes/box2xOutline', true, false), bgRect, nineSlice, 0x11);
 		outline.setGraphicSize(Std.int(width), Std.int(height));
 		outline.updateHitbox();
 		outline.color = outlineColor;

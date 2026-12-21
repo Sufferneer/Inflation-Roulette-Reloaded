@@ -143,7 +143,7 @@ class CreditsState extends SuffState {
 		var creditsLowerLimit = FlxG.height - creditsTxtGroup.height - (FlxG.height - creditsTxtGroup.members[creditsTxtGroup.members.length - 1].height) / 2;
 		scrollBar = new SuffScrollBar(0, 0, function(percent:Float) {
 			creditsTxtGroup.y = FlxMath.lerp(creditsUpperLimit, creditsLowerLimit, percent);
-		}, FlxG.width / 2, creditsLowerLimit - creditsUpperLimit);
+		}, FlxG.width / 2, FlxG.height, creditsLowerLimit - creditsUpperLimit);
 		scrollBar.scrollInBG = true;
 		scrollBar.scrollMultiplier = FlxG.height / (creditsLowerLimit - creditsUpperLimit);
 		scrollBar.autoScrollVelocity = 10;
@@ -153,8 +153,6 @@ class CreditsState extends SuffState {
 		creditsArt = new FlxSprite();
 		if (Preferences.data.enableGLSL) {
 			var outlineShader = new OutlineShader(0xFFFFFFFF, 5);
-			outlineShader.lineBoil = true;
-			outlineShader.lineBoilStep = 6;
 			creditsArt.shader = outlineShader;
 		}
 		creditsArt.visible = false;

@@ -137,8 +137,8 @@ class EditImagePrompt extends UtilitiesBaseMenuSubState {
 			isGrabbingSprite = true;
 		}
 		if (isGrabbingSprite) {
-			sprite.x += FlxG.mouse.deltaScreenX;
-			sprite.y += FlxG.mouse.deltaScreenY;
+			sprite.x += FlxG.mouse.deltaViewX;
+			sprite.y += FlxG.mouse.deltaViewY;
 			updateOffsets();
 		}
 		if (FlxG.mouse.justReleased && isGrabbingSprite) isGrabbingSprite = false;

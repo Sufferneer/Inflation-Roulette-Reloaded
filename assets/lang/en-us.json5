@@ -77,7 +77,7 @@
 	"mainMenu.achievements": "Achievements",
 	"mainMenu.options": "Options",
 	"mainMenu.language": "Language",
-	"mainMenu.addons": "Add-Ons",
+	"mainMenu.addons": "Addons",
 	// Utilities means Modding Utilities
 	"mainMenu.utilities": "Utilities",
 	// "mainMenu.extras": "Extras",
@@ -265,7 +265,7 @@
 	"option.screenSafeArea.description": "Adjust the slider until the white area covers all unobstructed areas of your screen.\n(UI changes will be updated after exiting)",
 	// Yes. This DOES mean Forced Aliasing as in like forcing to turn off anti-aliasing
 	"option.decreaseDetail.name": "Low Detail",
-	"option.decreaseDetail.description": "Decrease non-essential particle effects. May help with low-end devices.",
+	"option.decreaseDetail.description": "Decrease non-essential effects. May help with low-end devices.",
 	"option.decreaseSounds.name": "Decreased Sounds",
 	"option.decreaseSounds.description": "Decrease non-essential sound effects. May help with low-end devices.",
 	"option.enableForcedAliasing.name": "Forced Pixelation",
@@ -320,6 +320,10 @@
 	"option.importSaveData.description": "Import save data from a JSON file.",
 	"option.exportSaveData.name": "Export Save Data",
 	"option.exportSaveData.description": "Export current save data into a JSON file, including achievement progress and trinket purchases.",
+	"option.playStageMusic.name": "Stage-Specific Music",
+	"option.playStageMusic.description": "Plays background music depending on the current stage.",
+	"option.enableStageRules.name": "Stage-Specific Rules",
+	"option.enableStageRules.description": "Enables game modifiers exclusive to the current stage.",
 
 	"overrideSave.prompt": "This will override all achievement progress and trinket purchases.\nAre you sure you want to continue?",
 	"resetSave.prompt": "This will reset all achievement progress and trinket purchases.\nAre you sure you want to continue?",
@@ -330,7 +334,7 @@
 	"addonsMenu.authors": "Authors:",
 	"addonsMenu.openAddonsFolder": "Open Addons Folder",
 	"addonsMenu.reloadAddons": "Reload Addons",
-	"addonsMenu.noAddonsDetected.title": "No Add-Ons Detected",
+	"addonsMenu.noAddonsDetected.title": "No Addons Detected",
 	"addonsMenu.noAddonsDetected.content": "No addons were detected in the addons folder. Please check whether a metadata.json file exists in the existing addons.",
 
 	"languageMenu.windowDisplay": "Language Select",
@@ -576,6 +580,12 @@
 	"achievement.allFillerWins.name": "A Balanced Diet",
 	"achievement.allFillerWins.description": "Experience every single method of torture, and keep yourself intact every time.",
 	// Win as every filler. (Air, Water, Soda, Slime, Berry)
+	"achievement.allTrinketPurchases.name": "Collector",
+	"achievement.allTrinketPurchases.description": "Well done. Now it's your job to maintain your hardly-earned thingamajigs.",
+	// Buy every trinket from the Shop Menu.
+	"achievement.earn2000Coins.name": "Big Earner",
+	"achievement.earn2000Coins.description": "Pretty straightforward. Earn all that and you'll still be a miserable loser in real life.",
+	// Earn 2000 Coins in your lifetime.
 
 	"achievementsMenu.windowDisplay": "Achievements",
 	"achievementsMenu.title": "Your achievements",
@@ -794,7 +804,7 @@
 	"androidPermissionsMenu.windowDisplay": "Permissions Required!",
 	"androidPermissionsMenu.permissionsRequired": "Permissions Required",
 	"androidPermissionsMenu.permissionsGranted": "Permissions Granted!",
-	"androidPermissionsMenu.description": "OK, funny thing: Android doesn't want us to look at the add-ons you've installed.\n\nIn order for add-ons to work correctly, please allow us the permission to read external storage of your phone.",
+	"androidPermissionsMenu.description": "OK, funny thing: Android doesn't want us to look at the addons you've installed.\n\nIn order for addons to work correctly, please allow us the permission to read external storage of your phone.",
 	"androidPermissionsMenu.playWithoutAddons": "Play Without Addons",
 	"menu.decline": "Decline",
 
@@ -841,65 +851,96 @@
 	],
 
 	"hyperlink.prompt": "Do you want to open this link in your browser?\n\n%1",
-	"dialogue.silentCharacters": [",", ".", ";", ":", "!", "?", "~", "(", ")", "-"],
+
+	// These characters do not produce any sound when displayed through a dialogue box.
+	"dialogue.silentCharacters": [" ", ",", ".", ";", ":", "!", "?", "~", "(", ")", "-"],
+	// These characters pause the dialogue briefly when displayed through a dialogue box.
 	"dialogue.pausedCharacters": [",", ".", ";", ":", "!", "?", "~"],
 
 	"trinketsMenu.windowDisplay": "Treasure Trove of Trinkets",
+
+	// Trinkets Menu Dialogue Flagged Characters
+	// Some dialogue have Unicode characters from the Private Use Area, which is not displayed in-game.
+	// But instead, they tell the game to execute actions or change the speaker's sprite.
+
+	// \uF000: Close all sub-menus.
+	// \uF001: Open Shop Menu.
+	// \uF002: Open Extras Menu.
+
+	// \uF003: Neutral pose. /TwT_
+	// \uF004: Waving. ^w^/
+	// \uF005: Pointing to left. _ow-
+	// \uF006: Pointing to right. o3o_
+	// \uF007: Eyes closed, hand placed on own chest with pride. uWu\
+	// \uF008: Arms up, tilted to right in a cheerful manner. /^W^/
+	// \uF009: Pointing to player and winking. >Wo -[]
+	// \uF00A: Annoyed pose. T.T
+	// \uF00B: Surprised emotion. O.O
+	// \uF00C: Wink. >Wo
+	// \uF00D: Blushing, index finger pointing together. .//. ><
+	// \uF00E: Annoying face, laughing with hand over mouth. XDc
+	// \uF00F: Look left, blushing. .(//.)
+	// \uF010: Look right, blushing. (.//).
+	// \uF011: Reading a piece of paper.
+	// \uF012: Questioning. T.o
+
+	// \uF013: Pause for 0.625 seconds.
 	"trinketsMenu.dialogue.firstOpen": [
-		"Hello and welcome to my Treasure Trove of Trinkets!~",
-		"I'm the fine gentlewoman that runs this place~",
-		"Since I think this is your first time in my shop, lemme give you a little tour~",
-		"On your left side, it is where I keep all my wonderful trinkets.",
-		"Now normally, this shelf is not for public viewing, buuttt... I'll let you in since you look like someone fancy.",
-		"I see you got your first batch of tokens! That's what you're going to spend! So feel free to get anything!... as long as you got enough~",
-		"And on your right, that's what I call the \"extra section\" of the shop, where I keep some pictures and background information on the people you met.",
-		"You can also listen to the music I composed myself! I worked really hard on those~",
-		"Alright, now go! Check this place out, read stuff, listen to my music, and if you're ready to spend some cash, go buy my trinkets! I'll be waiting~"
+		"\uF004Hello and welcome to my Treasure Trove of Trinkets!~",
+		"\uF007I'm the fine gentlewoman that runs this place~",
+		"\uF003Since I think this is your first time in my shop, lemme give you a little tour~",
+		"\uF001\uF005On your left side, it is where I keep all my wonderful trinkets.",
+		"\uF003Now normally, this shelf is not for public viewing, buuttt... I'll let you in since you look like someone fancy~",
+		"\uF009I see you got your first batch of tokens! That's what you're going to spend!",
+		"\uF00CSo feel free to get anything!... as long as you got enough~",
+		"\uF000\uF013\uF002And on your right, that's what I call the \"extra section\" of the shop, where I keep my pictures.",
+		"\uF007You can also listen to the music I composed myself! I worked really hard on those~",
+		"\uF000\uF008Alright, now go! Check this place out, read stuff, listen to my music, and if you're ready to spend some cash, go buy my trinkets! \uF003I'll be waiting~"
 	],
 	"trinketsMenu.dialogue.open": [
-		"Welcome!",
-		"Hiya~",
-		"Feel free to look around!",
-		"You wanna check out my mixtape?",
-		"You wanna try my fruit punch?"
+		"\uF00CWelcome!",
+		"\uF00CHiya~",
+		"\uF003You wanna check out my mixtape?",
+		"\uF003You wanna try my fruit punch?"
 	],
 	"trinketsMenu.dialogue.close": [
-		"See ya!",
-		"Bye bye!",
-		"Come back again!"
+		"\uF004See ya!",
+		"\uF004Bye bye!",
+		"\uF004Come back again!"
 	],
 	"trinketsMenu.dialogue.shopOpen": [
-		"Whatcha buying?",
-		"Got my wares!",
-		"What would you like?",
-		"Pick your poison!"
+		"\uF003Whatcha buying?",
+		"\uF003Got my wares!",
+		"\uF003What would you like?",
+		"\uF003Pick your poison!"
 	],
 	"trinketsMenu.dialogue.shopOpenPurchasedAll": [
-		"You've already bought everything!",
-		"You've bought it all!",
-		"You wanna see the shelf?"
+		"\uF008You've already bought everything!",
+		"\uF008You've bought it all!",
+		"\uF008You wanna see the inside of the shelf?"
 	],
 	"trinketsMenu.dialogue.shopPurchase": [
-		"Thanks for buying!",
-		"It's yours, my friend~",
-		"Here ya go!",
-		"Have at it!",
-		"Pleasure doing business with you~"
+		"\uF008Thanks for buying!",
+		"\uF003It's yours, my friend~",
+		"\uF008Here ya go!",
+		"\uF008Have at it!",
+		"\uF003Pleasure doing business with you~"
 	],
 	"trinketsMenu.dialogue.extrasOpen": [
-		"Take a look!",
-		"Take a peek~",
-		"Got something you like?"
+		"\uF003Take a look!",
+		"\uF003Take a peek~",
+		"\uF003Got something you like?",
+		"\uF003Feel free to look around!"
 	],
 	"trinketsMenu.dialogue.talkOpen": [
-		"What do you wanna talk about?",
-		"What's up?",
-		"Let's chat!"
+		"\uF003What do you wanna talk about?",
+		"\uF003What's up?",
+		"\uF003Let's chat!"
 	],
 	"trinketsMenu.dialogue.talkRepeated": [
-		"I swear I've answered this before...",
-		"If you haven't heard me the last time...",
-		"Let me say that again..."
+		"\uF00AI swear I've answered this before...",
+		"\uF00AIf you haven't heard me the last time...",
+		"\uF00ALet me say that again..."
 	],
 	"trinketsMenu.talk.whoAreYou": "Who are you?",
 	"trinketsMenu.talk.whereAreWe": "Where are we?",
@@ -907,89 +948,92 @@
 	"trinketsMenu.talk.favoriteItem": "Favorite item?",
 	"trinketsMenu.talk.maxPressure": "What's your max. pressure?",
 	"trinketsMenu.dialogue.talk.whoAreYou": [
-		"I'm the shopkeep, silly~",
-		"I'm your supplier, your friend, your business partner, anything you can think of!",
-		"Oh, you want me to be more specific? Well, you can call me *Mira*.",
+		"\uF003I'm the shopkeep, silly~",
+		"\uF007I'm your supplier, your friend, your business partner, anything you can think of!",
+		"\uF00BOh, you want me to be more specific? \uF007Well, you can call me *Mira*.",
 		"Zodiac sign Sagittarius. Collector, mechanic, and musician.",
-		"I set up this place not long ago, since I figured out what to do with my skills.",
-		"Anyways, feel free to talk to me or admire my work~"
+		"\uF003I set up this place not long ago, since I figured out what to do with my skills.",
+		"\uF00CAnyways, feel free to talk to me or admire my work~"
 	],
 	"trinketsMenu.dialogue.talk.whereAreWe": [
-		"We're in the Treasure Trove of Trinkets.",
-		"Home for things mechanical, chemical, and subliminal!",
-		"I just got my lease signed not long ago, but I ain't planning to tidy up the place.",
+		"\uF008We're in the renowned Treasure Trove of Trinkets.",
+		"\uF007Home for things mechanical, chemical, and subliminal!",
+		"\uF003I just got my lease signed not long ago, but I ain't planning to tidy up the place.",
 		"After all, you don't have to fix something if it already works, right?",
-		"If you're speaking of where exactly, we're located in the middle of somewhere, localized in the middle of sometime."
+		"\uF00CIf you're speaking of where exactly, we're located in the middle of somewhere, localized in the middle of sometime."
 	],
 	"trinketsMenu.dialogue.talk.offers": [
-		"We offer a lot of goods and services here.",
-		"There's toys, vintage machines, barely legal weaponry...",
-		"I can also write you a contract, sign permits, and upgrade your weapons!",
-		"But there's only one thing that I won't offer...",
-		"I don't offer performance services.",
-		"I'm uh... too shy for that...",
-		"But if you need any help besides that, hit me up sometime~"
+		"\uF003We offer a lot of goods and services here.",
+		"\uF008There's toys, vintage machines, barely legal weaponry...",
+		"\uF009I can also write you a contract, sign permits, and upgrade your weapons!",
+		"\uF003But there's only one thing that I won't offer...",
+		"\uF00AI don't offer performance services.",
+		"\uF00DI'm uh... too shy for that...",
+		"\uF004But if you need any help besides that, hit me up sometime~"
 	],
 	"trinketsMenu.dialogue.talk.favoriteItem": [
-		"My favorite item here is definitely the *Dynamic Jukebox*.",
+		"\uF007My favorite item here is definitely the *Dynamic Jukebox*.",
 		"Because not only that I made every gear and wiring from scratch, I also composed the music!",
 		"Definitely my magnum opus. Even I hate to see them go sometimes...",
-		"But it's fine if you take it. I got several more of those at home."
+		"\uF003But it's fine if you take it. \uF00EI got several more of those at home."
 	],
 	"trinketsMenu.dialogue.talk.maxPressure": [
-		"Oh, what a strange question~",
+		"\uF00EOh, what a strange question~",
 		"What does that even mean~...",
-		"...",
-		"...",
-		"Three."
+		"\uF00F...",
+		"\uF010...",
+		"\uF00DThree."
 	],
 
-	"trinket.contractSynda.name": "Cast Contract (Synda)",
+	"shopMenu.title": "Shop for Trinkets!",
+	"shopMenu.description": "Select an item to see its price.",
+	"shopMenu.purchase": "Purchase!",
+	"trinket.contractSynda.name": "Hastily Signed Cast Contract",
 	"trinket.contractSynda.description": "Unlocks Synthia \"Synda\" D'Arcy.",
-	"trinket.contractSynda.dialogue": "Girl says she wants money for surgery. Well, she looks healthy and attractive enough~",
-	"trinket.contractJacob.name": "Cast Contract (Jacob)",
+	"trinket.contractSynda.dialogue": "\uF011Girl says she wants money for surgery. \uF00DWell, she looks attractive enough~",
+	"trinket.contractJacob.name": "Forged Cast Contract",
 	"trinket.contractJacob.description": "Unlocks Jacob Goatington.",
-	"trinket.contractJacob.dialogue": "That signature looks forged. Are you sure he wanna join this?",
-	"trinket.contractDrey.name": "Cast Contract (Drey)",
+	"trinket.contractJacob.dialogue": "\uF011That signature looks forged. \uF012Are you sure he wanna join this?",
+	"trinket.contractDrey.name": "Curly Signed Cast Contract",
 	"trinket.contractDrey.description": "Unlocks Drey Scarlet.",
-	"trinket.contractDrey.dialogue": "Did you gave her money before? I guess she's doing this in return.",
-	"trinket.contractLephore.name": "Cast Contract (Lephore)",
+	"trinket.contractDrey.dialogue": "\uF012Did you gave her money before? \uF003I guess she's doing this in return.",
+	"trinket.contractLephore.name": "Neatly Signed Cast Contract",
 	"trinket.contractLephore.description": "Unlocks Lephore Frutiger.",
-	"trinket.contractLephore.dialogue": "Says here she's a past member. Glad seeing her wanting to join again~",
-	"trinket.contractBun.name": "Cast Contract (Bun)",
+	"trinket.contractLephore.dialogue": "\uF011Says here she's a past member. \uF003Glad seeing her wanting to join again~",
+	"trinket.contractBun.name": "Digitally Signed Cast Contract",
 	"trinket.contractBun.description": "Unlocks BigBuns217.",
-	"trinket.contractBun.dialogue": "They look like one of those wannabe Internet celebs with no talent and all the looks, lol.",
-	"trinket.permitLab.name": "Filming Permit (Orchid Labs)",
+	"trinket.contractBun.dialogue": "\uF00EThey look like one of those wannabe Internet celebs with no talent and all the looks, lol.",
+	"trinket.permitLab.name": "Typewritten Filming Permit",
 	"trinket.permitLab.description": "Unlocks Orchid Labs.",
-	"trinket.permitLab.dialogue": "I've heard that this lab does not follow OSHA guidelines...",
-	"trinket.permitBeach.name": "Filming Permit (Paprika Beachside)",
+	"trinket.permitLab.dialogue": "\uF012I've heard that this lab does not follow OSHA guidelines...",
+	"trinket.permitBeach.name": "Sand-Covered Filming Permit",
 	"trinket.permitBeach.description": "Unlocks Paprika Beachside.",
-	"trinket.permitBeach.dialogue": "You should definitely join the night club~ I personally like the beach tho.",
-	"trinket.permitStripclub.name": "Filming Permit (Neon Balloons)",
+	"trinket.permitBeach.dialogue": "\uF008You should definitely join the night club~ \uF00CI personally like the beach tho.",
+	"trinket.permitStripclub.name": "Fluorescent Filming Permit",
 	"trinket.permitStripclub.description": "Unlocks Neon Balloons.",
-	"trinket.permitStripclub.dialogue": "What are you even filming in there, you naughty cutie~",
-	"trinket.canisterWater.name": "Gun Canister (Water)",
+	"trinket.permitStripclub.dialogue": "\uF00CWhat are you even filming in there, you naughty cutie~",
+	"trinket.canisterWater.name": "Wet Gun Canister",
 	"trinket.canisterWater.description": "Unlocks the Water filler.",
-	"trinket.canisterWater.dialogue": "These guys somehow put all that water into this small pellet!",
-	"trinket.canisterSoda.name": "Gun Canister (Soda)",
+	"trinket.canisterWater.dialogue": "\uF00BThese guys somehow put all that water into this small pellet!",
+	"trinket.canisterSoda.name": "Sweet-Smelling Gun Canister",
 	"trinket.canisterSoda.description": "Unlocks the Soda filler.",
-	"trinket.canisterSoda.dialogue": "Orange soder... Mmmm...",
-	"trinket.canisterSlime.name": "Gun Canister (Slime)",
+	"trinket.canisterSoda.dialogue": "\uF003Orange soder... Mmmm...",
+	"trinket.canisterSlime.name": "Gloopy Gun Canister",
 	"trinket.canisterSlime.description": "Unlocks the Slime filler.",
-	"trinket.canisterSlime.dialogue": "I found this in a lab... from a crime scene... don't ask...",
-	"trinket.canisterBerry.name": "Gun Canister (Berry)",
+	"trinket.canisterSlime.dialogue": "\uF00AI found this in a lab... \uF010from a crime scene... \uF00Adon't ask...",
+	"trinket.canisterBerry.name": "Hazardous Gun Canister",
 	"trinket.canisterBerry.description": "Unlocks the Berry filler.",
-	"trinket.canisterBerry.dialogue": "I'm not sure if this is safe... the label says it's blasted with radiation?",
+	"trinket.canisterBerry.dialogue": "\uF012I'm not sure if this is safe... the label says it's blasted with radiation?",
 	"trinket.artifactStageMusic.name": "Automated Jukebox",
-	"trinket.artifactStageMusic.description": "Unlocks stage-specific music.",
-	"trinket.artifactStageMusic.dialogue": "It's got some mixes from yours truly~ It changes music according to your surroundings!",
+	"trinket.artifactStageMusic.description": "Unlocks stage-specific music. (Accessible via Options menu.)",
+	"trinket.artifactStageMusic.dialogue": "\uF007It's got some mixes from yours truly~ \uF008It changes music according to your surroundings!",
 	"trinket.artifactRubbing.name": "Robotic Glove",
-	"trinket.artifactRubbing.description": "Unlocks belly rubbing.",
-	"trinket.artifactRubbing.dialogue": "It floats in the air! Like some kind of.. ghost hand~",
+	"trinket.artifactRubbing.description": "Unlocks belly rubbing. (Accessible via Options menu.)",
+	"trinket.artifactRubbing.dialogue": "\uF00CIt floats in the air! Like some kind of.. \uF003ghost hand~",
 	"trinket.artifactPlayerCountSlider.name": "Attendance Machine",
 	"trinket.artifactPlayerCountSlider.description": "Unlocks the player count slider.",
-	"trinket.artifactPlayerCountSlider.dialogue": "May look outdated, but it comes in handy for party games!",
+	"trinket.artifactPlayerCountSlider.dialogue": "\uF00CMay look outdated, but it comes in handy for party games!",
 	"trinket.artifactStageRules.name": "Suspicious Brews",
-	"trinket.artifactStageRules.description": "Unlocks stage-specific game modifiers.",
-	"trinket.artifactStageRules.dialogue": "I made these with random stuff from random places~"
+	"trinket.artifactStageRules.description": "Unlocks stage-specific game modifiers. (Accessible via Options menu.)",
+	"trinket.artifactStageRules.dialogue": "\uF00EI made these with random stuff from random places~"
 }

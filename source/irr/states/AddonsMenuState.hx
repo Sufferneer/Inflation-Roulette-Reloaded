@@ -155,7 +155,7 @@ class AddonsMenuState extends SuffState {
 
 		modItemsScrollBar = new SuffScrollBar(modBG.x + modBG.width, modBG.y, function(percent:Float) {
 			modItems.y = FlxMath.lerp(0, FlxG.height - modItems.height, percent);
-		}, scrollBarWidth, modItems.height);
+		}, scrollBarWidth, modBG.y, modItems.height);
 		modItemsScrollBar.visible = (modItems.height > FlxG.height);
 		modItemsScrollBar.disabled = !modItemsScrollBar.visible;
 		modItemsScrollBar.scrollWidth = modItemsScrollBar.mouseScrollWidth = [-FlxG.width / 2, 0];
@@ -231,7 +231,7 @@ class AddonsMenuState extends SuffState {
 			var bounds:Float = FlxG.height - (modBanner.y + modBanner.height);
 			var valueToScroll:Float = modMetadataItems.height / bounds;
 			if (valueToScroll > 1) {
-				modMetadataItemsScrollBar.reloadDimensions(scrollBarWidth, valueToScroll * FlxG.height);
+				modMetadataItemsScrollBar.reloadDimensions(scrollBarWidth, modBG.y, valueToScroll * FlxG.height);
 				modMetadataItemsScrollBar.disabled = false;
 				modMetadataItemsScrollBar.visible = true;
 			} else {
@@ -288,10 +288,10 @@ class AddonsMenuState extends SuffState {
 		/*
 		if (FlxG.mouse.pressed) {
 			if (modMetadataItemsScrollBar.visible && FlxG.mouse.x > FlxG.width / 2) {
-				modMetadataItemsScroll = modMetadataItemsScroll + (FlxG.mouse.deltaScreenY) * (FlxG.height / modMetadataItemsScrollBar.height);
+				modMetadataItemsScroll = modMetadataItemsScroll + (FlxG.mouse.deltaViewY) * (FlxG.height / modMetadataItemsScrollBar.height);
 				boundModMetadataItemsY();
 			} else if (modItemsScrollBar.visible && FlxG.mouse.x < FlxG.width / 2) {
-				modItemsScroll = modItemsScroll + (FlxG.mouse.deltaScreenY) * (FlxG.height / modItemsScrollBar.height);
+				modItemsScroll = modItemsScroll + (FlxG.mouse.deltaViewY) * (FlxG.height / modItemsScrollBar.height);
 				boundModItemsY();
 			}
 		}

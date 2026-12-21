@@ -8,7 +8,7 @@ import irr.backend.Preferences;
 class CursorHandler extends FlxBasic {
 	public static var instance:Null<CursorHandler> = null;
 	public static var cursorVisible(default, set):Bool = false;
-	public static var timeSinceCursorChange:Float = 0;
+	public static var timeUntilDefault:Float = 0;
 
 	private static function set_cursorVisible(value:Bool):Bool {
 		cursorVisible = value;
@@ -32,23 +32,24 @@ class CursorHandler extends FlxBasic {
 
 	public static function setCursorStyle(value:String) {
 		currentCursorStyle = value;
+		timeUntilDefault = 1 / FlxG.updateFramerate * 2;
 	}
 
 	inline static function changeCursorImage(tag:String, pressed:Bool = false):Void {
 		var imageName = tag + (pressed ? 'Held' : '');
 		if (curSpriteContainerImage == imageName)
 			return;
-		timeSinceCursorChange = 0;
 		curSpriteContainerImage = imageName;
-		FlxG.mouse.load(Paths.getImage('ui/plugins/cursor/$imageName').bitmap, 1, -7, -6);
+		FlxG.mouse.load(Paths.getImage('ui/cursor/$imageName').bitmap, 1, -7, -6);
 	}
 
 	public override function update(elapsed:Float) {
 		if (instance == null || !cursorVisible)
 			return;
-		timeSinceCursorChange += elapsed;
-		if (timeSinceCursorChange > 5) {
-			setCursorStyle('default');
+		if (timeUntilDefault <= 0) {
+			currentCursorStyle = 'default';
+		} else {
+			timeUntilDefault -= elapsed;
 		}
 		if (Preferences.data.useBuiltInCursor)
             changeCursorImage(currentCursorStyle, FlxG.mouse.pressed);

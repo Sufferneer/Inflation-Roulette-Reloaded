@@ -34,7 +34,6 @@ import tjson.TJSON as Json;
 import haxe.DynamicAccess;
 import irr.backend.Achievements;
 import irr.backend.Trinkets;
-import haxe.io.Error;
 
 class OptionsSubState extends SuffSubState {
 	public static var notInGame:Bool = true;
@@ -77,7 +76,7 @@ class OptionsSubState extends SuffSubState {
 
 		scrollBar = new SuffScrollBar(0, 0, function(percent:Float) {
 			optionsGroup.y = FlxMath.lerp(0, FlxG.height - (optionsGroup.height + 64), percent);
-		}, 32, optionsGroup.height + 64);
+		}, 32, FlxG.height, optionsGroup.height + 64);
 		bg2.makeGraphic(Std.int(Math.min(FlxG.width - scrollBar.width - ScreenSafeArea.X, optionsXPadding + optionsMaxWidth + optionsXPadding)), FlxG.height, FlxColor.BLACK);
 		bg2.alpha = 0.375;
 
@@ -116,10 +115,17 @@ class OptionsSubState extends SuffSubState {
 			Preferences.data.skipEliminatedPlayers = value;
 		}, Preferences.data.skipEliminatedPlayers);
 
-		createBooleanOption("enableBellyRubbing",
-		function(value:Bool) {
-			Preferences.data.enableBellyRubbing = value;
-		}, Preferences.data.enableBellyRubbing);
+		if (Trinkets.progress.get('artifactRubbing')) {
+			createBooleanOption("enableBellyRubbing", function(value:Bool) {
+				Preferences.data.enableBellyRubbing = value;
+			}, Preferences.data.enableBellyRubbing, true);
+		}
+
+		if (Trinkets.progress.get('artifactStageRules')) {
+			createBooleanOption("enableStageRules", function(value:Bool) {
+				Preferences.data.enableStageRules = value;
+			}, Preferences.data.enableStageRules, true);
+		}
 
 		createHeading('preferences');
 
@@ -249,6 +255,12 @@ class OptionsSubState extends SuffSubState {
 		// AUDIO SETTINGS
 		createHeading('audio');
 
+		if (Trinkets.progress.get('artifactStageMusic')) {
+			createBooleanOption('playStageMusic', function(value:Bool) {
+				Preferences.data.playStageMusic = value;
+			}, Preferences.data.playStageMusic, true);
+		}
+
 		createSliderOption('masterVolume', function(value:Float) {
 			Preferences.data.masterVolume = value;
 			FlxG.sound.volume = Preferences.data.masterVolume;
@@ -282,7 +294,7 @@ class OptionsSubState extends SuffSubState {
 		createHeading('accessibility');
 
 		createBooleanOption('enablePhotosensitiveMode', function(value:Bool) {
-				Preferences.data.enablePhotosensitiveMode = value;
+			Preferences.data.enablePhotosensitiveMode = value;
 		}, Preferences.data.enablePhotosensitiveMode);
 
 		createSliderOption('cameraSpeed', function(value:Float) {
@@ -369,7 +381,7 @@ class OptionsSubState extends SuffSubState {
 					openSubState(new DangerChoicePrompt(Language.getPhrase('overrideSave.prompt'), function() {
 						var backupAchievements:Map<String, Dynamic> = Achievements.progress.copy();
 						var backupTrinkets:Map<String, Bool> = Trinkets.progress.copy();
-						var backupCurrency:Int = Trinkets.currency;
+						var backupCoins:Int = Trinkets.coins;
 						try {
 							var rawJson = File.getContent(fileDialog.path);
 							var saveData:DynamicAccess<Dynamic> = Json.parse(rawJson);
@@ -383,17 +395,17 @@ class OptionsSubState extends SuffSubState {
 								for (key => value in trinketsData)
 									Trinkets.progress[key] = value;
 							}
-							var currencyData:Int = saveData.get('currency');
-							Trinkets.currency = currencyData ?? 0;
+							var coinData:Int = saveData.get('coins');
+							Trinkets.coins = coinData ?? 0;
 
 							FlxG.save.data.achievements = Achievements.progress;
 							FlxG.save.data.trinkets = Trinkets.progress;
-							FlxG.save.data.currency = Trinkets.currency;
+							FlxG.save.data.coins = Trinkets.coins;
 							FlxG.save.flush();
 						} catch(e:Dynamic) {
 							Achievements.progress = backupAchievements;
 							Trinkets.progress = backupTrinkets;
-							Trinkets.currency = backupCurrency;
+							Trinkets.coins = backupCoins;
 							openSubState(new ErrorPrompt('Error importing save JSON:\n\n' + e + '\n\nAll overrides mid-way are reversed.'));
 						}
 					}));
@@ -442,9 +454,9 @@ class OptionsSubState extends SuffSubState {
 		}
 	}
 
-	function createBooleanOption(ID:String, callback:Bool->Void, defaultValue:Bool) {
+	function createBooleanOption(ID:String, callback:Bool->Void, defaultValue:Bool, ?trinketUnlocked:Bool = false) {
 		var text:FlxText = new FlxText(optionsXPadding, optionsY, 0, Language.getPhrase('option.${ID}.name'));
-		text.setFormat(Paths.getFont('default'), 48, FlxColor.WHITE, CENTER);
+		text.setFormat(Paths.getFont('default'), 48, trinketUnlocked ? 0xFFFFFF00 : 0xFFFFFFFF, CENTER);
 		optionsGroup.add(text);
 
 		var option:SuffBoolean = new SuffBoolean(text.x + text.width + 16, optionsY, callback, defaultValue);
@@ -459,9 +471,9 @@ class OptionsSubState extends SuffSubState {
 		}
 	}
 
-	function createSliderOption(ID:String, callback:Float->Void, rangeMin:Float, rangeMax:Float, step:Float, displayFunction:Float->String, defaultValue:Float, scaling:SuffSliderScaling = LINEAR) {
+	function createSliderOption(ID:String, callback:Float->Void, rangeMin:Float, rangeMax:Float, step:Float, displayFunction:Float->String, defaultValue:Float, ?scaling:SuffSliderScaling = LINEAR, ?trinketUnlocked:Bool = false) {
 		var text:FlxText = new FlxText(optionsXPadding, optionsY, 0, Language.getPhrase('option.${ID}.name'));
-		text.setFormat(Paths.getFont('default'), 48, FlxColor.WHITE, CENTER);
+		text.setFormat(Paths.getFont('default'), 48, trinketUnlocked ? 0xFFFFFF00 : 0xFFFFFFFF, CENTER);
 		optionsGroup.add(text);
 
 		var option:SuffSlider = new SuffSlider(text.x + text.width + 16, optionsY, callback, rangeMin, rangeMax, step, displayFunction,

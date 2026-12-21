@@ -23,7 +23,7 @@ class SuffState extends FlxUIState {
 		var skip:Bool = FlxTransitionableState.skipNextTransOut;
 
 		if (!skip)
-			openSubState(new SuffTransition(0.4, true));
+			openSubState(new SuffTransition(0.4, false));
 
 		super.create();
 
@@ -131,7 +131,7 @@ class SuffState extends FlxUIState {
 			nextState = FlxG.state;
 		}
 
-		FlxG.state.openSubState(new SuffTransition(0.4, false));
+		FlxG.state.openSubState(new SuffTransition(0.4, true));
 		if (nextState == FlxG.state)
 			SuffTransition.finishCallback = function() FlxG.resetState();
 		else

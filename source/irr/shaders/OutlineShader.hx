@@ -72,7 +72,7 @@ class OutlineShader extends FlxShader {
 	
 	void main() {
 		vec2 uv = openfl_TextureCoordv;
-		vec4 texColor = texture2D(bitmap, uv);
+		vec4 texColor = flixel_texture2D(bitmap, uv);
 		if (!uEnabled || texColor.a > 0.0) {
 			gl_FragColor = texColor;
 			return;
@@ -88,7 +88,7 @@ class OutlineShader extends FlxShader {
 		for (float i = 0.0; i <= iterations; i += 1.0) {
 			float outlineX = sin(i / iterations * PI * 2.0) * inc.x;
 			float outlineY = cos(i / iterations * PI * 2.0) * inc.y;
-			alpha += texture2D(bitmap, uv + vec2(outlineX, outlineY)).a;
+			alpha += flixel_texture2D(bitmap, uv + vec2(outlineX, outlineY)).a;
 		}
 		if (alpha > 0.0) {
 			gl_FragColor = uColor;
@@ -103,11 +103,12 @@ class OutlineShader extends FlxShader {
 		this.thickness = thickness;
 		this.enabled = true;
 		this.lineBoilTick = 0.0;
-		this.lineBoilStep = 0.0;
-		this.lineBoil = false;
+		this.lineBoilStep = 6.0;
+		this.lineBoil = true;
 	}
 	
 	public function update(elapsed:Float = 1 / 60) {
 		this.lineBoilTick += elapsed;
+		if (this.lineBoilTick > 1.0) this.lineBoilTick = 0;
 	}
 }

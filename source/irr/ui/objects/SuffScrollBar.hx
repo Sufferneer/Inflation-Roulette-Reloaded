@@ -8,6 +8,7 @@ import flixel.math.FlxMath;
 import flixel.math.FlxPoint;
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
+import irr.ui.plugins.CursorHandler;
 
 class SuffScrollBar extends FlxSpriteGroup {
     var bg:FlxSprite;
@@ -22,22 +23,24 @@ class SuffScrollBar extends FlxSpriteGroup {
     public var scrollMultiplier:Float = 1;
     public var disabled:Bool = false;
 
-    public function reloadDimensions(width:Float = 32, scrollHeight:Float = 1080) {
-        bg.makeGraphic(Std.int(width), Std.int(FlxG.height - this.y), 0xFFFFFFFF);
+	var barTween:FlxTween;
+
+    public function reloadDimensions(width:Float = 32, height:Float = 720, scrollHeight:Float = 1080) {
+        bg.makeGraphic(Std.int(width), Std.int(height), 0xFFFFFFFF);
         bg.alpha = 0.375;
         bar.makeGraphic(Std.int(bg.width), Std.int(bg.height / scrollHeight * bg.height), 0xFFFFFFFF);
         bar.alpha = 0.5;
         resetPercent();
     }
 
-	public function new(x:Float = 0, y:Float = 0, scrollCallback:Float->Void = null, width:Float = 32, scrollHeight:Float = 1080, scrollWidth:Array<Float> = null, mouseScrollWidth:Array<Float> = null) {
+	public function new(x:Float = 0, y:Float = 0, scrollCallback:Float->Void = null, width:Float = 32, height:Float = 720, scrollHeight:Float = 1080, scrollWidth:Array<Float> = null, mouseScrollWidth:Array<Float> = null) {
         super();
         this.scrollCallback = scrollCallback;
         this.scrollWidth = (scrollWidth != null) ? scrollWidth : [-16, 16];
         this.mouseScrollWidth = (mouseScrollWidth != null) ? mouseScrollWidth : [-FlxG.width / 2, FlxG.width / 2];
         bg = new FlxSprite();
         bar = new FlxSprite();
-        reloadDimensions(width, scrollHeight);
+        reloadDimensions(width, height, scrollHeight);
 
         add(bg);
         add(bar);
@@ -64,38 +67,38 @@ class SuffScrollBar extends FlxSpriteGroup {
         if (disabled) return;
         if (scrollingUsingMouse) {
             if (FlxG.mouse.pressed) {
-                updateScrollBar(FlxG.mouse.deltaScreenY * scrollMultiplier);
+				CursorHandler.setCursorStyle('press');
+				if (barTween != null) barTween.cancel();
+                updateScrollBar(FlxG.mouse.deltaViewY * scrollMultiplier);
             }
             if (FlxG.mouse.released) {
                 scrollingUsingMouse = false;
             }
         }
-        var mousePos:FlxPoint = FlxG.mouse.getScreenPosition(this.camera);
+        var mousePos:FlxPoint = FlxG.mouse.getViewPosition(this.camera);
         if (!scrollingUsingMouse) {
+			if (FlxG.mouse.overlaps(bar, this.camera))
+				CursorHandler.setCursorStyle('press');
             updateScrollBar(elapsed * autoScrollVelocity);
             if (mousePos.x >= bar.x + scrollWidth[0] && mousePos.x <= bar.x + bar.width + scrollWidth[1]) {
-                if ((mousePos.y >= bar.y && mousePos.y <= bar.y + bar.height) || scrollInBG) {
-                    if (FlxG.mouse.justPressed)
-                        scrollingUsingMouse = true;
-                }
+				if ((mousePos.y >= bar.y && mousePos.y <= bar.y + bar.height) || scrollInBG) {
+					if (FlxG.mouse.justPressed)
+						scrollingUsingMouse = true;
+				}
             }
-            if (FlxG.mouse.wheel != 0) {
-                if (mousePos.x >= bar.x + mouseScrollWidth[0] && mousePos.x <= bar.x + bar.width + mouseScrollWidth[1]) {
-                    FlxTween.cancelTweensOf(bar, ['y']);
-                    FlxTween.tween(bar, {'y': this.y + FlxMath.bound(bar.y - FlxG.mouse.wheel * 48, this.y, this.y + bg.height - bar.height)}, 0.5, {
-                        ease: FlxEase.quintOut,
-                        onUpdate: function(_) {
-                            if (bg != null && bar != null && scrollCallback != null) {
-                                try {
-                                    scrollCallback(Utilities.invLerp(this.y, this.y + bg.height - bar.height, bar.y));
-                                } catch(e:Dynamic) {
-                                    
-                                }
-                            }
-                        }
-                    });
-                }
-            }
+			if (mousePos.x >= bar.x + mouseScrollWidth[0] && mousePos.x <= bar.x + bar.width + mouseScrollWidth[1] && FlxG.mouse.wheel != 0) {
+				FlxTween.cancelTweensOf(bar, ['y']);
+				FlxTween.tween(bar, {'y': this.y + FlxMath.bound(bar.y - FlxG.mouse.wheel * 48, this.y, this.y + bg.height - bar.height)}, 0.5, {
+					ease: FlxEase.quintOut,
+					onUpdate: function(_) {
+						if (bg != null && bar != null && scrollCallback != null) {
+							try {
+								scrollCallback(Utilities.invLerp(this.y, this.y + bg.height - bar.height, bar.y));
+							} catch(e:Dynamic) {}
+						}
+					}
+				});
+			}
         }
     }
 }

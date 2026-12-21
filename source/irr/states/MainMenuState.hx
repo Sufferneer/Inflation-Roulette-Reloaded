@@ -56,7 +56,6 @@ class MainMenuState extends SuffState {
 
 	var finishedAnimation:Bool = true;
 
-	var bg:FlxSprite;
 	var overlay:FlxBackdrop;
 	var logo:GameLogo;
 	var splashText:FlxText;
@@ -484,7 +483,7 @@ class MainMenuState extends SuffState {
 						{
 							charID: 'goober',
 							cpuControlled: false,
-							charPressure: 0,
+							charPressurePercent: 0,
 							winBonus: ScoringUtil.MAX_WIN_BONUS,
 							edgingBonus: ScoringUtil.MAX_EDGING_BONUS,
 							skillBonus: 0
@@ -492,7 +491,7 @@ class MainMenuState extends SuffState {
 						{
 							charID: 'shib',
 							cpuControlled: false,
-							charPressure: 2,
+							charPressurePercent: 2,
 							winBonus: 0,
 							edgingBonus: ScoringUtil.getMinEdgingBonus(),
 							skillBonus: ScoringUtil.MAX_SKILL_BONUS
@@ -500,7 +499,7 @@ class MainMenuState extends SuffState {
 						{
 							charID: 'chester',
 							cpuControlled: false,
-							charPressure: 2,
+							charPressurePercent: 2,
 							winBonus: 0,
 							edgingBonus: ScoringUtil.getMinEdgingBonus(),
 							skillBonus: ScoringUtil.MAX_SKILL_BONUS
@@ -508,7 +507,7 @@ class MainMenuState extends SuffState {
 						{
 							charID: 'jacob',
 							cpuControlled: false,
-							charPressure: 2,
+							charPressurePercent: 2,
 							winBonus: 0,
 							edgingBonus: ScoringUtil.getMinEdgingBonus(),
 							skillBonus: ScoringUtil.MAX_SKILL_BONUS

@@ -357,8 +357,8 @@ class AchievementsState extends SuffState {
 			cameraPos.x = FlxG.width / 2 + (FlxG.accelerometer.x) * 64;
 			cameraPos.y = FlxG.height / 2 + (FlxG.accelerometer.y) * 32;
 		} else #end {
-			cameraPos.x = FlxG.width / 2 + (FlxG.mouse.getScreenPosition().x - FlxG.width / 2) / 32;
-			cameraPos.y = FlxG.height / 2 + (FlxG.mouse.getScreenPosition().y - FlxG.height / 2) / 16;
+			cameraPos.x = FlxG.width / 2 + (FlxG.mouse.getViewPosition().x - FlxG.width / 2) / 32;
+			cameraPos.y = FlxG.height / 2 + (FlxG.mouse.getViewPosition().y - FlxG.height / 2) / 16;
 		}
 
 		cameraPosLerped.x = FlxMath.lerp(cameraPosLerped.x, cameraPos.x - cameraPosOffset.x, elapsed * 8);

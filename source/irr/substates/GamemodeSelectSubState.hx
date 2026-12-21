@@ -23,6 +23,7 @@ import irr.ui.SuffState;
 import irr.ui.plugins.Tooltip;
 import irr.backend.Controls;
 import flixel.util.FlxColor;
+import irr.backend.Trinkets;
 
 using StringTools;
 
@@ -67,14 +68,14 @@ class GamemodeSelectSubState extends SuffSubState {
 		var box:SuffBox = new SuffBox(40 + ScreenSafeArea.X, 80 + ScreenSafeArea.Y, FlxG.width / 2 - 40 - ScreenSafeArea.X, FlxG.height - 120 - ScreenSafeArea.Y * 2 - 96);
 		add(box);
 
-		playerCountSlider = new SuffSlider(20, 20, function(value:Float) {}, 2, 6, 1, function(value:Float) {
-			return Language.getPhrase('gamemodeSelect.setting.format', [Language.getPhrase('gamemodeSelect.playerCount'), Std.int(value)]);
-		}, 4);
-
-		playerCountSlider.x = box.x + (box.width - playerCountSlider.width) / 2;
-		playerCountSlider.y = FlxG.height - playerCountSlider.height - 20 - ScreenSafeArea.Y;
-
-		add(playerCountSlider);
+		if (Trinkets.progress.get('artifactPlayerCountSlider')) {
+			playerCountSlider = new SuffSlider(20, 20, function(value:Float) {}, 2, 6, 1, function(value:Float) {
+				return Language.getPhrase('gamemodeSelect.setting.format', [Language.getPhrase('gamemodeSelect.playerCount'), Std.int(value)]);
+			}, 4);
+			playerCountSlider.x = box.x + (box.width - playerCountSlider.width) / 2;
+			playerCountSlider.y = FlxG.height - playerCountSlider.height - 20 - ScreenSafeArea.Y;
+			add(playerCountSlider);
+		}
 
 		// var boxRect:FlxRect = new FlxRect(box.x, box.y, box.width, box.height);
 
@@ -142,7 +143,7 @@ class GamemodeSelectSubState extends SuffSubState {
 	}
 
 	function goGoGadgetGamemode(gamemode:Gamemode) {
-		Gameplay.setPlayerCount(Std.int(playerCountSlider.currentValue));
+		Gameplay.setPlayerCount(Std.int(playerCountSlider.currentValue ?? 4));
 		switch (gamemode.id) {
 			case 'quickPlay':
 				openSubState(new QuickConfigSubState(FlxG.keys.pressed.SHIFT));

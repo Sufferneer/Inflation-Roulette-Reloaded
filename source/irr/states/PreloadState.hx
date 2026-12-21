@@ -89,8 +89,8 @@ class PreloadState extends SuffState {
 					}
 					#end
 				case 'achievements':
-					Achievements.initialize();
 					Trinkets.initialize();
+					Achievements.initialize();
 				case 'toasts':
 					// MusicToast.initialize();
 					AchievementToast.initialize();

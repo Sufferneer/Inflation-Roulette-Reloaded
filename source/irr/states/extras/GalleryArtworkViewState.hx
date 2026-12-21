@@ -132,8 +132,8 @@ class GalleryArtworkViewState extends SuffState {
 		}
 		if (panning) {
 			if (FlxG.mouse.pressed) {
-				var deltaX:Float = FlxG.mouse.deltaScreenX;
-				var deltaY:Float = FlxG.mouse.deltaScreenY;
+				var deltaX:Float = FlxG.mouse.deltaViewX;
+				var deltaY:Float = FlxG.mouse.deltaViewY;
 				cameraPos.x = Std.int(cameraPos.x - deltaX);
 				cameraPos.y = Std.int(cameraPos.y - deltaY);
 				updateCameraPos();

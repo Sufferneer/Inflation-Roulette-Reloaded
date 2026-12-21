@@ -94,7 +94,7 @@ class Tooltip extends FlxSpriteGroup {
 		super.update(elapsed);
 		
 		instance.camera = FlxG.cameras.list[FlxG.cameras.list.length - 1];
-		var leMousePos:FlxPoint = FlxG.mouse.getScreenPosition(this.camera);
+		var leMousePos:FlxPoint = FlxG.mouse.getViewPosition(this.camera);
 		#if !mobile
 		if (leMousePos.x + position.x > FlxG.width - instance.bg.width) {
 			instance.x = leMousePos.x - instance.bg.width + altPosition.x;

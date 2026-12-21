@@ -5,6 +5,9 @@ import tjson.TJSON as Json;
 import haxe.DynamicAccess;
 import sys.FileSystem;
 import sys.io.File;
+import flixel.FlxG;
+
+using StringTools;
 using StringTools;
 
 enum LanguageFormat {
@@ -286,6 +289,17 @@ class Language {
 		return keys;
 	}
 
+	public static function fillInParameters(str:String, parameters:Array<Dynamic> = null) {
+		if (parameters == null) // If no parameters are given, just
+			return str;
+		for (i in 0...parameters.length) {
+			var paramKey:String = '%${i + 1}'; // Parameters are 1-indexed in the language files
+			var paramValue:Dynamic = parameters[i];
+			str = str.replace(paramKey, Std.string(paramValue));
+		}
+		return str;
+	}
+
 	public static function getPhrase(key:String, parameters:Array<Dynamic> = null, placeholder:String = null):String {
 		var phrase:String = phrases.get(key);
 		if (phrase == null) { // Fallback to the default language if the phrase does not exist in the current language
@@ -300,14 +314,7 @@ class Language {
 			// trace('$key does not exist.');
 			return key;
 		}
-		if (parameters == null) // If no parameters are given, just
-			return phrase;
-		for (i in 0...parameters.length) {
-			var paramKey:String = '%${i + 1}'; // Parameters are 1-indexed in the language files
-			var paramValue:Dynamic = parameters[i];
-			phrase = phrase.replace(paramKey, Std.string(paramValue));
-		}
-		return phrase;
+		return fillInParameters(phrase, parameters);
 	}
 
 	public static function getPhraseArray(key:String, parameters:Array<Dynamic> = null, placeholder:Array<String> = null):Array<String> {
@@ -322,12 +329,20 @@ class Language {
 		if (parameters == null) // If no parameters are given, just
 			return phrase;
 		for (j in 0...phrase.length) {
-			for (i in 0...parameters.length) {
-				var paramKey:String = '%${i + 1}'; // Parameters are 1-indexed in the language files
-				var paramValue:Dynamic = parameters[i];
-				phrase[j] = phrase[j].replace(paramKey, Std.string(paramValue));
-			}
+			phrase[j] = fillInParameters(phrase[j], parameters);
 		}
 		return phrase;
+	}
+
+	public static function getPhraseFromRandom(key:String, parameters:Array<Dynamic> = null, placeholder:String = null):String {
+		var phrase:Array<String> = phrases.get(key);
+		if (phrase == null) // Fallback to the default language if the phrase does not exist in the current language
+			phrase = fallbackPhrases.get(key);
+		if (phrase == null) { // If the phrase does not exist in the fallback language
+			if (placeholder != null) // Empty if phrase is not found and placeholder is empty
+				return placeholder;
+			return key;
+		}
+		return fillInParameters(FlxG.random.getObject(phrase), parameters);
 	}
 }

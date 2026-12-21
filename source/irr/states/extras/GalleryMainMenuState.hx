@@ -198,7 +198,7 @@ class GalleryMainMenuState extends SuffState {
 		if (!allowInput)
 			return;
 
-		selectedIndex = Math.floor((FlxG.mouse.getScreenPosition(this.camera).x - (FlxG.width - envelopeWidth) / 2)
+		selectedIndex = Math.floor((FlxG.mouse.getViewPosition(this.camera).x - (FlxG.width - envelopeWidth) / 2)
 		/ (envelopeWidth / envelopes.members.length));
 		selectedIndex = Std.int(FlxMath.bound(selectedIndex, 0, envelopes.members.length - 1));
 		var selectedMember = envelopes.members[selectedIndex];

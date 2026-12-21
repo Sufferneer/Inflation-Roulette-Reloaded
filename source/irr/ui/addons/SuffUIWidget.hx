@@ -94,8 +94,8 @@ class SuffUIWidget extends FlxUIGroup {
 			canMove = true;
 		}
 		if (FlxG.mouse.pressed && canMove) {
-			x += FlxG.mouse.deltaScreenX;
-			y += FlxG.mouse.deltaScreenY;
+			x += FlxG.mouse.deltaViewX;
+			y += FlxG.mouse.deltaViewY;
 		}
 		if (FlxG.mouse.justReleased && canMove) {
 			canMove = false;

@@ -498,7 +498,7 @@ class AnimationEditorState extends UtilitiesBaseMenuState {
 				framePointer.active = true;
 			}
 			if (framePointer.active) {
-				framePointer.x = FlxMath.bound(framePointer.x + FlxG.mouse.deltaScreenX, frameLeftBar.x + frameLeftBar.width, frameRightBar.x);
+				framePointer.x = FlxMath.bound(framePointer.x + FlxG.mouse.deltaViewX, frameLeftBar.x + frameLeftBar.width, frameRightBar.x);
 				if (frameGroup.width > FlxG.width - frameLeftBar.width - frameRightBar.width) {
 					if (framePointer.x == frameRightBar.x) {
 						moveFrameGroup(-(Math.max(0, FlxG.mouse.x - frameRightBar.x) / 10 + 40 * elapsed));

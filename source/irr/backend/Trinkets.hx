@@ -8,7 +8,7 @@ class Trinkets {
 	public static var list:Map<String, TrinketData> = [];
 	public static var progress:Map<String, Bool> = [];
 
-	public static var currency:Int = 0;
+	public static var coins(default, set):Int = 0;
 
 	public function new() {}
 
@@ -22,42 +22,51 @@ class Trinkets {
 		trace('Initialized trinket: $id');
 	}
 
+	static function set_coins(value:Int):Int {
+		FlxG.save.data.coins = value;
+		FlxG.save.flush();
+		return coins = value;
+	}
+
 	public static function purchaseTrinket(id:String) {
 		var trinketPrice:Int = list.get(id).price;
-		if (currency < trinketPrice) {
-			trace('Cannot buy trinket $id. Not enough currency');
+		if (coins < trinketPrice) {
+			trace('Cannot buy trinket $id. Not enough coins');
 			return;
 		}
-		currency -= trinketPrice;
+		coins -= trinketPrice;
 		progress.set(id, true);
+		FlxG.save.data.trinkets = progress;
+		Achievements.advanceProgress('allTrinketPurchases', [id]);
+		FlxG.save.flush();
 	}
 
 	public static function initialize() {
 		IDs = [];
 		list = [];
 
-		if (FlxG.save.data == null || FlxG.save.data.currency == null)
-			FlxG.save.data.currency = 0;
-		currency = FlxG.save.data.currency;
+		if (FlxG.save.data == null || FlxG.save.data.coins == null)
+			FlxG.save.data.coins = 0;
+		coins = FlxG.save.data.coins;
 
 		initTrinket('contractSynda', {
 			price: 60,
 			type: CHARACTER
 		});
 		initTrinket('contractJacob', {
-			price: 60,
+			price: 70,
 			type: CHARACTER
 		});
 		initTrinket('contractDrey', {
-			price: 70,
+			price: 80,
 			type: CHARACTER
 		});
 		initTrinket('contractLephore', {
-			price: 70,
+			price: 90,
 			type: CHARACTER
 		});
 		initTrinket('contractBun', {
-			price: 80,
+			price: 100,
 			type: CHARACTER
 		});
 		initTrinket('permitBeach', {
@@ -65,11 +74,11 @@ class Trinkets {
 			type: STAGE
 		});
 		initTrinket('permitLab', {
-			price: 40,
+			price: 50,
 			type: STAGE
 		});
 		initTrinket('permitStripclub', {
-			price: 30,
+			price: 40,
 			type: STAGE
 		});
 		initTrinket('canisterWater', {
@@ -77,27 +86,27 @@ class Trinkets {
 			type: STAGE
 		});
 		initTrinket('canisterSoda', {
-			price: 30,
+			price: 40,
 			type: STAGE
 		});
 		initTrinket('canisterSlime', {
-			price: 40,
+			price: 60,
 			type: STAGE
 		});
 		initTrinket('canisterBerry', {
-			price: 40,
+			price: 50,
 			type: STAGE
 		});
-		initTrinket('artifactStageSpecificMusic', {
-			price: 40,
+		initTrinket('artifactStageMusic', {
+			price: 60,
 			type: STAGE
 		});
 		initTrinket('artifactRubbing', {
-			price: 70,
+			price: 90,
 			type: STAGE
 		});
 		initTrinket('artifactPlayerCountSlider', {
-			price: 60,
+			price: 70,
 			type: STAGE
 		});
 		initTrinket('artifactStageRules', {

@@ -183,7 +183,7 @@ class LanguageSelectState extends SuffState {
 			languageButtons.y = 32 + ScreenSafeArea.Y;
 			scrollBar = new SuffScrollBar(languageOverlay.x + languageOverlay.width, 0, function(percent:Float) {
 				languageButtons.y = FlxMath.lerp(32 + ScreenSafeArea.Y, FlxG.height - languageButtons.height - 32 - ScreenSafeArea.Y, percent);
-			}, 16, languageButtons.height + (32 + ScreenSafeArea.Y) * 2);
+			}, 16, FlxG.height, languageButtons.height + (32 + ScreenSafeArea.Y) * 2);
 			scrollBar.visible = false;
 			scrollBar.color = FlxColor.interpolate(textColor, leBGColor, 0.25);
 			add(scrollBar);
