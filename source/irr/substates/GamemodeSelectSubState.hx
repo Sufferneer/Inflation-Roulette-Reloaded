@@ -143,7 +143,7 @@ class GamemodeSelectSubState extends SuffSubState {
 	}
 
 	function goGoGadgetGamemode(gamemode:Gamemode) {
-		Gameplay.setPlayerCount(Std.int(playerCountSlider.currentValue ?? 4));
+		Gameplay.setPlayerCount(Std.int(playerCountSlider?.currentValue ?? 4));
 		switch (gamemode.id) {
 			case 'quickPlay':
 				openSubState(new QuickConfigSubState(FlxG.keys.pressed.SHIFT));

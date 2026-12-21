@@ -121,7 +121,7 @@ class OptionsSubState extends SuffSubState {
 			}, Preferences.data.enableBellyRubbing, true);
 		}
 
-		if (Trinkets.progress.get('artifactStageRules')) {
+		if (Trinkets.progress.get('artifactStageRules') && notInGame) {
 			createBooleanOption("enableStageRules", function(value:Bool) {
 				Preferences.data.enableStageRules = value;
 			}, Preferences.data.enableStageRules, true);
