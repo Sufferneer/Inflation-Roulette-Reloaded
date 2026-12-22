@@ -112,8 +112,8 @@
 	"mainMenu.dongs.comment.10000": "d'acord doncs aqui tens teu assoliment. ara ves-te'n a fer punyetes.",
 	
 	"extrasMenu.title": "CONTINGUT EXTRA",
-	"extrasMenu.gallery": "Galeria",
-	"extrasMenu.jukebox": "Tocadiscs",
+	"trinketsMenu.extrasMenu.gallery": "Galeria",
+	"trinketsMenu.extrasMenu.jukebox": "Tocadiscs",
 	
 	"debugText.framerate": "FPS",
 	"debugText.gcMemory": "RAM GC",

@@ -37,13 +37,13 @@ class ExtrasSubState extends SuffSubState {
 		box.screenCenter();
 		add(box);
 
-		var galleryButton = new BackgroundButton(box.x + outlineThickness, box.y + outlineThickness, 'extrasMenu.gallery', 'extras/gallery');
+		var galleryButton = new BackgroundButton(box.x + outlineThickness, box.y + outlineThickness, 'trinketsMenu.extrasMenu.gallery', 'extras/gallery');
 		galleryButton.onClick = function() {
 			SuffState.switchState(new GalleryMainMenuState(), DEFAULT, true);
 		}
 		add(galleryButton);
 
-		var jukeboxButton = new BackgroundButton(box.x + galleryButton.width + outlineThickness * 2, box.y + outlineThickness, 'extrasMenu.jukebox', 'extras/jukebox');
+		var jukeboxButton = new BackgroundButton(box.x + galleryButton.width + outlineThickness * 2, box.y + outlineThickness, 'trinketsMenu.extrasMenu.jukebox', 'extras/jukebox');
 		jukeboxButton.onClick = function() {
 			SuffState.switchState(new JukeboxState(), DEFAULT, true);
 		}

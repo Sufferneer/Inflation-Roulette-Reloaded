@@ -20,6 +20,7 @@ import flixel.math.FlxPoint;
 import flixel.tweens.FlxEase;
 import irr.backend.Controls;
 import flixel.util.FlxColor;
+import irr.backend.Gameplay;
 
 class GalleryMainMenuState extends SuffState {
 	var allowInput:Bool = false;
@@ -59,7 +60,7 @@ class GalleryMainMenuState extends SuffState {
 		add(grid);
 
 		add(envelopes);
-		envelopeList = Paths.readDirectories('data/extras/gallery/envelopes', 'data/extras/gallery/envelopes/envelopeList.txt', 'json');
+		envelopeList = Gameplay.unlockedCharacterList.copy();
 		envelopeList.remove('dev');
 		envelopeList.push('dev');
 		envelopeList.remove('community');
@@ -158,7 +159,7 @@ class GalleryMainMenuState extends SuffState {
 	function exitMenu() {
 		if (!allowInput) return;
 		allowInput = false;
-		SuffState.switchState(new MainMenuState());
+		SuffState.switchState(new TrinketsState());
 	}
 
 	function confirmSelection() {

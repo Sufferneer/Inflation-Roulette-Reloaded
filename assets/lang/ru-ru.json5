@@ -117,8 +117,8 @@
 
 	"extrasMenu.windowDisplay": "Плюшки",
 	"extrasMenu.title": "ДОП. ПЛЮШКИ",
-	"extrasMenu.gallery": "Галерея",
-	"extrasMenu.jukebox": "Пластинки",
+	"trinketsMenu.extrasMenu.gallery": "Галерея",
+	"trinketsMenu.extrasMenu.jukebox": "Пластинки",
 	
 	"debugText.framerate": "FPS",
 	"debugText.gcMemory": "GC RAM",

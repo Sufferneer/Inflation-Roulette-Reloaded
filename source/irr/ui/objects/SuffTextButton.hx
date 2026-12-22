@@ -19,7 +19,7 @@ class SuffTextButton extends SuffButton {
 		leText.destroy();
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 	}
 }

@@ -7,7 +7,7 @@ import irr.backend.Language;
 class BackgroundButton extends SuffButton {
 	var buttonText:FlxText;
 
-	public function new(x:Float, y:Float, text:String = 'extrasMenu.gallery', image:String = 'extras/gallery') {
+	public function new(x:Float, y:Float, text:String = 'trinketsMenu.extrasMenu.gallery', image:String = 'extras/gallery') {
 		var graphic = Paths.getImage('ui/menus/$image');
 		var graphicHighlighted = Paths.getImage('ui/menus/${image}Highlighted');
 		super(x, y, null, graphic, graphicHighlighted, graphic.width, graphic.height, false);

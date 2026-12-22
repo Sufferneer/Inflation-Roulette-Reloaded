@@ -12,6 +12,7 @@ import irr.backend.ScoringUtil;
 import flixel.addons.transition.FlxTransitionableState;
 import flixel.text.FlxText;
 import irr.backend.Paths;
+import irr.backend.Achievements;
 
 class EarningsState extends SuffState {
 	var bg:SuffTileTransition;
@@ -21,6 +22,9 @@ class EarningsState extends SuffState {
 
 	override public function create() {
 		earnings = ScoringUtil.judgeEarnings();
+		Achievements.advanceProgress('earn2000Coins', [earnings]);
+		if (!Trinkets.unlockedTrinketsMenu)
+			Trinkets.unlockedTrinketsMenu = true;
 		super.create();
 
 		bg = new SuffTileTransition(false, SuffTransition.tileTransitionSeed);

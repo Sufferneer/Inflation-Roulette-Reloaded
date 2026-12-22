@@ -47,6 +47,7 @@ import irr.backend.Utilities;
 import irr.backend.Achievements;
 import flixel.input.keyboard.FlxKey;
 import flixel.util.FlxColor;
+import irr.backend.Trinkets;
 
 using StringTools;
 
@@ -104,6 +105,8 @@ class MainMenuState extends SuffState {
 		if (!AndroidUtil.checkAllFilesPermission())
 			disabledMenuItems.push('addons');
 		#end
+		if (!Trinkets.unlockedTrinketsMenu)
+			disabledMenuItems.push('trinkets');
 
 		var bg = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF347277);
 		add(bg);

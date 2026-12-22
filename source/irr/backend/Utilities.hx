@@ -15,6 +15,10 @@ import flixel.util.FlxSave;
 import flixel.input.keyboard.FlxKey;
 import sys.FileSystem;
 import sys.io.File;
+import flixel.FlxBasic;
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxCamera;
+import flixel.group.FlxGroup;
 
 using StringTools;
 
@@ -172,7 +176,7 @@ class Utilities {
 	 * 
 	 * @param point The center point where the game window will be placed.
 	 */
-	public static inline function centerWindowOnPoint(?point:FlxPoint) {
+	inline public static function centerWindowOnPoint(?point:FlxPoint) {
 		Lib.application.window.x = Std.int(point.x - (Lib.application.window.width / 2));
 		Lib.application.window.y = Std.int(point.y - (Lib.application.window.height / 2));
 	}
@@ -180,7 +184,7 @@ class Utilities {
 	/**
 	 * Gets the center coordinates of your screen relative to the top-left of your monitor, and returns it as a FlxPoint.
 	 */
-	public static inline function getCenterWindowPoint():FlxPoint {
+	inline public static function getCenterWindowPoint():FlxPoint {
 		return FlxPoint.get(Lib.application.window.x + (Lib.application.window.width / 2), Lib.application.window.y + (Lib.application.window.height / 2));
 	}
 
@@ -239,7 +243,7 @@ class Utilities {
 		return FlxColor.fromHSB(hue, saturation, brightness);
 	}
 
-	inline static public function replaceWithSubstr(original:String = '', char:String = ''):String {
+	inline public static function replaceWithSubstr(original:String = '', char:String = ''):String {
 		var or:String = original;
 		var ret:String = '';
 		for (i in 0...or.length) {
@@ -250,14 +254,14 @@ class Utilities {
 		}
 		return ret;
 	}
-	
-	inline static public function supportedBySuffirat(str:String):Bool {
+
+	inline public static function supportedBySuffirat(str:String):Bool {
 		var regex = new RegExp('[\u0000-\u017F]|[\u0370-\u04FF]');
 		// Supported Characters: NUL to ſ, Ͱ to ӿ
 		return regex.test(str);
 	}
 
-	static public function formatDecimal(value:Float, decimals:Int):String {
+	public static function formatDecimal(value:Float, decimals:Int):String {
 		// Round to decimal place
 		var power = Math.pow(10, decimals);
 		var rounded = Math.round(value * power) / power;
@@ -274,5 +278,16 @@ class Utilities {
 			str += "0";
 
 		return str;
+	}
+
+	public static function setGroupCamera(group:FlxSpriteGroup, cam:FlxCamera):Void {
+		group.cameras = [cam];
+		group.forEach(function(member:FlxBasic) {
+			if (member != null) {
+				member.cameras = [cam];
+				if (Std.isOfType(member, FlxTypedGroup))
+					setGroupCamera(cast member, cam);
+			}
+		});
 	}
 }

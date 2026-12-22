@@ -79,6 +79,7 @@ class PreloadState extends SuffState {
 		new FlxTimer().start(FlxG.elapsed, function(_) {
 			switch (loadingTexts[loadingProgress]) {
 				case 'gameplay':
+					Trinkets.initialize();
 					Gameplay.initialize();
 				case 'music':
 					#if (!html && !mobile)
@@ -89,7 +90,6 @@ class PreloadState extends SuffState {
 					}
 					#end
 				case 'achievements':
-					Trinkets.initialize();
 					Achievements.initialize();
 				case 'toasts':
 					// MusicToast.initialize();

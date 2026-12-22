@@ -124,8 +124,8 @@
 
     "extrasMenu.windowDisplay": "额外",
     "extrasMenu.title": "额外游戏内容",
-    "extrasMenu.gallery": "画廊",
-    "extrasMenu.jukebox": "点唱单",
+    "trinketsMenu.extrasMenu.gallery": "画廊",
+    "trinketsMenu.extrasMenu.jukebox": "点唱单",
     
     "debugText.framerate": "FPS",
     "debugText.gcMemory": "GC RAM",
@@ -942,9 +942,9 @@
         "三。"
     ],
 
-    "shopMenu.title": "选购饰品！",
-    "shopMenu.description": "选择一件物品以查看其价格。",
-    "shopMenu.purchase": "购买！",
+    "trinketsMenu.shopMenu.title": "选购饰品！",
+    "trinketsMenu.shopMenu.description": "选择一件物品以查看其价格。",
+    "trinketsMenu.shopMenu.purchase": "购买！",
     "trinket.contractSynda.name": "匆忙签名的演员合约",
     "trinket.contractSynda.description": "解锁鲜西娅・达阿斯。",
     "trinket.contractSynda.dialogue": "这小姐说她需要钱动手术。不过，她看起来也挺迷人呢～",

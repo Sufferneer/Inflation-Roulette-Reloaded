@@ -19,6 +19,8 @@ class DialogueBox extends FlxSpriteGroup {
 	static final DEFAULT_DELAY = 1 / 32;
 	static final EXTENDED_DELAY = 1 / 8;
 
+	static final markupHighlight:FlxTextFormatMarkerPair = new FlxTextFormatMarkerPair(new FlxTextFormat(0xFFC000), '*');
+
 	var bg:FlxUI9SliceSprite;
 	public var bgRect:Rectangle;
 	// var bgTween:FlxTween;
@@ -38,9 +40,17 @@ class DialogueBox extends FlxSpriteGroup {
 	public var speedMultiplier:Float = 1;
 	var isOpen:Bool = false;
 	var canClick:Bool = false;
+	public var canSkip:Bool = true;
 	var letterTimer:Float = DEFAULT_DELAY;
 
+	static var parameterConstants:Array<Dynamic> = [];
+
 	public function new(x:Float = 0, y:Float = 0, width:Float = 1200, height:Float = 240) {
+		// Get milliseconds since 12-23-2026, then convert it to days (1000 ms * 60 sec * 60 min * 24 hrs)
+		if (parameterConstants[0] == null) {
+			parameterConstants[0] = Math.floor((Date.now().getTime() - new Date(2026, 11, 23, 0, 0, 0).getTime()) / 86400000);
+		}
+
 		super(x, y);
 
 		bgRect = new Rectangle(0, 0, Std.int(width), Std.int(height));
@@ -52,7 +62,7 @@ class DialogueBox extends FlxSpriteGroup {
 		add(bg);
 
 		dialogue = new FlxText(32, 32, width - 64, '', 32);
-		dialogue.color = 0xFFFFFFFF;
+		// dialogue.color = 0xFFFFFFFF;
 		// dialogue.setBorderStyle(OUTLINE, 0xFF000000, 1.25);
 		add(dialogue);
 
@@ -82,6 +92,8 @@ class DialogueBox extends FlxSpriteGroup {
 	}
 
 	public function nextDialogue() {
+		if (!canSkip)
+			return;
 		if (dialogueQueue.length <= 0 && isOpen) {
 			dialogue.visible = nextArrow.visible = isOpen = canClick = false;
 			if (onQueueEnd != null)
@@ -132,6 +144,7 @@ class DialogueBox extends FlxSpriteGroup {
 			if (!FlxMath.inBounds(currentLetterCode, 0xF000, 0xF012)) {
 				letterTimer = (Language.dialoguePausedCharacters.contains(currentLetter) ? EXTENDED_DELAY : DEFAULT_DELAY) * speedMultiplier;
 				dialogue.text = dialogue.text + currentLetter;
+				dialogue.applyMarkup(dialogue.text, [markupHighlight]);
 				if (!Language.dialogueSilentCharacters.contains(currentLetter)) {
 					SuffState.playUISound(Paths.getSound('ui/trinkets/dialogue'), 1, FlxG.random.float(0.9, 1.1));
 				}
@@ -162,6 +175,7 @@ class DialogueBox extends FlxSpriteGroup {
 		}
 		currentLetterIndex = (currentDialogue.length - 1);
 		dialogue.text = currentDialogue;
+		dialogue.applyMarkup(dialogue.text, [markupHighlight]);
 		nextArrow.visible = true;
 		if (onSkip != null && isSkipped)
 			onSkip();
@@ -173,7 +187,11 @@ class DialogueBox extends FlxSpriteGroup {
 		if (newQueue == null) return;
 		if (newQueue is Array) {
 			var queue:Array<String> = cast newQueue;
-			dialogueQueue = queue.copy();
+			dialogueQueue = [];
+			for (index => line in queue) {
+				line = Language.fillInParameters(line, parameterConstants);
+				dialogueQueue[index] = line;
+			}
 			if (dialogueQueue.length <= 0 && autoNextDialogue) {
 				currentDialogue = '';
 			}

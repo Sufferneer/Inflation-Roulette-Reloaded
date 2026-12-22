@@ -34,8 +34,8 @@ class DiscolorationTestState extends SuffState {
 		Gameplay.currentFiller = new Filler('berry');
 
 		characterGroup = new FlxTypedGroup<Character>();
-		for (index => charId in Gameplay.globalCharacterList) {
-			var firstX = FlxG.width / 2 - (Gameplay.globalCharacterList.length - 1) / 2 * 200;
+		for (index => charId in Gameplay.unlockedCharacterList) {
+			var firstX = FlxG.width / 2 - (Gameplay.unlockedCharacterList.length - 1) / 2 * 200;
 			var character = new Character(charId, firstX + index * 200, FlxG.height * 0.825);
 			characterGroup.add(character);
 		}

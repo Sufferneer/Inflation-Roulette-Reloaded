@@ -103,8 +103,8 @@
 
 	"extrasMenu.windowDisplay": "額外",
 	"extrasMenu.title": "額外遊戲內容",
-	"extrasMenu.gallery": "畫廊",
-	"extrasMenu.jukebox": "點唱單",
+	"trinketsMenu.extrasMenu.gallery": "畫廊",
+	"trinketsMenu.extrasMenu.jukebox": "點唱單",
 	
 	"debugText.framerate": "FPS",
 	"debugText.gcMemory": "垃圾收集 RAM",
@@ -804,6 +804,7 @@
 		"\uF00A如果你上次沒聽清楚…",
 		"\uF00A讓我再說一次…"
 	],
+	"trinketsMenu.talk.pageFooter": "第 %1 頁，共 %2 頁",
 	"trinketsMenu.talk.question.format": "＊%1",
 	"trinketsMenu.talk.question.whoAreYou": "你是誰？",
 	"trinketsMenu.talk.question.whereAreWe": "我們在哪裡？",
@@ -835,7 +836,7 @@
 		"\uF004但如果還有什麼需要幫忙的，隨時來找找我吧～"
 	],
 	"trinketsMenu.dialogue.talk.favoriteItem": [
-		"\uF007我最喜歡的東西絕對是*自動點唱機*。",
+		"\uF007我最喜歡的東西絕對是自動點唱機。",
 		"因為不僅每個齒輪和線路都是我從零開始製作的，連音樂也是我創作的！",
 		"絕對是我的畢生傑作。有時候連我自己都捨不得它…",
 		"\uF003不過你要是拿走也沒關係。\uF00E我家裡還有好幾個呢。"
@@ -848,9 +849,9 @@
 		"\uF00D三。"
 	],
 
-	"shopMenu.title": "選購飾品！",
-	"shopMenu.description": "選擇一件物品以查看其價格。",
-	"shopMenu.purchase": "購買！",
+	"trinketsMenu.shopMenu.title": "選購飾品！",
+	"trinketsMenu.shopMenu.description": "選擇一件物品以查看其價格。",
+	"trinketsMenu.shopMenu.purchase": "購買！",
 	"trinket.contractSynda.name": "匆忙簽署的演員合約",
 	"trinket.contractSynda.description": "解鎖鮮西婭・達阿斯。",
 	"trinket.contractSynda.dialogue": "\uF011這小姐說她需要錢動手術。\uF00D不過，她看起來也挺迷人呢～",

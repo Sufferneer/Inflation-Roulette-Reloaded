@@ -145,7 +145,7 @@ class JukeboxState extends SuffState {
 	function exitMenu() {
 		if (!allowInput) return;
 		allowInput = false;
-		SuffState.switchState(new MainMenuState());
+		SuffState.switchState(new TrinketsState());
 	}
 
 	var bgShadowTick:Float = 0;

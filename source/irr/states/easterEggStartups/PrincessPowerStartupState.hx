@@ -117,7 +117,6 @@ class PrincessPowerStartupState extends SuffState {
 
 		FlxG.camera.flash(0xFFFFFFFF, 0.25);
 		glitter.alpha = 1;
-		SuffState.playMusic('utilities');
 		allowToSkip = true;
 		FlxTween.tween(body, {y: (FlxG.height - body.height) / 2}, 60 / 170 * 16, {
 			ease: FlxEase.cubeInOut,

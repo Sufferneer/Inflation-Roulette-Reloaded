@@ -124,8 +124,8 @@
 
 	"extrasMenu.windowDisplay": "Extras",
 	"extrasMenu.title": "EXTRA CONTENT",
-	"extrasMenu.gallery": "Gallery",
-	"extrasMenu.jukebox": "Jukebox",
+	"trinketsMenu.extrasMenu.gallery": "Gallery",
+	"trinketsMenu.extrasMenu.jukebox": "Jukebox",
 
 	"debugText.framerate": "FPS",
 	"debugText.gcMemory": "GC RAM",
@@ -857,7 +857,8 @@
 	// These characters pause the dialogue briefly when displayed through a dialogue box.
 	"dialogue.pausedCharacters": [",", ".", ";", ":", "!", "?", "~"],
 
-	"trinketsMenu.windowDisplay": "Treasure Trove of Trinkets",
+	// You can translate Treasure Trove o' Trinkets.
+	"trinketsMenu.windowDisplay": "Treasure Trove o' Trinkets",
 
 	// Trinkets Menu Dialogue Flagged Characters
 	// Some dialogue have Unicode characters from the Private Use Area, which is not displayed in-game.
@@ -889,7 +890,7 @@
 
 	// \uF013: Pause for 0.625 seconds.
 	"trinketsMenu.dialogue.firstOpen": [
-		"\uF004Hello and welcome to my Treasure Trove of Trinkets!~",
+		"\uF004Hello and welcome to my Treasure Trove o' Trinkets!~",
 		"\uF007I'm the fine gentlewoman that runs this place~",
 		"\uF003Since I think this is your first time in my shop, lemme give you a little tour~",
 		"\uF001\uF005On your left side, it is where I keep all my wonderful trinkets.",
@@ -945,17 +946,18 @@
 		"\uF00AIf you haven't heard me the last time...",
 		"\uF00ALet me say that again..."
 	],
+	"trinketsMenu.talk.pageFooter": "Page %1 of %2",
 	"trinketsMenu.talk.question.format": "* %1",
 	"trinketsMenu.talk.question.whoAreYou": "Who are you?",
 	"trinketsMenu.talk.question.whereAreWe": "Where are we?",
 	"trinketsMenu.talk.question.offers": "What do you offer?",
 	"trinketsMenu.talk.question.favoriteItem": "Your favorite item?",
 	"trinketsMenu.talk.question.maxPressure": "Your max. pressure?",
-	"trinketsMenu.talk.question.howOld": "How old is this place?",
-	"trinketsMenu.talk.question.whoAmI": "Who am I?",
+	"trinketsMenu.talk.question.shopAge": "How old is this place?",
+	"trinketsMenu.talk.question.knowWhoIAm": "You know who I am?",
 	"trinketsMenu.talk.question.whatYouBuying": "Whatcha' buyin'?",
 	"trinketsMenu.talk.question.tipsAndTricks": "Any tips and tricks?",
-	"trinketsMenu.talk.question.ajuniga": "Who is Ajuñiga?",
+	"trinketsMenu.talk.question.whoIsAjuniga": "Who is Ajuñiga?",
 	"trinketsMenu.talk.question.berryJuice": "Irradiated berry juice?",
 	"trinketsMenu.talk.question.inflateYourself": "Do you inflate yourself?",
 	"trinketsMenu.talk.question.source": "Where did you get these?",
@@ -997,10 +999,71 @@
 		"\uF010...",
 		"\uF00DThree."
 	],
+	"trinketsMenu.dialogue.talk.shopAge": [
+		"\uF00AYou know damn well never to ask a woman about her ag-",
+		"\uF00BOh, you mean the shoppp... \uF003Well, in that case...",
+		"\uF00EI did JUST packed up this place, so I would \uF011say... uh... \uF003%1 days.", // Literally just the number of days since Dec. 23rd 2026.
+		"Things are just gonna be finer as time passes on~... Or worse, \uF00Ewho knows?"
+	],
+	"trinketsMenu.dialogue.talk.knowWhoIAm": [
+		"\uF012...Yeah?"
+	],
+	"trinketsMenu.dialogue.talk.whatYouBuying": [
+		"\uF00AWha- No-",
+		"\uF012We don't buy stuff from customers, we sell them-",
+		"\uF003If you wanna sell stuff, just open up a shop, like me!",
+		"\uF00EOrrrr... you can sell your body away like... them~"
+	],
+	"trinketsMenu.dialogue.talk.tipsAndTricks": [
+		"\uF003I'm not really the best girl to give you tips and tricks for whatever you're doing.",
+		"\uF00CBut I CAN give you some life advice, so hear me out:",
+		"\uF007The best thing to do when you are 99% sure that you are destined to fail, go off with a bang~",
+		"\uF008Heck, it might even backfire on you and bounce you back right up instead!"
+	],
+	"trinketsMenu.dialogue.talk.whoIsAjuniga": [
+		"\uF00BDude, you actually don't know?",
+		"\uF012Everyone knows Ajuñiga, unless you're not born from here.",
+		"\uF003I assume if you want a course on theology, then here it goes:",
+		"\uF011So, Ajuñiga takes care of a very tall and large tower, where all creatures live together in peace.",
+		"Until two guys vandalized one of His portraits, and caused the whole tower to crumble down.",
+		"Things got so bad, people started to not understand each other anymore.",
+		"They scattered across the world, and they say Ajuñiga is still trying to reunite us till this day...",
+		"\uF012Everyone knows that. That's common knowledge-",
+		"\uF003Unless... you have actually *seen Him before.*"
+	],
+	"trinketsMenu.dialogue.talk.berryJuice": [
+		"That is just some horrible stuff I'm telling you.",
+		"\uF00BJust one drop of those can stain your skin for an entire week, no matter how much you try to scrub it off.",
+		"\uF00AI once drank some thinking it was soda.",
+		"Ended up getting stitches for my belly...",
+		"\uF00FJust... handle them with care, alright?"
+	],
+	"trinketsMenu.dialogue.talk.inflateYourself": [
+		"\uF00EIf you're talking about any contraptions for that specific purpose, then I got a few.",
+		"\uF003I invented a device that you can install on your shower heater.",
+		"It pressurizes the water stream so you could both get water for the hose AND the shower head.",
+		"\uF014So when I was doing the thing with a warm shower, My belly can stay moisturized and comfy~",
+		"\uF015If I do that with a bike pump afterwards, I can actually feel my belly bubbling with each pump~",
+		"Sometimes when I do it with helium, they flow all the way up to my throat and I wouldn't stop burping~",
+		"...",
+		"\uF016FRICK I OVERSHARED DIDN'T I PRETEND YOU DIDN'T HEAR ANYTHING-"
+	],
+	"trinketsMenu.dialogue.talk.source": [
+		"\uF007These doohickeys are my inventions! \uF003Well, some of them.",
+		"Otherwise, I just stumbled across them when I was working at odd jobs.",
+		"Did I get permission? \uF00CThat's a trade secret~",
+		"\uF00EEverything's better when you scavenge them from somewhere else~"
+	],
+	"trinketsMenu.dialogue.talk.discounts": [
+		"\uF00EOhohohohoh~ Of couurrrssee~",
+		"\uF00ANouh."
+	],
 
-	"shopMenu.title": "Shop for Trinkets!",
-	"shopMenu.description": "Select an item to see its price.",
-	"shopMenu.purchase": "Purchase!",
+	"trinketsMenu.shopMenu.label": "Shop",
+	"trinketsMenu.extrasMenu.label": "Extras",
+	"trinketsMenu.shopMenu.title": "Shop for Trinkets!",
+	"trinketsMenu.shopMenu.description": "Select an item to see its price.",
+	"trinketsMenu.shopMenu.purchase": "Purchase!",
 	"trinket.contractSynda.name": "Hastily Signed Cast Contract",
 	"trinket.contractSynda.description": "Unlocks Synthia \"Synda\" D'Arcy.",
 	"trinket.contractSynda.dialogue": "\uF011Girl says she wants money for surgery. \uF00CWell, she looks attractive enough~",

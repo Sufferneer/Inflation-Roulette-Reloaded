@@ -31,6 +31,12 @@ import irr.ui.objects.Coin;
 import flixel.group.FlxContainer;
 import irr.backend.ScreenSafeArea;
 import irr.ui.objects.SuffTextButton;
+import flixel.FlxBasic;
+import flixel.group.FlxGroup;
+import irr.backend.Utilities;
+import irr.ui.objects.SuffIconButton;
+import irr.states.extras.GalleryMainMenuState;
+import irr.states.extras.JukeboxState;
 
 enum TrinketsStateCurrentMenu {
 	NONE;
@@ -41,6 +47,7 @@ enum TrinketsStateCurrentMenu {
 
 class TrinketsState extends SuffState {
 	var shopkeeper:FlxSprite;
+	var talkHitbox:SuffButton;
 	public var dialogueBox:DialogueBox;
 	public var coinCounter:CoinCounter;
 	public var coinParticles:FlxTypedContainer<Coin>;
@@ -70,6 +77,7 @@ class TrinketsState extends SuffState {
 	var shopMenu:ShopMenu;
 	var extrasMenu:ExtrasMenu;
 	var talkMenu:TalkMenu;
+	var exitButton:SuffIconButton;
 
 	public var camGame:FlxCamera;
 	public var camHUD:FlxCamera;
@@ -77,6 +85,7 @@ class TrinketsState extends SuffState {
 	public var currentMenu:TrinketsStateCurrentMenu = NONE;
 
 	public static var instance:TrinketsState;
+	public static var hasOpened:Bool = false;
 
 	public var allowInput:Bool = false;
 
@@ -122,6 +131,15 @@ class TrinketsState extends SuffState {
 		shopkeeperPlayAnim('default');
 		shopkeeper.screenCenter(X);
 		shopkeeper.y = FlxG.height - shopkeeper.height + 32;
+
+		talkHitbox = new SuffButton(0, 0, shopkeeper.width - 200, shopkeeper.height - 400, false);
+		talkHitbox.onClick = function() {
+			switchMenu(TALK);
+		}
+		talkHitbox.screenCenter(X);
+		talkHitbox.y = FlxG.height - talkHitbox.height + 32 - 200;
+
+		add(talkHitbox);
 		add(shopkeeper);
 
 		var desk:FlxSprite = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/desk'));
@@ -150,14 +168,37 @@ class TrinketsState extends SuffState {
 		add(extrasMenu);
 
 		talkMenu = new TalkMenu();
-		talkMenu.camera = camHUD;
+		Utilities.setGroupCamera(talkMenu, camHUD);
 		add(talkMenu);
+
+		exitButton = new SuffIconButton(20, 20 + ScreenSafeArea.Y, 'buttons/exit', null, 2);
+		exitButton.x = FlxG.width - exitButton.width - 30 - ScreenSafeArea.X;
+		exitButton.onClick = function() {
+			if (currentMenu != NONE)
+				switchMenu(NONE);
+			else
+				exitMenu();
+		};
+		add(exitButton);
 
 		dialogueBox = new DialogueBox(0, 0, FlxG.width - 80, 220);
 		dialogueBox.x = 40;
 		dialogueBox.y = FlxG.height - dialogueBox.height - 20;
 		dialogueBox.camera = camHUD;
-		dialogueBox.setQueue(Language.getPhraseArray('trinketsMenu.dialogue.firstOpen'), false);
+		if (!hasOpened) {
+			if (!Trinkets.visitedTrinketsMenu) {
+				Trinkets.visitedTrinketsMenu = true;
+				dialogueBox.setQueue(Language.getPhraseArray('trinketsMenu.dialogue.firstOpen'), false);
+			} else {
+				dialogueBox.setQueue(Language.getPhraseFromRandom('trinketsMenu.dialogue.open'), false);
+				allowInput = true;
+			}
+			SuffState.playMusic('trinkets');
+			hasOpened = true;
+		} else {
+			dialogueBox.setQueue(Language.getPhraseFromRandom('trinketsMenu.dialogue.open'), false);
+			allowInput = true;
+		}
 		dialogueBox.onQueueEnd = function() {
 			allowInput = true;
 			shopkeeperPlayAnim('default');
@@ -176,23 +217,22 @@ class TrinketsState extends SuffState {
 		};
 		add(dialogueBox);
 
-		SuffState.playMusic('trinkets');
-
 		blackShutter = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF000000);
 		blackShutter.camera = camHUD;
 		FlxTween.tween(blackShutter, {y: FlxG.height}, 1, {
-			startDelay: 1,
+			startDelay: 0.5,
 			onStart: function(_) {
 				SuffState.playUISound(Paths.getSound('ui/trinkets/shutter'));
 			},
 			ease: shutterBounceOut,
 			onComplete: function(_) {
-			new FlxTimer().start(0.25, function(_) {
-				dialogueBox.nextDialogue();
-			});
-		}});
+				new FlxTimer().start(0.25, function(_) {
+					dialogueBox.nextDialogue();
+				});
+			}});
 		add(blackShutter);
 	}
+
 
 	function shopkeeperPlayAnim(anim:String) {
 		shopkeeper.animation.play(anim, true);
@@ -227,6 +267,8 @@ class TrinketsState extends SuffState {
 		}
 		switch (currentMenu) {
 			case NONE:
+				exitButton.visible = true;
+				shopMenu.hidden = extrasMenu.hidden = false;
 				cameraPos.x = FlxG.width / 2;
 				if (shopMenu.enabled) {
 					shopMenu.enabled = false;
@@ -237,10 +279,14 @@ class TrinketsState extends SuffState {
 				}
 				if (extrasMenu.enabled)
 					extrasMenu.enabled = false;
+				if (talkMenu.enabled)
+					talkMenu.enabled = false;
 				if (clearDialogue)
 					dialogueBox.setQueue([], true);
 				tweenDialogueBox(40, FlxG.width - 80);
 			case SHOP:
+				exitButton.visible = false;
+				extrasMenu.hidden = true;
 				cameraPos.x = (FlxG.width - shopMenu.bg.width) / 2;
 				if (!shopMenu.enabled) {
 					shopMenu.enabled = true;
@@ -252,6 +298,8 @@ class TrinketsState extends SuffState {
 				}
 				if (extrasMenu.enabled)
 					extrasMenu.enabled = false;
+				if (talkMenu.enabled)
+					talkMenu.enabled = false;
 				tweenDialogueBox(shopMenu.bg.width + 20, FlxG.width - (shopMenu.bg.width + 20) - 40, function() {
 					if (playDialogue) {
 						if (Achievements.isLocked('allTrinketPurchases')) {
@@ -262,6 +310,8 @@ class TrinketsState extends SuffState {
 					}
 				});
 			case EXTRAS:
+				exitButton.visible = false;
+				shopMenu.hidden = true;
 				cameraPos.x = (FlxG.width + (FlxG.width - extrasMenu.bg.width)) / 2;
 				if (shopMenu.enabled)
 					shopMenu.enabled = false;
@@ -269,12 +319,15 @@ class TrinketsState extends SuffState {
 					extrasMenu.enabled = true;
 					SuffState.playUISound(Paths.getSound('ui/trinkets/menuOpen'));
 				}
+				if (talkMenu.enabled)
+					talkMenu.enabled = false;
 				tweenDialogueBox(40, FlxG.width - (extrasMenu.bg.width + 20) - 40, function() {
 					if (playDialogue) {
 						dialogueBox.setQueue(Language.getPhraseFromRandom('trinketsMenu.dialogue.extrasOpen'), true);
 					}
 				});
 			case TALK:
+				exitButton.visible = true;
 				if (shopMenu.enabled) {
 					shopMenu.enabled = false;
 					FlxTween.cancelTweensOf(coinCounter);
@@ -284,6 +337,9 @@ class TrinketsState extends SuffState {
 				}
 				if (extrasMenu.enabled)
 					extrasMenu.enabled = false;
+				if (!talkMenu.enabled)
+					talkMenu.enabled = true;
+				shopMenu.hidden = extrasMenu.hidden = true;
 				final zoom = 1.25;
 				cameraPos.x = FlxG.width / 2 + FlxG.width / 4 / zoom;
 				cameraPos.y = FlxG.height / 2 + FlxG.height / 8;
@@ -297,8 +353,31 @@ class TrinketsState extends SuffState {
 	}
 
 	function exitMenu() {
-		SuffState.playMusic('mainMenu');
-		SuffState.switchState(new MainMenuState());
+		if (!allowInput)
+			return;
+		allowInput = false;
+		dialogueBox.setQueue(Language.getPhraseFromRandom('trinketsMenu.dialogue.close'), true);
+		dialogueBox.canSkip = false;
+		dialogueBox.onNext = function() {
+			blackShutter.y = -blackShutter.height;
+			FlxTween.tween(blackShutter, {y: 0}, 1, {
+				startDelay: 0.5,
+				onStart: function(_) {
+					SuffState.playMusic('null');
+					if (FlxG.sound.music != null)
+						FlxG.sound.music.stop();
+					SuffState.playUISound(Paths.getSound('ui/trinkets/shutter'));
+				},
+				ease: shutterBounceOut,
+				onComplete: function(_) {
+					new FlxTimer().start(0.5, function(_) {
+						hasOpened = false;
+						SuffState.playMusic('mainMenu');
+						SuffState.switchState(new MainMenuState());
+					});
+				}
+			});
+		}
 	}
 
 	var cameraPos:FlxPoint = new FlxPoint(FlxG.width / 2, FlxG.height / 2);
@@ -311,6 +390,8 @@ class TrinketsState extends SuffState {
 		shopkeeper.offset.x = Math.sin(this.elapsedTime) * 4;
 		shopkeeper.offset.y = Math.pow(Math.sin(this.elapsedTime), 2) * -8;
 
+		talkHitbox.disabled = !allowInput || currentMenu != NONE;
+
 		for (coin in coinParticles) {
 			if (coin.y >= FlxG.height) {
 				coin.kill();
@@ -319,11 +400,11 @@ class TrinketsState extends SuffState {
 
 		#if FLX_ACCELEROMETER
 		if (FlxG.accelerometer.isSupported) {
-			cameraPosOffset.x = FlxG.accelerometer.x * 64;
-			cameraPosOffset.y = FlxG.accelerometer.y * 32;
+			cameraPosOffset.x = FlxG.accelerometer.x * 64 / FlxG.camera.zoom;
+			cameraPosOffset.y = FlxG.accelerometer.y * 32 / FlxG.camera.zoom;
 		} else #end {
-			cameraPosOffset.x = (FlxG.mouse.getViewPosition().x - FlxG.width / 2) / 32;
-			cameraPosOffset.y = (FlxG.mouse.getViewPosition().y - FlxG.height / 2) / 16;
+			cameraPosOffset.x = (FlxG.mouse.getViewPosition().x - FlxG.width / 2) / 32 / FlxG.camera.zoom;
+			cameraPosOffset.y = (FlxG.mouse.getViewPosition().y - FlxG.height / 2) / 16 / FlxG.camera.zoom;
 		}
 
 		cameraPosLerped.x = FlxMath.lerp(cameraPosLerped.x, cameraPos.x + cameraPosOffset.x, elapsed * 6);
@@ -403,14 +484,22 @@ class ShopMenu extends FlxSpriteContainer {
 		navButton.enabled = value;
 		FlxTween.cancelTweensOf(this, ['x']);
 		FlxTween.tween(this, {x: value ? 0 + ScreenSafeArea.X : -650 + ScreenSafeArea.X}, 0.625, {ease: value ? TrinketsState.shutterBounceOut : FlxEase.quadInOut});
-		return enabled = value;
+		return this.enabled = value;
+	}
+
+	public var hidden(default, set):Bool = false;
+	function set_hidden(value:Bool):Bool {
+		navButton.disabled = value;
+		FlxTween.cancelTweensOf(navButton, ['alpha']);
+		FlxTween.tween(navButton, {alpha: value ? 0 : 1}, 0.5);
+		return this.hidden = value;
 	}
 
 	var priceTween:FlxTween;
 	function reloadDisplays() {
 		if (currentTrinketId == '') {
-			fgTrinketName.text = Language.getPhrase('shopMenu.title');
-			fgTrinketDescription.text = Language.getPhrase('shopMenu.description');
+			fgTrinketName.text = Language.getPhrase('trinketsMenu.shopMenu.title');
+			fgTrinketDescription.text = Language.getPhrase('trinketsMenu.shopMenu.description');
 		} else {
 			fgTrinketName.text = Language.getPhrase('trinket.' + currentTrinketId + '.name');
 			fgTrinketDescription.text = Trinkets.progress.get(currentTrinketId) ? Language.getPhrase('trinket.' + currentTrinketId + '.description') : '?????';
@@ -473,7 +562,7 @@ class ShopMenu extends FlxSpriteContainer {
 		costText.font = Paths.getFont('default', false);
 		costText.alignment = CENTER;
 
-		purchaseButton = new SuffButton(0, 0, Language.getPhrase('shopMenu.purchase'), costTag.width, costTag.height);
+		purchaseButton = new SuffButton(0, 0, Language.getPhrase('trinketsMenu.shopMenu.purchase'), costTag.width, costTag.height);
 		purchaseButton.setPosition(fg.x + fg.width - purchaseButton.width - 16, fg.y + fg.height - purchaseButton.height - 16);
 		purchaseButton.btnBGColorHovered = 0xFF70503E;
 		purchaseButton.btnBGColor = purchaseButton.btnBGColorClicked = purchaseButton.btnTextColorDisabled = 0xFF4C3B31;
@@ -509,8 +598,10 @@ class ShopMenu extends FlxSpriteContainer {
 			updateTrinketInteractivity();
 		}, 24, fg.y, [-24, FlxG.width]);
 
-		navButton = new MenuNavigationButton(bg.x + bg.width - 16, 60, 'Shop');
+		navButton = new MenuNavigationButton(bg.x + bg.width - 16, 60, Language.getPhrase('trinketsMenu.shopMenu.label'));
 		navButton.onClick = function() {
+			if (!TrinketsState.instance.allowInput)
+				return;
 			if (!enabled) {
 				TrinketsState.instance.switchMenu(SHOP);
 			} else {
@@ -539,6 +630,10 @@ class ShopMenu extends FlxSpriteContainer {
 
 class ExtrasMenu extends FlxSpriteGroup {
 	public var bg:FlxSprite;
+
+	var galleryButton:SuffButton;
+	var jukeboxButton:SuffButton;
+
 	var navButton:MenuNavigationButton;
 
 	public var enabled(default, set):Bool = false;
@@ -549,15 +644,25 @@ class ExtrasMenu extends FlxSpriteGroup {
 		return enabled = value;
 	}
 
+	public var hidden(default, set):Bool = false;
+	function set_hidden(value:Bool):Bool {
+		navButton.disabled = value;
+		FlxTween.cancelTweensOf(navButton, ['alpha']);
+		FlxTween.tween(navButton, {alpha: value ? 0 : 1}, 0.5);
+		return this.hidden = value;
+	}
+
 	public function new() {
 		super(FlxG.width - 20 - ScreenSafeArea.X, 0);
 
 		bg = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/sideMenuBg'));
 		bg.flipX = true;
 
-		navButton = new MenuNavigationButton(0, 60 + 90, 'Extras', true);
+		navButton = new MenuNavigationButton(0, 60 + 90, Language.getPhrase('trinketsMenu.extrasMenu.label'), true);
 		navButton.x = bg.x - navButton.width + 16;
 		navButton.onClick = function() {
+			if (!TrinketsState.instance.allowInput)
+				return;
 			if (!enabled) {
 				TrinketsState.instance.switchMenu(EXTRAS);
 			} else {
@@ -567,12 +672,64 @@ class ExtrasMenu extends FlxSpriteGroup {
 
 		add(bg);
 		add(navButton);
+
+		galleryButton = new SuffButton(0, 0, Paths.getImage('ui/menus/trinkets/extras/gallery'), 260, 230, false);
+		galleryButton.x = bg.width * 0.3 - galleryButton.width / 2;
+		galleryButton.y = 60;
+		galleryButton.onClick = function() {
+			goToExtrasState();
+		}
+		var nameTag:FlxSprite = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/extras/nameTag'));
+		nameTag.x = galleryButton.x + (galleryButton.width - nameTag.width) / 2;
+		nameTag.y = galleryButton.y + galleryButton.height + 10;
+		var nameLabel:FlxText = new FlxText(0, 0, nameTag.width, Language.getPhrase('trinketsMenu.extrasMenu.gallery'), 32);
+		nameLabel.x = nameTag.x;
+		nameLabel.y = nameTag.y + (nameTag.height - nameLabel.height) / 2;
+		nameLabel.color = 0xFFCC9F66;
+		nameLabel.alignment = CENTER;
+		add(nameTag);
+		add(nameLabel);
+		add(galleryButton);
+
+		jukeboxButton = new SuffButton(0, 0, Paths.getImage('ui/menus/trinkets/extras/jukebox'), 260, 230, false);
+		jukeboxButton.x = bg.width * 0.7 - jukeboxButton.width / 2;
+		jukeboxButton.onClick = function() {
+			goToExtrasState('jukebox');
+		}
+		var nameTag:FlxSprite = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/extras/nameTag'));
+		nameTag.x = jukeboxButton.x + (jukeboxButton.width - nameTag.width) / 2;
+		nameTag.y = bg.height - nameTag.height - 60;
+		jukeboxButton.y = nameTag.y - jukeboxButton.height - 10;
+		var nameLabel:FlxText = new FlxText(0, 0, nameTag.width, Language.getPhrase('trinketsMenu.extrasMenu.jukebox'), 32);
+		nameLabel.x = nameTag.x;
+		nameLabel.y = nameTag.y + (nameTag.height - nameLabel.height) / 2;
+		nameLabel.color = 0xFFCC9F66;
+		nameLabel.alignment = CENTER;
+		add(nameTag);
+		add(nameLabel);
+		add(jukeboxButton);
+	}
+
+	function goToExtrasState(state:String = 'gallery') {
+		TrinketsState.instance.allowInput = false;
+		FlxTween.tween(FlxG.camera, {zoom: 2}, 0.75, {ease: FlxEase.quintOut});
+		FlxG.camera.fade(0xFF000000, 0.25, function() {
+			SuffState.switchState(state == 'gallery' ? new GalleryMainMenuState() : new JukeboxState(), true);
+		});
+	}
+
+	public override function update(elapsed:Float) {
+		super.update(elapsed);
+		galleryButton.disabled = jukeboxButton.disabled = !TrinketsState.instance.allowInput;
 	}
 }
 
 class TalkMenu extends FlxSpriteGroup {
 	var bg:FlxSprite;
-	var questionButtons:FlxSpriteContainer = new FlxSpriteContainer();
+	var questionButtons:FlxTypedSpriteGroup<SuffTextButton> = new FlxTypedSpriteGroup<SuffTextButton>();
+	var leftButton:SuffButton;
+	var pageFooterTxt:FlxText;
+	var rightButton:SuffButton;
 
 	static final questions:Array<String> = [
 		'whoAreYou',
@@ -580,23 +737,28 @@ class TalkMenu extends FlxSpriteGroup {
 		'offers',
 		'favoriteItem',
 		'maxPressure',
-		'howOld',
-		'whoAmI',
+		'shopAge',
+		'knowWhoIAm',
 		'whatYouBuying',
 		'tipsAndTricks',
-		'ajuniga',
+		'whoIsAjuniga',
 		'berryJuice',
 		'inflateYourself',
 		'source',
 		'discounts'
 	];
 	static final questionsPerPage:Int = 9;
+	static final buttonHoverSound:String = 'ui/extras/gallery/envelopeHover';
+	static final buttonClickSound:String = 'ui/extras/gallery/envelopeClick';
+
 	var curPage:Int = 0;
 	var maxPage:Int = 0;
 
 	public var enabled(default, set):Bool = false;
 
 	function set_enabled(value:Bool):Bool {
+		if (value)
+			curPage = 0;
 		FlxTween.cancelTweensOf(this);
 		FlxTween.tween(this, {y: value ? 40 : -bg.height}, 0.75, {
 			ease: FlxEase.quadInOut
@@ -609,27 +771,81 @@ class TalkMenu extends FlxSpriteGroup {
 
 		bg = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/trinkets/talk/bg'));
 
-		maxPage = Math.ceil(questions.length / questionsPerPage);
+		maxPage = Math.ceil(questions.length / questionsPerPage) - 1;
+
+		leftButton = new SuffButton(60, 0, Paths.getImage('ui/menus/trinkets/talk/arrow'), 35, 70, false);
+		leftButton.hoverSound = buttonHoverSound;
+		leftButton.clickSound = buttonClickSound;
+		leftButton.y = bg.height - leftButton.height - 60;
+		leftButton.onClick = function() {
+			curPage = Std.int(Math.max(0, curPage - 1));
+			loadPage();
+		}
+
+		pageFooterTxt = new FlxText(0, 0, bg.width, '', 32);
+		pageFooterTxt.color = 0xFF2D1E10;
+		pageFooterTxt.alignment = CENTER;
+		pageFooterTxt.y = leftButton.y + (leftButton.height - pageFooterTxt.height) / 2;
+
+		rightButton = new SuffButton(60, 0, Paths.getImage('ui/menus/trinkets/talk/arrow'), 35, 70, false);
+		rightButton.hoverSound = buttonHoverSound;
+		rightButton.clickSound = buttonClickSound;
+		rightButton.flipX = true;
+		rightButton.x = bg.width - rightButton.width - 60;
+		rightButton.y = bg.height - rightButton.height - 60;
+		rightButton.onClick = function() {
+			curPage = Std.int(Math.min(maxPage, curPage + 1));
+			loadPage();
+		}
 
 		loadPage();
 
 		add(bg);
 		add(questionButtons);
+		add(leftButton);
+		add(pageFooterTxt);
+		add(rightButton);
 
 		this.x = FlxG.width - bg.width - 40;
 		this.y = -bg.height;
 	}
 
+
 	function loadPage() {
-		for (question in questionButtons)
+		for (question in questionButtons) {
+			question.kill();
 			question.destroy();
+		}
 		questionButtons.clear();
 		for (i in 0...questionsPerPage) {
-			var line = new SuffTextButton(60, 60 + 48 * i,
-				Language.getPhrase('trinketsMenu.talk.question.format', [Language.getPhrase('trinketsMenu.talk.question.' + questions[curPage * questionsPerPage + i])]),
-				32);
-			line.btnTextColor = line.btnTextColorHovered = line.btnTextColorClicked = line.btnTextColorDisabled = 0xFF2D1E10;
-			questionButtons.add(line);
+			var question:Null<String> = questions[curPage * questionsPerPage + i];
+			if (question == null)
+				continue;
+			var button:SuffTextButton = new SuffTextButton(60, 60 + 48 * i, Language.getPhrase('trinketsMenu.talk.question.format', [Language.getPhrase('trinketsMenu.talk.question.' + question)]), 32);
+			button.btnTextColor = 0xFF2D1E10;
+			button.btnTextColorDisabled = 0xFF4C3C32;
+			button.hoverSound = buttonHoverSound;
+			button.clickSound = buttonClickSound;
+			button.onClick = function() {
+				TrinketsState.instance.allowInput = false;
+				TrinketsState.instance.dialogueBox.setQueue(Language.getPhraseArray('trinketsMenu.dialogue.talk.' + question));
+			}
+			questionButtons.add(button);
+		}
+		// Update footer text. Index starts at 0. +1 for normal 1-based indexing.
+		pageFooterTxt.text = Language.getPhrase('trinketsMenu.talk.pageFooter', [curPage + 1, maxPage + 1]);
+	}
+
+	public override function update(elapsed:Float) {
+		super.update(elapsed);
+
+		// Not really an optimized solution but whatever
+		// We disable instead of guard clause to stop playing the hover noises.
+		leftButton.disabled = rightButton.disabled = !TrinketsState.instance.allowInput;
+		for (question in questionButtons) {
+			if (question == null || !question.exists || !question.alive)
+				continue;
+			question.disabled = !TrinketsState.instance.allowInput;
 		}
 	}
 }

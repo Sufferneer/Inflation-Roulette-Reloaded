@@ -49,7 +49,7 @@ class CharacterBanner extends SuffButton {
 	}
 
 	public static function precacheBanners() {
-		for (item in Gameplay.globalCharacterList) {
+		for (item in Gameplay.unlockedCharacterList) {
 			Paths.getSparrowAtlas('ui/menus/characterSelect/banners/$item');
 		}
 		Paths.getSparrowAtlas('ui/menus/characterSelect/banners/random');

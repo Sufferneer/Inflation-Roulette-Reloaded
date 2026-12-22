@@ -18,4 +18,4 @@ stages/shitfucks
 stages/void
 stages/lab
 stages/classicAlt
-utilities
+trinkets

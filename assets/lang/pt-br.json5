@@ -80,7 +80,8 @@
 	"mainMenu.addons": "Adições",
 	// Utilities means Modding Utilities
 	"mainMenu.utilities": "Ferramentas",
-	"mainMenu.extras": "Extras",
+	// "mainMenu.extras": "Extras",
+	"mainMenu.trinkets": "Bugigangas",
 	"mainMenu.socials": "Redes",
 
 	"socialsMenu.windowDisplay": "Redes",
@@ -147,12 +148,14 @@
 	"optionsMenu.heading.accessibility": "Acessibilidade",
 	"optionsMenu.heading.cursor": "Cursor",
 	"optionsMenu.heading.technical": "Técnico",
-	"optionsMenu.heading.debugText": "Texto Padrão",
+	"optionsMenu.heading.debugText": "Texto de Depuração",
+	"optionsMenu.heading.save": "Salvar Dados",
+	"optionsMenu.heading.danger": "Zona Perigosa",
 
-	"option.skipEliminatedPlayers.name": "Pular Eliminado",
-	"option.skipEliminatedPlayers.description": "Jogadores eliminados não vão reproduzir uma animação quando for a vez deles.",
+	"option.skipEliminatedPlayers.name": "Pular Eliminade",
+	"option.skipEliminatedPlayers.description": "Jogadores eliminades não vão reproduzir uma animação quando for a vez delus.",
 	"option.enableBellyRubbing.name": "Acariciar",
-	"option.enableBellyRubbing.description": "Cursor capaz de acariciar a barriga dos jogadores quando parados. Desabilitar pode ajudar na performance em dispositivos mais fracos.",
+	"option.enableBellyRubbing.description": "Cursor capaz de acariciar a barriga des jogadores quando parades. Desabilitar pode ajudar na performance em dispositivos mais fracos.",
 	// This option is a button.
 	"option.controls.name": "Controles",
 	"option.controls.description": "Configurar Teclas.",
@@ -165,7 +168,7 @@
 	"option.controls.keybind.skill2": "Usar Habilidade 2",
 	"option.controls.keybind.skill3": "Usar Habilidade 3",
 	"option.controls.keybind.pause": "Pausar Jogo",
-	"option.controls.ui": "Interface do Usuário",
+	"option.controls.ui": "Interface de Usuárie",
 	"option.controls.keybind.up": "Cima",
 	"option.controls.keybind.left": "Esquerda",
 	"option.controls.keybind.down": "Baixo",
@@ -173,6 +176,7 @@
 	"option.controls.debug": "Depuração",
 	"option.controls.keybind.debug1": "Tecla de Depuração 1",
 	"option.controls.keybind.debug2": "Tecla de Depuração 2",
+	"option.controls.danger": "Zona Perigosa",
 
 	// 1: Keybind Name, 2: Key Orientation (Primary/Secondary)
 	"option.controls.bindingKey.title": "Configurando %1\n%2 Tecla",
@@ -235,21 +239,21 @@
 	"keybind.ZERO": "0",
 
 	"option.enablePopping.name": "Explosões",
-	"option.enablePopping.description": "Jogadores estouram não fatalmente ao serem eliminados.\nSe desativado, os personagens ficarão apenas super inflados.\nTerá efeito na próxima partida.",
+	"option.enablePopping.description": "Jogadores estouram não fatalmente ao serem eliminades.\nSe desativado, ês personagens ficarão apenas super inflades.\nTerá efeito na próxima partida.",
 	"option.enableBellyGurgles.name": "Borbulhar",
-	"option.enableBellyGurgles.description": "Jogadores tocam sons de borbulhar internos quando inflados e estáticos.",
+	"option.enableBellyGurgles.description": "Jogadores tocam sons de borbulhar internos quando inflades e estátiques.",
 	"option.enableBellyCreaks.name": "Rangidos",
-	"option.enableBellyCreaks.description": "Jogadores tocam sons de balões rangendo quando estáticos e inflados.",
+	"option.enableBellyCreaks.description": "Jogadores tocam sons de balões rangendo quando estátiques e inflades.",
 	"option.enableBelching.name": "Arrotos",
-	"option.enableBelching.description": "Jogadores arrotam quando inflados.",
+	"option.enableBelching.description": "Jogadores arrotam quando inflades.",
 	"option.enableDiscoloration.name": "Tintura",
-	"option.enableDiscoloration.description": "A cor da pele dos jogadores muda quando inflados com certos meios. (GLSL Shaders devem estar ativados)",
+	"option.enableDiscoloration.description": "A cor da pele des jogadores muda quando inflades com certos meios. (GLSL Shaders devem estar ativados)",
 	"option.enableOralLeaking.name": "Vazamento (Oral)",
-	"option.enableOralLeaking.description": "Jogadores liberam fluídos pela boca quando inflados por certos meios.",
+	"option.enableOralLeaking.description": "Jogadores liberam fluídos pela boca quando inflades por certos meios.",
 	"option.enableNavelLeaking.name": "Vazamento (Umbigo)",
-	"option.enableNavelLeaking.description": "Jogadores liberam fluídos pelo umbigo quando inflados por certos meios.",
+	"option.enableNavelLeaking.description": "Jogadores liberam fluídos pelo umbigo quando inflades por certos meios.",
 	"option.resolution.name": "Resolução",
-	"option.resolution.description": "A resolução da jan.",
+	"option.resolution.description": "A resolução da janela.",
 	"option.resolution.scale": "(%1% Escala)",
 	"option.resolution.scale.default": "(Padrão)",
 	"option.resolution.scale.fullscreen": "(Tela Cheia)",
@@ -274,6 +278,8 @@
 	"option.showMusicToast.description": "Uma notificação contendo o nome and e autor da música tocando no plano de fundo será exibida sempre que uma faixa começar a tocar.",
 	"option.enableLetterbox.name": "Letterboxing",
 	"option.enableLetterbox.description": "Mostra barras pretas nas extremidades superior e inferior da tela ao executar animações e cinemáticas.",
+	"option.masterVolume.name": "Volume Principal",
+	"option.masterVolume.description": "A porcentagem de volume de todos os sons.",
 	"option.musicVolume.name": "Volume da Música",
 	"option.musicVolume.description": "Percentual do volume da música de fundo.",
 	"option.gameSoundVolume.name": "Volume dos Efeitos Sonoros",
@@ -308,6 +314,21 @@
 	"option.showMemoryUsageOnDebugText.description": "Exibe a quantidade de memória atualmente usada pelo garbage collector no Texto de Depuração.",
 	"option.showCurrentStateOnDebugText.name": "Estado Atual",
 	"option.showCurrentStateOnDebugText.description": "Exibe o menu que está sendo atualmente navegado no Texto de Depuração.",
+	"option.resetToDefault.name": "Resetar Para o Padrão",
+	"option.resetToDefault.description": "Resetar todas as teclas e configurações para seus estados iniciais.",
+	"option.importSaveData.name": "Importar Dados do Save",
+	"option.importSaveData.description": "Importar dados do save de um arquivo JSON.",
+	"option.exportSaveData.name": "Exportar Dados do Save",
+	"option.exportSaveData.description": "Exportar dados do save atual para um arquivo JSON, incluindo progresso nas consquistas e bugigangas compradas.",
+	"option.playStageMusic.name": "Música Específica do Palco",
+	"option.playStageMusic.description": "Toca uma música de fundo dependendo do palco atual.",
+	"option.enableStageRules.name": "Regras Específicas do Palco",
+	"option.enableStageRules.description": "Ativida modificadores de jogo exlusivos pro palco atual.",
+
+	"overrideSave.prompt": "Isso vai sobrescrever todo o progresso nas consquistas e bugigangas compradas.\nTem certeza que quer continuar?",
+	"resetSave.prompt": "Isso vai resetar todo o progresso nas consquistas e bugigangas compradas.\nTem certeza que quer continuar?",
+	"resetOptionsMenu.prompt": "Isso vai resetar todas as opções para o seu estado inicial, incluindo todas as teclas e configurações.\nTem certeza que quer continuar?",
+	"resetKeybindsMenu.prompt": "Isso vai resetar todas as teclas para o seu estado original.\nTem certeza que quer continuar?",
 
 	"addonsMenu.windowDisplay": "Adições",
 	"addonsMenu.authors": "Autores:",
@@ -333,7 +354,7 @@
 	"gamemode.reloaded.name": "Reloaded",
 	"gamemode.reloaded.description": "Uma nova forma de jogar Inflation Roulette.\nBalanceado como o desenvolvedor desejava.",
 	"gamemode.inequality.name": "Desigualdade",
-	"gamemode.inequality.description": "Jogadores recebem habilidades aleatórias a cada tiro dado com munição viva\n\"Todos os jogadores são iguais, mas alguns jogadores são mais iguais do que outros.\" - A Revolução dos Bichos, provavelmente",
+	"gamemode.inequality.description": "Jogadores recebem habilidades aleatórias a cada tiro dado com munição viva\n\"Todes ês jogadores são iguais, mas algumes jogadores são mais iguais do que outros.\" - A Revolução dos Bichos, provavelmente",
 	"gamemode.classic.name": "Clássico",
 	"gamemode.classic.description": "Verdadeira aleatoriedade e sabotagem sem fim.\nApenas para fins arquivísticos.",
 	"gamemode.charge.name": "Carregado",
@@ -417,10 +438,7 @@
 	// Designed to be defenseless but can recover gradually.
 	"character.bun.name": "BigBuns217",
 	"character.bun.name.short": "Bun",
-	"character.bun.description": "Vendeu sua alma em troca de fama. Indefese, mas consegue se recuperar gradativamente.",
-	"stage.stripclub.name": "Balões Neon",
-	"stage.stripclub.description": "Um strip club iluminado por neon com uma atmosfera vibrante. O único lugar para fazer coisas sexuais em público.",
-	"galleryMainMenu.envelope.bun.description": "Username: BigBuns217. Ume streamer erótico entra em cena em busca de dinheiro rápido e fama. Apesar de dizer que tem zero talento, zero habilidades e zero carisma elu está determinade a ser tornar conhecide na comunidade de fetiche. \n\nO esquema ordenado pelo governo de Migração Ordernada Direta (MOD) convidou Bun pra região para participar de uma organização misteriosa, prometendo fama e fortuna. Mal sabia elu que seria forçade a competir contra outros participantes e que seria gravade para o entretenimento do Gerente. Não é como se elu não gostasse disso de qualquer forma. Que criatura nojentinha.\n\nBun é um personagem de Inflation Streamer Simulator, cortesia de Jeff3659.",
+	"character.bun.description": "Vendeu sua alma em troca de fama. Indefese, mas consegue se recuperar gradativamente.",,
 	// Option to choose a random character.
 	"character.random.name": "Aleatório",
 	"character.random.name.short": "Aleatório",
@@ -431,7 +449,7 @@
 	"stage.classic.description": "A sala que todos conhecemos muito bem.",
 	// Manager's Lounge: The context is that four people, either motivated by a better life or forced by their higher-ups, are
 	// offered a place as a game participant to satisfy the manager's desires.
-	"stage.reloaded.name": "Saguão do Gerente",
+	"stage.reloaded.name": "Saguão de Gerente",
 	"stage.reloaded.description": "Essa cena parece um set de pornô. É porquê ela meio que é, e está sendo gravada.",
 	// Shitfucks Café: Named Shitfucks. The exact coffee shop that Chester works at.
 	// Sells coffee that inflates people, and agreed to host horrible shit like this. Disgusting.
@@ -446,6 +464,9 @@
 	// They are doing... product testing. Certainly, no test subjects were harmed.
 	"stage.lab.name": "Laboratórios Orchid",
 	"stage.lab.description": "Um laboratório independente obscuro. Infame por testar produtos de clientes questionáveis.",
+	// Neon Balloons: A strip club with a neon theme.
+	"stage.stripclub.name": "Balões Neon",
+	"stage.stripclub.description": "Um strip club iluminado por neon com uma atmosfera vibrante. O único lugar para fazer coisas sexuais em público.",
 	// White Void: Literally just a white void with a glass table.
 	"stage.void.name": "Fundo Branco",
 	"stage.void.description": "Bem conhecido como um lugar para todas as atividades, retratado em diferentes obras de arte e animações.",
@@ -510,7 +531,7 @@
 	"achievement.sabotages.description": "Você deve gostar de Goober mesmo, hein. Use a habilidade delu cinquenta vezes.",
 	// Pressurize twice in a row without shooting a live bullet.
 	"achievement.doublePressurize.name": "Equação Quadrática",
-	"achievement.doublePressurize.description": "Enquanto você sobrecarrega o dispositivo duas vezes, o próximo jogador aceita seu destino.",
+	"achievement.doublePressurize.description": "Enquanto você sobrecarrega o dispositivo duas vezes, ê próxime jogadore aceita seu destino.",
 	// Pressurize, then shoot yourself with the live bullet afterwards.
 	"achievement.pressurizeYourself.name": "Pela culatra",
 	"achievement.pressurizeYourself.description": "Prove do seu próprio remédio Pressurizado. Intencional ou apenas azar?",
@@ -527,38 +548,44 @@
 	"achievement.allCharacterWins.name": "Meus Casas",
 	"achievement.allCharacterWins.description": "Parece que você realmente não tem uma preferência especial por esses receptáculos.",
 	// Accumulate 10000 Dongs in the Main Menu.
-	"achievement.noLife.name": "Absolutamente Desempregado",
-	"achievement.noLife.description": "Desperdice tempo da sua vida por nenhuma razão. Você foi marcado permanentemente.",
+	"achievement.noLife.name": "Absolutamente Desempregade",
+	"achievement.noLife.description": "Desperdice tempo da sua vida por nenhuma razão. Você foi marcade permanentemente.",
 	"achievement.rarePolarizeSuccess.name": "Roleta Russa Reversa",
 	"achievement.rarePolarizeSuccess.description": "Você sabe que essa habilidade é arriscada, especialmente quando é em uma nova rodada de balas, mas milagrosamente você fez dar certo.",
 	// Use Polarize when there are 6 bullets in the chamber, and not inflate yourself.
 	"achievement.eliminateByAssault.name": "Saque Rápido",
 	"achievement.eliminateByAssault.description": "Uma pessoa à beira da derrota deve ser lidada com leveza... usando um método mais direto.",
 	// Eliminate a player via Assault.
-	"achievement.intentionalLoseByPolarize.name": "Louco por Amor",
-	"achievement.intentionalLoseByPolarize.description": "Você sabe que está seguro; você sabe que está no seu limite; você sabe que vai te fazer perder; mas mesmo assim você põe você mesmo em perigo? Tá com tesão ou algo assim?",
+	"achievement.intentionalLoseByPolarize.name": "Louque por Amor",
+	"achievement.intentionalLoseByPolarize.description": "Você sabe que está segure; você sabe que está no seu limite; você sabe que vai te fazer perder; mas mesmo assim você põe você mesme em perigo? Tá com tesão ou algo assim?",
 	// Eliminate yourself after using Reveal and Polarize.
 	"achievement.noWinners.name": "Bombeadas de Guerra",
-	"achievement.noWinners.description": "De alguma forma nocauteie todo mundo no jogo, incluindo você mesmo.",
+	"achievement.noWinners.description": "De alguma forma nocauteie todo mundo no jogo, incluindo você mesme.",
 	// Play a game with no winners
 	"achievement.winAgainstStrategicCPUs.name": "Jogos Mentais",
-	"achievement.winAgainstStrategicCPUs.description": "Não vou mentir, os bots aqui não são muito espertos, mas vendo todo mundo se irritando com esses doidos? Ótimo trabalho.",
+	"achievement.winAgainstStrategicCPUs.description": "Não vou mentir, ês bots aqui não são muito espertes, mas vendo todo mundo se irritando com esses esquisites, ótimo trabalho.",
 	// Play at exactly 9:21 PM, a random stupid image will flash on-screen briefly.
-	"achievement.exportCharacterProject.name": "Utilizador",
-	"achievement.exportCharacterProject.description": "Construa seu próprio receptáculo usando o programa de utilidade Migrational Order Directive.",
+	"achievement.exportCharacterProject.name": "Utilizadore",
+	"achievement.exportCharacterProject.description": "Construa seu próprio receptáculo usando o programa de utilidade de Migração Ordernada Direta.",
 	// Export your first character creator project.
 	"achievement.liveShots.name": "Falta de Ar",
 	"achievement.liveShots.description": "Uma única bala de uma Magnum .357 custa cerca de 15¢ pra fazer, mas os valores podem variar de 60¢ a $1.40. Agora imagine disparar 100 dessas.",
 	// Get shot 600 times with a blank round.
 	"achievement.twoPlayers.name": "Duelo Ao Meio-Dia",
-	"achievement.twoPlayers.description": "Dois idiotas, uma arma. Quem vai sobreviver? Resposta: O Gerente.",
+	"achievement.twoPlayers.description": "Dues idiotas, uma arma. Quem vai sobreviver? Resposta: Ê Gerente.",
 	// Set player count to 2 and win.
 	"achievement.sixPlayers.name": "Sexteto Sinistro",
-	"achievement.sixPlayers.description": "Espera, por que sinistro? Estão mais para depravados do que qualquer coisa.",
+	"achievement.sixPlayers.description": "Espera, por que sinistro? Estão mais para depravades do que qualquer coisa.",
 	// Set player count to 6 and win.
 	"achievement.allFillerWins.name": "Uma Dieta Balanceada",
-	"achievement.allFillerWins.description": "Experiencie cada método de tortura, e se mantenha intacto todas as vezes.",
+	"achievement.allFillerWins.description": "Experiencie cada método de tortura, e se mantenha intacte todas as vezes.",
 	// Win as every filler. (Air, Water, Soda, Slime, Berry)
+	"achievement.allTrinketPurchases.name": "Colecionadore",
+	"achievement.allTrinketPurchases.description": "Bom trabalho. Agora é sua responsabilidade de cuidar dos trequinhos que você custou conseguir.",
+	// Buy every trinket from the Shop Menu.
+	"achievement.earn2000Coins.name": "Grande Ganhadore",
+	"achievement.earn2000Coins.description": "É bem claro. Ganhe tudo isso e você ainda vai ser ume perdedore miserável na vida real.",
+	// Earn 2000 Coins in your lifetime.
 
 	"achievementsMenu.windowDisplay": "Conquistas",
 	"achievementsMenu.title": "Suas Conquistas",
@@ -575,12 +602,13 @@
 	// Context: There are different versions of Goobers, one being Slime Goobers, and one labelled "???".
 	// The way I interpret this is like, them having races or something
 	"galleryMainMenu.envelope.goober.description": "Vistos pela primeira vez no jogo original, os Goobers entram em ação com uma nova cara! Eles se tornaram o personagem certeiro para aparecer em incontáveis remakes e fanarts.\n\nSobre como e porquê eles se uniram ao jogo, ninguém sabe! Atores? Reféns? Vendidos? Há muitas teorias por aí! Não se sabe muito sobre sua biologia, mas foi confirmado que são classificados em diversas raças, variando de Goobers compostos inteiramente de slime até C»0NF!D&NC§AL²½",
-	"galleryMainMenu.envelope.shib.description": "Sobrenome Nou; primeiro nome Shiba. Vindo de um planeta misterioso, essa criatura parecida com um gato se une à competição! Seu nome em Chinês pode ser interpretado como \"Zero Dez Oito\", derivado da instalação nuclear em que pousou em Pequim.\n\nPassando seus primeiros anos de vida buscando por lugares para viver, eventualmente se esbarrou com um engenheiro chinês. Foi adotade por ele como sue assistente secundárie e em breve se encontraria apaixonade pelo assistente primário (criado em laboratório por sinal, eca). Agora que seu namorado conseguiu um trabalho do Gerente como cameraman, elu se juntou ao jogo para mostrar suas habilidades secretas.\n\nShib é ume personagem não-binárie pertencente a NicklySuffer, criade antes do desenvolvimento de Inflation Roulette Reloaded.",
+	"galleryMainMenu.envelope.shib.description": "Sobrenome Nou; primeiro nome Shiba. Vindo de um planeta misterioso, essa criatura parecida com um gato se une à competição! Seu nome em Chinês pode ser interpretado como \"Zero Dez Oito\", derivado da instalação nuclear em que pousou em Pequim.\n\nPassando seus primeiros anos de vida buscando por lugares para viver, eventualmente se esbarrou com um engenheiro chinês. Foi adotade por ele como sue assistente secundárie e em breve se encontraria apaixonade pelo assistente primário (criado em laboratório por sinal, eca). Agora que seu namorado conseguiu um trabalho de Gerente como cameraman, elu se juntou ao jogo para mostrar suas habilidades secretas.\n\nShib é ume personagem não-binárie pertencente a NicklySuffer, criade antes do desenvolvimento de Inflation Roulette Reloaded.",
 	"galleryMainMenu.envelope.chester.description": "Como o barista chefe de um café, ele foi forçado a jogar este jogo como um representante da empresa. Com seus resultados acadêmicos pobres e personalidade nem um pouco carismática, o seu sonho de prosperidade e riqueza está agora bem ao seu alcance.\n\nSeu trabalho diário envolve preparar bebidas com açúcar em excesso para clientes tarados. Alguns dizem que as bebidas possuem um efeito \"expansivo\" , o que chamou a atenção de vários agentes de segurança alimentar. No entanto, devido a palhaçada capitalista, avisos do departamento alimentar não levaram a lugar nenhum.\n\nChester é um personagem pertencente a NicklySuffer, criado antes do desenvolvimento de Inflation Roulette Reloaded.",
 	"galleryMainMenu.envelope.asimo.description": "Se aproveitando de seus poderes elétricos, Asimo se descarga para dentro de Inflation Roulette querendo \"se divertir\".\n\nNão temos ideia de como ele chegou aqui, e nós com certeza temos 0 conexões com ele, além de sabermos que ele é um lobo, é o testador da porcaria do mod de Friday Night Funkin' de um engenheiro chinês aleatório, e ele é o vencedor de um torneio de arte para ser adicionado como o personagem da Adição de Exemplo.\n\nAsimo é um personagem convidado pertencente a WolfKylis.",
-	"galleryMainMenu.envelope.synda.description": "Procurando por uma melhora na qualidade de vida, Synda se mete na competição pronta pra estourar alguém! Seus colegas sempre a descrevem como uma pessoa arrogante e irracional de se lidar - não que ela se importe com isso, de qualquer forma. \n\n Como uma [CONFIDENCIAL], ela passa a maior parte do seu tempo como uma guarda de segurança de alto calibre em um laboratório, até que um acidente horrível resultou na perda de seu olho esquerdo e apêndices das costas. Procurando por uma substituição, ela descobriu um procedimento experimental que concederia a ela tentáculos cibernéticos, o problema é que cada par é caro pra diacho, então agora uma fortuna foi prometida a ela pelo Gerente, se ela estiver disposta a sacrificar o seu abdômen inferior inteiro para isso...\n\nSynda é uma personagem de autoria de NicklySuffer, criada antes do desenvolvimento de Inflation Roulette Reloaded.",
+	"galleryMainMenu.envelope.synda.description": "Procurando por uma melhora na qualidade de vida, Synda se mete na competição pronta pra estourar alguém! Seus colegas sempre a descrevem como uma pessoa arrogante e irracional de se lidar - não que ela se importe com isso, de qualquer forma. \n\n Como uma [CONFIDENCIAL], ela passa a maior parte do seu tempo como uma guarda de segurança de alto calibre em um laboratório, até que um acidente horrível resultou na perda de seu olho esquerdo e apêndices das costas. Procurando por uma substituição, ela descobriu um procedimento experimental que concederia a ela tentáculos cibernéticos, o problema é que cada par é caro pra diacho, então agora uma fortuna foi prometida a ela pele Gerente, se ela estiver disposta a sacrificar o seu abdômen inferior inteiro para isso...\n\nSynda é uma personagem de autoria de NicklySuffer, criada antes do desenvolvimento de Inflation Roulette Reloaded.",
 	"galleryMainMenu.envelope.jacob.description": "Jacob se une à competição! Não se sabe muito sobre o Jacob, se você acha que ele pode ser só mais um no grupo, bem, tem razão, isso porque ele realmente é só mais um.\n\nHá não muito tempo, ele e seu amado parceiro se depararam com um pôster oferecendo um papel no que parecia ser um game show. Com sua precária interpretação de texto, ele inscreveu APENAS o seu namorado para o jogo, sem nem saber sobre o que ele é, onde ele se passa ou o quão esquisito é. Agora preso aqui no meio de algum lugar, ele é forçado a jogar este jogo excruciante enquanto o contrato durar...\n\nJacob é um personagem pertencente a um amigo.",
-	"galleryMainMenu.envelope.drey.description": "Caminhando com orgulho, Drey cai pra dentro da ação! Acreditando ser a personagem principal de um show de TV imaginário, seu excesso de confiança faz com que Fortuna se dobre para sua vontade de vez em quando. Após ter seu corpo inteiro explodido por uma mina, ela se tornou uma espécie de ciborgue após cirurgia. Com excessão de seu cérebro meio bobinho, seu corpo é composto inteiramente de plático de alta qualidade e circuitos arrumadinhos. No entanto, devido à ausência de uma boca de verdade, ela tem que receber nutrientes de forma intravenosa.\n\nProcurando por algúem para fazer um upgrade na sua cabeça, ela se deparou com O Gerente, prometendo a ela um procedimento. Ela recebeu um estoma no seu pescoço para comida entrar em seu esôfago, mas agora ela quer mais upgrades para seu corpo. Então ela entrou pro elenco, jogando cada jogo de Inflation Roulette de novo, e de novo, e de novo...\n\nDrey é uma personagem pertencente a NicklySuffer, criada antes do desenvolvimento de Inflation Roulette Reloaded.",
+	"galleryMainMenu.envelope.drey.description": "Caminhando com orgulho, Drey cai pra dentro da ação! Acreditando ser a personagem principal de um show de TV imaginário, seu excesso de confiança faz com que Fortuna se dobre para sua vontade de vez em quando. Após ter seu corpo inteiro explodido por uma mina, ela se tornou uma espécie de ciborgue após cirurgia. Com excessão de seu cérebro meio bobinho, seu corpo é composto inteiramente de plático de alta qualidade e circuitos arrumadinhos. No entanto, devido à ausência de uma boca de verdade, ela tem que receber nutrientes de forma intravenosa.\n\nProcurando por algúem para fazer um upgrade na sua cabeça, ela se deparou com Ê Gerente, prometendo a ela um procedimento. Ela recebeu um estoma no seu pescoço para comida entrar em seu esôfago, mas agora ela quer mais upgrades para seu corpo. Então ela entrou pro elenco, jogando cada jogo de Inflation Roulette de novo, e de novo, e de novo...\n\nDrey é uma personagem pertencente a NicklySuffer, criada antes do desenvolvimento de Inflation Roulette Reloaded.",
+	"galleryMainMenu.envelope.bun.description": "Username: BigBuns217. Ume streamer erótico entra em cena em busca de dinheiro rápido e fama. Apesar de dizer que tem zero talento, zero habilidades e zero carisma elu está determinade a ser tornar conhecide na comunidade de fetiche. \n\nO esquema ordenado pelo governo de Migração Ordernada Direta (MOD) convidou Bun pra região para participar de uma organização misteriosa, prometendo fama e fortuna. Mal sabia elu que seria forçade a competir contra outros participantes e que seria gravade para o entretenimento de Gerente. Não é como se elu não gostasse disso de qualquer forma. Que criatura nojentinha.\n\nBun é um personagem de Inflation Streamer Simulator, cortesia de Jeff3659.",
 	"galleryMainMenu.envelope.dev": "Arte dos Desenvolvedores",
 	"galleryMainMenu.envelope.dev.description": "Uma coleção de artes conceituais, rascunhos, e recursos não utilizados feitos pelos desenvolvedores e outros artistas.\n\nangry           bird",
 	"galleryMainMenu.envelope.community": "Arte da Comunidade",
@@ -823,4 +851,199 @@
 	],
 
 	"hyperlink.prompt": "Deseja abrir este link em seu navegador?\n\n%1",
+
+	// These characters do not produce any sound when displayed through a dialogue box.
+	"dialogue.silentCharacters": [" ", ",", ".", ";", ":", "!", "?", "~", "(", ")", "-"],
+	// These characters pause the dialogue briefly when displayed through a dialogue box.
+	"dialogue.pausedCharacters": [",", ".", ";", ":", "!", "?", "~"],
+
+	"trinketsMenu.windowDisplay": "Tesouros e Bugigangas",
+
+	// Trinkets Menu Dialogue Flagged Characters
+	// Some dialogue have Unicode characters from the Private Use Area, which is not displayed in-game.
+	// But instead, they tell the game to execute actions or change the speaker's sprite.
+
+	// \uF000: Close all sub-menus.
+	// \uF001: Open Shop Menu.
+	// \uF002: Open Extras Menu.
+
+	// \uF003: Neutral pose. /TwT_
+	// \uF004: Waving. ^w^/
+	// \uF005: Pointing to left. _ow-
+	// \uF006: Pointing to right. o3o_
+	// \uF007: Eyes closed, hand placed on own chest with pride. uWu\
+	// \uF008: Arms up, tilted to right in a cheerful manner. /^W^/
+	// \uF009: Pointing to player and winking. >Wo -[]
+	// \uF00A: Annoyed pose. T.T
+	// \uF00B: Surprised emotion. O.O
+	// \uF00C: Wink. >Wo
+	// \uF00D: Blushing, index finger pointing together. .//. ><
+	// \uF00E: Annoying face, laughing with hand over mouth. XDc
+	// \uF00F: Look left, blushing. .(//.)
+	// \uF010: Look right, blushing. (.//).
+	// \uF011: Reading a piece of paper.
+	// \uF012: Questioning. T.o
+
+	// \uF013: Pause for 0.625 seconds.
+	"trinketsMenu.dialogue.firstOpen": [
+		"\uF004Olá e bem-vinde à Tesouros e Bugigangas!~",
+		"\uF007Eu sou a donzela que toca esse lugar~",
+		"\uF003Já que acho que essa é sua primeira vez na minha loja, permita-me te dar um tourzinho~",
+		"\uF001\uF005À sua esquerda, é onde eu deixo todas as minhas maravilhosas bugigangas.",
+		"\uF003Normalmente, essa prateleira não é pública, maasss... Eu vou deixar você ver já que parece alguém chique.",
+		"\uF00CVejo que conseguiu seu primeiro punhado de tokens! É isso aí que você vai gastar! Fica á vontade pra pegar qualquer coisa! ...Desde que possa pagar~",
+		"\uF00CEntão se sinta à vontade de comprar qualquer coisa!... desde que você tenha o bastante~",
+		"\uF000\uF013\uF002E à sua direita, é o que chamo de \"seção extra\" da loja, onde eu guardo umas fotos e informações de contexto sobre as pessoas que você conhece.",
+		"\uF007Você também pode ouvir a música que eu mesma compus! Eu trabalhei muito duro nelas~",
+		"\uF000\uF008Beleza, agora vai! Bisbilhote o lugar, leia coisas, escute minha música, e se estiver pronto pra gastar uma grana, compre minhas bugigangas! Estarei esperando~"
+	],
+	"trinketsMenudialogue.open": [
+		"\uF00CBem-vinde!",
+		"\uF00COoooi~",
+		"\uF003Quer dar uma escutada na minha mixtape?",
+		"\uF003Quer provar meu ponche de frutas?"
+	],
+	"trinketsMenu.dialogue.close": [
+		"\uF004Até mais!",
+		"\uF004Tchau Tchau!",
+		"\uF004Volte sempre!"
+	],
+	"trinketsMenu.dialogue.shopOpen": [
+		"\uF003O que vai comprar?",
+		"\uF003Já peguei a mercadoria!",
+		"\uF003De qual você gostaria?",
+		"\uF003Escolha seu recheio!"
+	],
+	"trinketsMenu.dialogue.shopOpenPurchasedAll": [
+		"\uF008Você já comprou tudo aqui!",
+		"\uF008Você já levou tudo!",
+		"\uF008Quer ver o interior da prateleira?"
+	],
+	"trinketsMenu.dialogue.shopPurchase": [
+		"\uF008Valeu por comprar!",
+		"\uF003É seu, minhe chapa~",
+		"\uF008Aqui está!",
+		"\uF008Toma!",
+		"\uF003Um prazer fazer negócios com você~"
+	],
+	"trinketsMenu.dialogue.extrasOpen": [
+		"\uF003Se liga!",
+		"\uF003Dá uma espiada~",
+		"\uF003Gostou de alguma coisa?",
+		"\uF003Sinta-se à vontade de dar uma olhada!"
+	],
+	"trinketsMenu.dialogue.talkOpen": [
+		"\uF003Sobre o que você quer conversar?",
+		"\uF003Eaí, de boa?",
+		"\uF003Bora papear!"
+	],
+	"trinketsMenu.dialogue.talkRepeated": [
+		"\uF00AEu juro que já respondi isso antes...",
+		"\uF00ASe você não me ouviu da última vez...",
+		"\uF00AMe deixa repetir isso..."
+	],
+	"trinketsMenu.talk.question.format": "* %1",
+	"trinketsMenu.talk.question.whoAreYou": "Quem é você?",
+	"trinketsMenu.talk.question.whereAreWe": "Onde estamos?",
+	"trinketsMenu.talk.question.offers": "O que você oferece?",
+	"trinketsMenu.talk.question.favoriteItem": "Qual seu item favorito?",
+	"trinketsMenu.talk.question.maxPressure": "Qual sua pressão máxima?",
+	"trinketsMenu.talk.question.howOld": "Qual a idade desse lugar?",
+	"trinketsMenu.talk.question.whoAmI": "Quem sou eu?",
+	"trinketsMenu.talk.question.whatYouBuying": "O que vai comprar?",
+	"trinketsMenu.talk.question.tipsAndTricks": "Você tem alguma dica?",
+	"trinketsMenu.talk.question.ajuniga": "Quem é Ajuñiga?",
+	"trinketsMenu.talk.question.berryJuice": "Suco de mirtilo irradiado?",
+	"trinketsMenu.talk.question.inflateYourself": "Você se infla?",
+	"trinketsMenu.talk.question.source": "Onde você arrumou essas coisas?",
+	"trinketsMenu.talk.question.discounts": "Algum desconto?",
+	"trinketsMenu.dialogue.talk.whoAreYou": [
+		"\uF003Eu sou a lojista, bobinhe~",
+		"\uF007Sou sua fornecedora, amiga, parceira de negócios, qualquer coisa que você conseguir pensar!",
+		"\uF00BOh, você quer que eu seja mais específica? \uF007Bem, pode me chamar de *Mira*.",
+		"Signo do Zodíaco: Sagitário. Colecioandora, mecânica e musicista.",
+		"\uF003Estabeleci esse lugar não faz muito tempo, desde que descobri o que fazer com minhas habilidades.",
+		"\uF00CEnfim, sinta-se livre pra falar comigo ou admirar meu trabalho~"
+	],
+	"trinketsMenu.dialogue.talk.whereAreWe": [
+		"\uF008Estamos na renomada Tesouros e Bugigangas.",
+		"\uF007O lar para coisas mecânicas, químicas e subliminares!",
+		"\uF003Tive minha licença assinada não faz muito tempo, mas não tô planejando em arrumar o lugar.",
+		"Afinal de contas, você não precisa consertar algo se já tá funcionando, né?",
+		"\uF00CSe está falando de onde exatamente, estamos localizados no meio de algum lugar, localizado no meio de algum momento."
+	],
+	"trinketsMenu.dialogue.talk.offers": [
+		"\uF003Nós oferecemos muitas belezinhas e serviços aqui.",
+		"\uF008Há brinquedos, máquinas vintage, armamento minimamente legalizado...",
+		"\uF009Eu também posso te escrever um contrato, assinar licenças e melhorar suas armas!",
+		"\uF003Mas há só uma coisa que eu não vou oferecer...",
+		"\uF00AEu não ofereço serviços de performance.",
+		"\uF00DEu sou uh... Tímida demais pra isso...",
+		"\uF004Mas se precisar de qualquer ajuda que não seja isso, é só prender o grito~"
+	],
+	"trinketsMenu.dialogue.talk.favoriteItem": [
+		"\uF007Meu item favorito aqui definitivamente é a *Jukebox Dinâmica*.",
+		"Por que eu não fiz fiz cada engrenagem e fiação do zero, mas também porque eu compus a música!",
+		"Definitivamente minha obra-prima. Até eu odeio vê-la partir às vezes...",
+		"\uF003Mas tá tudo bem se você pegar. \uF00EEu tenho muito mais dessas em casa."
+	],
+	"trinketsMenu.dialogue.talk.maxPressure": [
+		"\uF00EOh, mas que pergunta estranha~",
+		"O que você quer dizer com isso~...",
+		"\uF00F...",
+		"\uF010...",
+		"\uF00DTrês."
+	],
+
+	"shopMenu.title": "Compre Bugigangas!",
+	"shopMenu.description": "Selecione um item para ver o seu preço.",
+	"shopMenu.purchase": "Comprar!",
+	"trinket.contractSynda.name": "Contrato de Elenco Assinado Com Pressa",
+	"trinket.contractSynda.description": "Desbloqueia Synthia \"Synda\" D'Arcy.",
+	"trinket.contractSynda.dialogue": "\uF011A garota diz que quer o dinheiro pra uma cirurgia. \uF00DBom, ela parece atraente o bastante~",
+	"trinket.contractJacob.name": "Contrato de Elenco Forjado",
+	"trinket.contractJacob.description": "Desbloqueia Jacob Goatington.",
+	"trinket.contractJacob.dialogue": "\uF011Essa assinatura parece forjada. \uF012Tem certeza que ele quer fazer parte disso?",
+	"trinket.contractDrey.name": "Contrato de Elenco Assinado Encaracoladamente",
+	"trinket.contractDrey.description": "Desbloqueia Drey Scarlet.",
+	"trinket.contractDrey.dialogue": "\uF012Você já deu dinheiro pra ela antes? \uF003Acho que ela tá fazendo isso como retribuição.",
+	"trinket.contractLephore.name": "Contrato de Elenco Assinado Elegantemente",
+	"trinket.contractLephore.description": "Desbloqueia Lephore Frutiger.",
+	"trinket.contractLephore.dialogue": "\uF011Aqui diz que ela já foi uma participante. \uF003Estou feliz de vê-la querendo se juntar de novo~",
+	"trinket.contractBun.name": "Contrato de Elenco Assinado Digitalmente",
+	"trinket.contractBun.description": "Desbloqueia BigBuns217.",
+	"trinket.contractBun.dialogue": "\uF00EElu parece uma dessas celebridades bestas da Internet sem talento e só aparência, haha.",
+	"trinket.permitLab.name": "Licença de Filmagem Digitada",
+	"trinket.permitLab.description": "Desbloqueia os Laboratórios Orquídea.",
+	"trinket.permitLab.dialogue": "\uF012Ouvi falar que esse laboratório não segue as normas da OSHA...",
+	"trinket.permitBeach.name": "Licença de Filmagem Cheia de Areia",
+	"trinket.permitBeach.description": "Desbloqueia a Praia Páprica.",
+	"trinket.permitBeach.dialogue": "\uF008Você definitivamente deveria se juntar ao clube noturno~ \uF00CEu pessoalmente gosto da praia até.",
+	"trinket.permitStripclub.name": "Licença de Filmagem Fluorescente)",
+	"trinket.permitStripclub.description": "Desbloqueia Balões Neon.",
+	"trinket.permitStripclub.dialogue": "\uF00CO que é que você tá filmando aí afinal, sua fofura safadinha~",
+	"trinket.canisterWater.name": "Cartucho da Arma Encharcado",
+	"trinket.canisterWater.description": "Desbloqueia o enchimento de Água.",
+	"trinket.canisterWater.dialogue": "\uF00BEsses caras de alguma forma socaram toda essa água nessa pelotinha!",
+	"trinket.canisterSoda.name": "Cartucho da Arma de Aroma Adocicado",
+	"trinket.canisterSoda.description": "Desbloqueia o enchimento de Refrigerante.",
+	"trinket.canisterSoda.dialogue": "\uF003Refri de laranja... Mmmm...",
+	"trinket.canisterSlime.name": "Cartucho da Arma Pegajoso",
+	"trinket.canisterSlime.description": "Desbloqueia o enchimento de Slime.",
+	"trinket.canisterSlime.dialogue": "\uF00AAchei isso aqui em um laboratório... \uF010Numa cena de crime... \uF00ANão pergunte...",
+	"trinket.canisterBerry.name": "Cartucho da Arma Perigoso",
+	"trinket.canisterBerry.description": "Desbloqueia o enchimento de Mirtilo.",
+	"trinket.canisterBerry.dialogue": "\uF012Não tenho certeza se isso é seguro... O rótulo diz que foi bombardeada com radiação?",
+	"trinket.artifactStageMusic.name": "Jukebox Automática",
+	"trinket.artifactStageMusic.description": "Desbloqueia música específicas para palcos. (Acessável pelo Menu de Opções.)",
+	"trinket.artifactStageMusic.dialogue": "\uF007Possui uns mixes feitos por mim~ \uF008Muda a música de acordo com os seus arredores!",
+	"trinket.artifactRubbing.name": "Luva Robótica",
+	"trinket.artifactRubbing.description": "Desbloqueia Acariciar. (Acessável pelo Menu de Opções.)",
+	"trinket.artifactRubbing.dialogue": "\uF00CEla flutua no ar! Tipo uma espécie de... \uF003mão fantasma~",
+	"trinket.artifactPlayerCountSlider.name": "Batedor de Ponto",
+	"trinket.artifactPlayerCountSlider.description": "Desbloqueia o slider de contagem de jogadores.",
+	"trinket.artifactPlayerCountSlider.dialogue": "\uF00CPode parecer datado, mas é útil para jogos de festa!",
+	"trinket.artifactStageRules.name": "Bebidas Suspeitas",
+	"trinket.artifactStageRules.description": "Desbloqueia modificadores de jogo específicos do palco. (Acessável pelo Menu de Opções.)",
+	"trinket.artifactStageRules.dialogue": "\uF00EEu fiz isso com coisas aleatórias de lugares aleatórios~"
 }

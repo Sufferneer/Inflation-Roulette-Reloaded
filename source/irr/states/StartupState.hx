@@ -31,7 +31,7 @@ class StartupState extends SuffState {
 
 		WindowUtil.setTitle(Constants.COPYRIGHT);
 
-		var bgList = Gameplay.globalStageList.copy();
+		var bgList = Gameplay.unlockedStageList.copy();
 		bgList.remove('void');
 		bg = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/characterSelect/stages/blurred/${FlxG.random.getObject(bgList)}'));
 		bg.setGraphicSize(FlxG.width * 1.25);

@@ -55,7 +55,7 @@ class QuickConfigSubState extends SuffSubState {
 		fillerText.screenCenter(X);
 		add(fillerText);
 
-		var fillerList = Gameplay.globalFillerList.copy();
+		var fillerList = Gameplay.unlockedFillerList.copy();
 		fillerList.push('random');
 		maxFillerPage = Std.int(Math.max(0, (fillerList.length - 1) / itemPerPage));
 		for (num => fillerID in fillerList) {
@@ -96,7 +96,7 @@ class QuickConfigSubState extends SuffSubState {
 		stageText.screenCenter(X);
 		add(stageText);
 
-		var stageList = Gameplay.globalStageList.copy();
+		var stageList = Gameplay.unlockedStageList.copy();
 		stageList.push('random');
 		maxStagePage = Std.int(Math.max(0, (stageList.length - 1) / itemPerPage));
 		for (num => stageID in stageList) {
@@ -159,7 +159,7 @@ class QuickConfigSubState extends SuffSubState {
 		if (fillerData.id != 'random')
 			Gameplay.currentFiller = fillerData;
 		else
-			Gameplay.currentFiller = new Filler(FlxG.random.getObject(Gameplay.globalFillerList));
+			Gameplay.currentFiller = new Filler(FlxG.random.getObject(Gameplay.unlockedFillerList));
 		for (num => fillerCard in fillerCards.members)
 			fillerCard.alwaysHighlighted = num == index;
 	}
@@ -171,7 +171,7 @@ class QuickConfigSubState extends SuffSubState {
 		if (stageID != 'random')
 			Gameplay.currentStage = stageID;
 		else
-			Gameplay.currentStage = FlxG.random.getObject(Gameplay.globalStageList);
+			Gameplay.currentStage = FlxG.random.getObject(Gameplay.unlockedStageList);
 		for (num => stageCard in stageCards.members)
 			stageCard.alwaysHighlighted = num == index;
 	}

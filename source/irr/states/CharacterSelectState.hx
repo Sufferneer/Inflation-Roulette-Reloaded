@@ -100,12 +100,12 @@ class CharacterSelectState extends SuffState {
 
 		WindowUtil.setTitle(Language.getPhrase('characterSelect.windowDisplay'));
 
-		var characterList = Gameplay.globalCharacterList.copy();
+		var characterList = Gameplay.unlockedCharacterList.copy();
 		if (characterList.length >= 3) {
 			characterList.push('random');
 		}
 
-		var fillerList = Gameplay.globalFillerList.copy();
+		var fillerList = Gameplay.unlockedFillerList.copy();
 		if (fillerList.length >= 3) {
 			fillerList.push('random');
 		}
@@ -214,7 +214,7 @@ class CharacterSelectState extends SuffState {
 		marginRight.x = FlxG.width - marginRight.width;
 
 		add(stageSelectGroup);
-		stages = Gameplay.globalStageList.copy();
+		stages = Gameplay.unlockedStageList.copy();
 		stages.push('random');
 		// trace(stages);
 		for (num => i in stages) {
@@ -807,7 +807,7 @@ class CharacterSelectState extends SuffState {
 		if (fillerID != 'random')
 			Gameplay.currentFiller = new Filler(fillerID);
 		else
-			Gameplay.currentFiller = new Filler(FlxG.random.getObject(Gameplay.globalFillerList));
+			Gameplay.currentFiller = new Filler(FlxG.random.getObject(Gameplay.unlockedFillerList));
 		leftButton.disabled = true;
 		rightButton.disabled = true;
 		leftButton.visible = rightButton.visible = false;
@@ -936,7 +936,7 @@ class CharacterSelectState extends SuffState {
 			Gameplay.cpuLevel[num] = Std.int(FlxMath.bound(i, Gameplay.currentGamemode.cpuMinLevel, Gameplay.currentGamemode.cpuMaxLevel));
 		}
 		if (Gameplay.currentStage == 'random') {
-			Gameplay.currentStage = FlxG.random.getObject(Gameplay.globalStageList);
+			Gameplay.currentStage = FlxG.random.getObject(Gameplay.unlockedStageList);
 		}
 		save.data.characterSkillLevel = characterSkillLevel;
 		save.flush();

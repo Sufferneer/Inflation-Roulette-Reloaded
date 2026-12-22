@@ -111,8 +111,8 @@
 	"mainMenu.dongs.comment.10000": "Ok ya, ganaste, ten tu logro, que no vuelva a pasar...",
 	
 	"extrasMenu.title": "CONTENIDO EXTRA",
-	"extrasMenu.gallery": "Galería",
-	"extrasMenu.jukebox": "Música",
+	"trinketsMenu.extrasMenu.gallery": "Galería",
+	"trinketsMenu.extrasMenu.jukebox": "Música",
 	
 	"debugText.framerate": "FPS",
 	"debugText.gcMemory": "GC RAM",

@@ -9,6 +9,21 @@ class Trinkets {
 	public static var progress:Map<String, Bool> = [];
 
 	public static var coins(default, set):Int = 0;
+	public static var unlockedTrinketsMenu(default, set):Bool = false;
+
+	static function set_unlockedTrinketsMenu(value:Bool):Bool {
+		FlxG.save.data.unlockedTrinketsMenu = value;
+		FlxG.save.flush();
+		return unlockedTrinketsMenu = value;
+	}
+
+	public static var visitedTrinketsMenu(default, set):Bool = false;
+
+	static function set_visitedTrinketsMenu(value:Bool):Bool {
+		FlxG.save.data.visitedTrinketsMenu = value;
+		FlxG.save.flush();
+		return visitedTrinketsMenu = value;
+	}
 
 	public function new() {}
 
@@ -38,6 +53,7 @@ class Trinkets {
 		progress.set(id, true);
 		FlxG.save.data.trinkets = progress;
 		Achievements.advanceProgress('allTrinketPurchases', [id]);
+		Gameplay.validateTrinkets();
 		FlxG.save.flush();
 	}
 
@@ -45,9 +61,15 @@ class Trinkets {
 		IDs = [];
 		list = [];
 
-		if (FlxG.save.data == null || FlxG.save.data.coins == null)
+		if (FlxG.save.data?.coins == null)
 			FlxG.save.data.coins = 0;
 		coins = FlxG.save.data.coins;
+		if (FlxG.save.data?.unlockedTrinketsMenu == null)
+			FlxG.save.data.unlockedTrinketsMenu = false;
+		unlockedTrinketsMenu = FlxG.save.data.unlockedTrinketsMenu;
+		if (FlxG.save.data?.visitedTrinketsMenu == null)
+			FlxG.save.data.visitedTrinketsMenu = false;
+		visitedTrinketsMenu = FlxG.save.data.visitedTrinketsMenu;
 
 		initTrinket('contractSynda', {
 			price: 60,
