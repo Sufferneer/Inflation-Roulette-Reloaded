@@ -119,12 +119,12 @@ class GalleryMainMenuState extends SuffState {
 		var firstIndex = currentPage * envelopesPerPage;
 		var lastIndex = Std.int(Math.min(firstIndex + envelopesPerPage, envelopeList.length) - 1);
 		var miniListLength = lastIndex - firstIndex + 1;
-		envelopes.clear();
 		for (member in envelopes) {
 			var envelope = member;
 			FlxTween.cancelTweensOf(envelope);
 			envelope.destroy();
 		}
+		envelopes.clear();
 		envelopes.x = 0;
 		for (num in 0...miniListLength) {
 			var item = envelopeList[num + firstIndex];

@@ -755,9 +755,9 @@
 		"\uF003平時這架子是不對外開放的……不過呢，既然你看起來這麼有品味，那我就讓你看看吧～",
 		"\uF009咦？看你拿到第一批代幣了！這就是用來消費的貨幣了！",
 		"\uF00C想買什麼儘管選吧！……前提是你的代幣夠哦～",
-		"\uF000\uF013\uF002至於右手邊，是我店裡的「額外區域」，裡面收錄了我收藏下來的圖片。",
+		"\uF000\uF013\uF002\uF006至於右手邊，是我店裡的「額外區域」，裡面收錄了我收藏下來的圖片。",
 		"\uF007你還可以欣賞我親自創作的音樂！我可是花了很多心血才完成的……",
-		"\uF000\uF008好啦，去逛逛吧！看看這裡的東西、讀讀資料、聽聽我的音樂；如果你打算花點錢，就去買些小玩意吧！我會在這裡等你哦～"
+		"\uF000\uF008好啦，去逛逛吧！看看這裡的東西、讀讀資料、聽聽我的音樂；如果你打算花點錢，就去買些小玩意吧！"
 	],
 	"trinketsMenu.dialogue.open": [
 		"\uF004歡迎光臨！",
@@ -804,11 +804,12 @@
 		"\uF00A如果你上次沒聽清楚…",
 		"\uF00A讓我再說一次…"
 	],
-	"trinketsMenu.talk.whoAreYou": "你是誰？",
-	"trinketsMenu.talk.whereAreWe": "我們在哪裡？",
-	"trinketsMenu.talk.offers": "你提供什麼？",
-	"trinketsMenu.talk.favoriteItem": "最喜歡的物品？",
-	"trinketsMenu.talk.maxPressure": "可承受多少個泵？",
+	"trinketsMenu.talk.question.format": "＊%1",
+	"trinketsMenu.talk.question.whoAreYou": "你是誰？",
+	"trinketsMenu.talk.question.whereAreWe": "我們在哪裡？",
+	"trinketsMenu.talk.question.offers": "你提供什麼？",
+	"trinketsMenu.talk.question.favoriteItem": "最喜歡的物品？",
+	"trinketsMenu.talk.question.maxPressure": "可承受多少個泵？",
 	"trinketsMenu.dialogue.talk.whoAreYou": [
 		"\uF003我是店主呀，傻瓜～",
 		"\uF007我是你的供應商、朋友、商業夥伴……隨你怎麼稱呼都行！",

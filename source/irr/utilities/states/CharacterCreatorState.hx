@@ -389,6 +389,8 @@ class CharacterCreatorState extends UtilitiesBaseMenuState {
 	public function generateExplorer() {
 		var num = 0;
 		final iconsPerRow = Std.int(explorerBG.width / ExplorerFile.size);
+		for (file in explorerFiles)
+			file.destroy();
 		explorerFiles.clear();
 		var leFiles = currentFiles.copy();
 		if (explorerCurPath != 'root/') {

@@ -14,6 +14,8 @@ class ExplorerPathText extends FlxSpriteGroup {
 	}
 
 	public function setPath(lePath:String) {
+		for (what in this.members)
+			what.destroy();
 		this.clear();
 		var leX:Float = 0;
 		fullPath = lePath.split('/');

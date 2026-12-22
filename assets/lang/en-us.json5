@@ -867,22 +867,25 @@
 	// \uF001: Open Shop Menu.
 	// \uF002: Open Extras Menu.
 
-	// \uF003: Neutral pose. /TwT_
-	// \uF004: Waving. ^w^/
-	// \uF005: Pointing to left. _ow-
-	// \uF006: Pointing to right. o3o_
-	// \uF007: Eyes closed, hand placed on own chest with pride. uWu\
-	// \uF008: Arms up, tilted to right in a cheerful manner. /^W^/
-	// \uF009: Pointing to player and winking. >Wo -[]
-	// \uF00A: Annoyed pose. T.T
-	// \uF00B: Surprised emotion. O.O
-	// \uF00C: Wink. >Wo
-	// \uF00D: Blushing, index finger pointing together. .//. ><
-	// \uF00E: Annoying face, laughing with hand over mouth. XDc
-	// \uF00F: Look left, blushing. .(//.)
-	// \uF010: Look right, blushing. (.//).
-	// \uF011: Reading a piece of paper.
-	// \uF012: Questioning. T.o
+	// \uF003: default: Neutral pose. /TwT_
+	// \uF004: wave: Waving. ^w^/
+	// \uF005: pointLeft: Pointing to left. _ow-
+	// \uF006: pointRight: Pointing to right. o3o_
+	// \uF007: proud: Eyes closed, hand placed on own chest with pride. uWu\
+	// \uF008: cheer: Arms up, tilted to right in a cheerful manner. /^W^/
+	// \uF009: pointFront: Pointing to player and winking. >Wo -[]
+	// \uF00A: annoyed: Annoyed expression. T.T
+	// \uF00B: surprised: Surprised expression. O.O
+	// \uF00C: wink: Wink. >Wo
+	// \uF00D: shy: Blushing, index finger pointing together. .//. ><
+	// \uF00E: laugh: Annoying face, laughing with hand over mouth. XDc
+	// \uF00F: shyLookLeft: Look left, blushing. .(//.)
+	// \uF010: shyLookRight: Look right, blushing. (.//).
+	// \uF011: read: Reading a piece of paper.
+	// \uF012: question: Questioning. T.o
+	// \uF014: tease: Suggestive, teasing. TwO
+	// \uF015: blush: Eyes covered, hands covering chest. /=//w//=\
+	// \uF016: flustered: Surprised blushing. O//M//O
 
 	// \uF013: Pause for 0.625 seconds.
 	"trinketsMenu.dialogue.firstOpen": [
@@ -893,9 +896,9 @@
 		"\uF003Now normally, this shelf is not for public viewing, buuttt... I'll let you in since you look like someone fancy~",
 		"\uF009I see you got your first batch of tokens! That's what you're going to spend!",
 		"\uF00CSo feel free to get anything!... as long as you got enough~",
-		"\uF000\uF013\uF002And on your right, that's what I call the \"extra section\" of the shop, where I keep my pictures.",
+		"\uF000\uF013\uF002\uF006And on your right, that's what I call the \"extra section\" of the shop, where I keep my pictures.",
 		"\uF007You can also listen to the music I composed myself! I worked really hard on those~",
-		"\uF000\uF008Alright, now go! Check this place out, read stuff, listen to my music, and if you're ready to spend some cash, go buy my trinkets! \uF003I'll be waiting~"
+		"\uF000\uF008Alright, now go! Check this place out, read stuff, listen to my music, and if you're ready to spend some cash, go buy my trinkets!"
 	],
 	"trinketsMenu.dialogue.open": [
 		"\uF00CWelcome!",
@@ -942,11 +945,21 @@
 		"\uF00AIf you haven't heard me the last time...",
 		"\uF00ALet me say that again..."
 	],
-	"trinketsMenu.talk.whoAreYou": "Who are you?",
-	"trinketsMenu.talk.whereAreWe": "Where are we?",
-	"trinketsMenu.talk.offers": "What do you offer?",
-	"trinketsMenu.talk.favoriteItem": "Favorite item?",
-	"trinketsMenu.talk.maxPressure": "What's your max. pressure?",
+	"trinketsMenu.talk.question.format": "* %1",
+	"trinketsMenu.talk.question.whoAreYou": "Who are you?",
+	"trinketsMenu.talk.question.whereAreWe": "Where are we?",
+	"trinketsMenu.talk.question.offers": "What do you offer?",
+	"trinketsMenu.talk.question.favoriteItem": "Your favorite item?",
+	"trinketsMenu.talk.question.maxPressure": "Your max. pressure?",
+	"trinketsMenu.talk.question.howOld": "How old is this place?",
+	"trinketsMenu.talk.question.whoAmI": "Who am I?",
+	"trinketsMenu.talk.question.whatYouBuying": "Whatcha' buyin'?",
+	"trinketsMenu.talk.question.tipsAndTricks": "Any tips and tricks?",
+	"trinketsMenu.talk.question.ajuniga": "Who is Ajuñiga?",
+	"trinketsMenu.talk.question.berryJuice": "Irradiated berry juice?",
+	"trinketsMenu.talk.question.inflateYourself": "Do you inflate yourself?",
+	"trinketsMenu.talk.question.source": "Where did you get these?",
+	"trinketsMenu.talk.question.discounts": "Any discounts?",
 	"trinketsMenu.dialogue.talk.whoAreYou": [
 		"\uF003I'm the shopkeep, silly~",
 		"\uF007I'm your supplier, your friend, your business partner, anything you can think of!",
@@ -990,7 +1003,7 @@
 	"shopMenu.purchase": "Purchase!",
 	"trinket.contractSynda.name": "Hastily Signed Cast Contract",
 	"trinket.contractSynda.description": "Unlocks Synthia \"Synda\" D'Arcy.",
-	"trinket.contractSynda.dialogue": "\uF011Girl says she wants money for surgery. \uF00DWell, she looks attractive enough~",
+	"trinket.contractSynda.dialogue": "\uF011Girl says she wants money for surgery. \uF00CWell, she looks attractive enough~",
 	"trinket.contractJacob.name": "Forged Cast Contract",
 	"trinket.contractJacob.description": "Unlocks Jacob Goatington.",
 	"trinket.contractJacob.dialogue": "\uF011That signature looks forged. \uF012Are you sure he wanna join this?",
@@ -1011,7 +1024,7 @@
 	"trinket.permitBeach.dialogue": "\uF008You should definitely join the night club~ \uF00CI personally like the beach tho.",
 	"trinket.permitStripclub.name": "Fluorescent Filming Permit",
 	"trinket.permitStripclub.description": "Unlocks Neon Balloons.",
-	"trinket.permitStripclub.dialogue": "\uF00CWhat are you even filming in there, you naughty cutie~",
+	"trinket.permitStripclub.dialogue": "\uF014What are you even filming in there, you naughty cutie~",
 	"trinket.canisterWater.name": "Wet Gun Canister",
 	"trinket.canisterWater.description": "Unlocks the Water filler.",
 	"trinket.canisterWater.dialogue": "\uF00BThese guys somehow put all that water into this small pellet!",

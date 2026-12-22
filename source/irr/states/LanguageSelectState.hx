@@ -282,6 +282,8 @@ class LanguageSelectState extends SuffState {
 	var radius:Float = 200;
 
 	function regenerateContributorsList(id:String, contributors:Array<String>) {
+		for (text in contributorText)
+			text.destroy();
 		contributorText.clear();
 		if (id == Language.defaultLanguage)
 			return;

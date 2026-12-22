@@ -106,6 +106,8 @@ class AchievementProgressBar extends FlxSpriteGroup {
 				progressTextWhite.width, progressTextWhite.height);
 		});
 
+		for (progress in progressList)
+			progress.destroy();
 		progressList.clear();
 		if (data.type != LIST || data.items.length > 9)
 			return;

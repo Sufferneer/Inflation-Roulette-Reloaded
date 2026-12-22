@@ -58,6 +58,8 @@ class ControlsOptionsSubState extends SuffSubState {
 
 	function generateOptions() {
 		controlsY = 32;
+		for (control in controlsGroup)
+			control.destroy();
 		controlsGroup.clear();
 		keyBindButtons = [
 			new Map<String, SuffButton>(),

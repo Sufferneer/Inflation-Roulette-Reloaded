@@ -1550,6 +1550,8 @@ class PlayState extends SuffState {
 	}
 
 	function reloadRevealUI() {
+		for (sprite in uiRevealGroup)
+			sprite.destroy();
 		uiRevealGroup.clear();
 		uiRevealGroup.visible = revealCylinderContents && !getPlayer(currentTurnIndex).cpuControlled;
 		if (!revealCylinderContents) return;

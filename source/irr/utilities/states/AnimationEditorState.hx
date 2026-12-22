@@ -355,8 +355,11 @@ class AnimationEditorState extends UtilitiesBaseMenuState {
 	}
 
 	static function renderFrameGroup() {
-		if (frameGroup != null)
+		if (frameGroup != null) {
+			for (frame in frameGroup)
+				frame.destroy();
 			frameGroup.clear();
+		}
 		for (i in 0...frames.length) {
 			var frame:FlxSprite = new FlxSprite();
 			if (frames[i] != null) {
