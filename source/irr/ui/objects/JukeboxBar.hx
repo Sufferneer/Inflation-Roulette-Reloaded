@@ -37,9 +37,9 @@ class JukeboxBar extends FlxSpriteGroup {
 		back.antialiasing = !Preferences.data.enableForcedAliasing;
 		add(back);
 
-		text = new JukeboxBarText(40, 36, music.name);
+		text = new JukeboxBarText(40, 30, music.name);
 		var hue = FlxColor.fromString(album.color).hue;
-		text.color = FlxColor.fromHSB(hue, 0.5, 1);
+		text.glowColor = FlxColor.fromHSB(hue, 0.5, 1);
 		updateClipRect();
 		add(text);
 

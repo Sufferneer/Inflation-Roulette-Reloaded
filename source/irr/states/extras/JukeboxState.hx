@@ -21,6 +21,7 @@ import flixel.math.FlxMath;
 import irr.backend.WindowUtil;
 import irr.backend.Language;
 import irr.backend.Controls;
+import irr.backend.Preferences;
 
 class JukeboxState extends SuffState {
 	var allowInput:Bool = false;
@@ -154,25 +155,28 @@ class JukeboxState extends SuffState {
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
-		bgShadowTick += elapsed;
-		if (bgShadowTick >= bgShadowSpawnTick) {
-			bgShadowTick = 0;
-			var bgShadow = new FlxSprite(bg.x, bg.y).loadGraphic(Paths.getImage('ui/menus/extras/jukebox/bg'));
-			bgShadow.screenCenter();
-			bgShadow.scale.x = bg.scale.x;
-			bgShadow.scale.y = bg.scale.y;
-			bgShadow.color = bg.color;
-			bgShadow.alpha = 0;
-			members.insert(members.indexOf(bg) + 1, bgShadow);
-			FlxTween.tween(bgShadow, {'scale.x': bgShadow.scale.x * 1.5, 'scale.y': bgShadow.scale.y * 1.5, alpha: 0.25}, 2, {
-				onComplete: function(_) {
-					FlxTween.tween(bgShadow, {'scale.x': bgShadow.scale.x * 1.5, 'scale.y': bgShadow.scale.y * 1.5, alpha: 0}, 2, {
-						onComplete: function(_) {
-							bgShadow.destroy();
-						}
-					});
-				}
-			});
+		if (!Preferences.data.decreaseDetail) {
+			bgShadowTick += elapsed;
+			if (bgShadowTick >= bgShadowSpawnTick) {
+				bgShadowTick = 0;
+				var bgShadow = new FlxSprite(bg.x, bg.y).loadGraphic(Paths.getImage('ui/menus/extras/jukebox/bg'));
+				bgShadow.screenCenter();
+				bgShadow.scale.x = bg.scale.x;
+				bgShadow.scale.y = bg.scale.y;
+				bgShadow.color = bg.color;
+				bgShadow.alpha = 0;
+				members.insert(members.indexOf(bg) + 1, bgShadow);
+				FlxTween.tween(bgShadow, {'scale.x': bgShadow.scale.x * 1.5, 'scale.y': bgShadow.scale.y * 1.5, alpha: 0.25}, 2, {
+					onComplete: function(_) {
+						FlxTween.tween(bgShadow, {'scale.x': bgShadow.scale.x * 1.5, 'scale.y': bgShadow.scale.y * 1.5, alpha: 0}, 2, {
+							onComplete: function(_) {
+								FlxG.state.remove(bgShadow, true);
+								bgShadow.destroy();
+							}
+						});
+					}
+				});
+			}
 		}
 
 		var leScale = Math.pow(Math.sin(this.elapsedTime * 0.25), 2);

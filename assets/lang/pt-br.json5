@@ -982,7 +982,7 @@
 		"\uF004Mas se precisar de qualquer ajuda que não seja isso, é só prender o grito~"
 	],
 	"trinketsMenu.dialogue.talk.favoriteItem": [
-		"\uF007Meu item favorito aqui definitivamente é a *Jukebox Dinâmica*.",
+		"\uF007Meu item favorito aqui definitivamente é a *Jukebox Automática*.",
 		"Por que eu não fiz fiz cada engrenagem e fiação do zero, mas também porque eu compus a música!",
 		"Definitivamente minha obra-prima. Até eu odeio vê-la partir às vezes...",
 		"\uF003Mas tá tudo bem se você pegar. \uF00EEu tenho muito mais dessas em casa."
@@ -1000,7 +1000,7 @@
 	"shopMenu.purchase": "Comprar!",
 	"trinket.contractSynda.name": "Contrato de Elenco Assinado Com Pressa",
 	"trinket.contractSynda.description": "Desbloqueia Synthia \"Synda\" D'Arcy.",
-	"trinket.contractSynda.dialogue": "\uF011A garota diz que quer o dinheiro pra uma cirurgia. \uF00DBom, ela parece atraente o bastante~",
+	"trinket.contractSynda.dialogue": "\uF011A garota diz que quer o dinheiro pra uma cirurgia. \uF00CBom, ela parece atraente o bastante~",
 	"trinket.contractJacob.name": "Contrato de Elenco Forjado",
 	"trinket.contractJacob.description": "Desbloqueia Jacob Goatington.",
 	"trinket.contractJacob.dialogue": "\uF011Essa assinatura parece forjada. \uF012Tem certeza que ele quer fazer parte disso?",
@@ -1021,7 +1021,7 @@
 	"trinket.permitBeach.dialogue": "\uF008Você definitivamente deveria se juntar ao clube noturno~ \uF00CEu pessoalmente gosto da praia até.",
 	"trinket.permitStripclub.name": "Licença de Filmagem Fluorescente)",
 	"trinket.permitStripclub.description": "Desbloqueia Balões Neon.",
-	"trinket.permitStripclub.dialogue": "\uF00CO que é que você tá filmando aí afinal, sua fofura safadinha~",
+	"trinket.permitStripclub.dialogue": "\uF00BO que é que você tá filmando aí afinal, sua fofura safadinha~",
 	"trinket.canisterWater.name": "Cartucho da Arma Encharcado",
 	"trinket.canisterWater.description": "Desbloqueia o enchimento de Água.",
 	"trinket.canisterWater.dialogue": "\uF00BEsses caras de alguma forma socaram toda essa água nessa pelotinha!",

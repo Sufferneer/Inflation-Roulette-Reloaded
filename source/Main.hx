@@ -102,6 +102,9 @@ class Main extends Sprite {
 
 		FlxG.fixedTimestep = false;
 		FlxG.game.focusLostFramerate = 10;
+		FlxG.sound.volumeUpKeys = [];
+		FlxG.sound.volumeDownKeys = [];
+		FlxG.sound.muteKeys = [];
 		FlxG.keys.preventDefaultKeys = [FlxKey.TAB];
 
 		#if html5

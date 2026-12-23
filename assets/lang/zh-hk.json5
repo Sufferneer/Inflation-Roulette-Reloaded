@@ -486,6 +486,10 @@
 	"achievement.sixPlayers.description": "這就是年輕人所謂的「六六六」嗎？不如直接叫他們圍團打飛機算了。",
 	"achievement.allFillerWins.name": "均衡飲食",
 	"achievement.allFillerWins.description": "體驗每一種酷刑，每次都能守著自己的身體。",
+	"achievement.allTrinketPurchases.name": "收藏家",
+	"achievement.allTrinketPurchases.description": "做得好。現在，你的任務就是好好保管這些來之不易的小玩意。",
+	"achievement.earn2000Coins.name": "斂財高手",
+	"achievement.earn2000Coins.description": "簡單明了。就算你賺到了這麼多錢，在現實生活中，你依然是個可憐的失敗者。",
 
 	"achievementsMenu.windowDisplay": "成就",
 	"achievementsMenu.title": "你的成就",
@@ -739,11 +743,11 @@
 	"hyperlink.prompt": "確定在瀏覽器中開啟此連結嗎？\n\n%1",
 	"dialogue.silentCharacters": [
 		" ", ",", ".", ";", ":", "!", "?", "~", "(", ")", "-",
-		"，", "。", "；", "：", "！", "？", "～", "（", "）", "—"
+		"，", "。", "；", "：", "！", "？", "～", "…", "（", "）", "—"
 	],
 	"dialogue.pausedCharacters": [
 		",", ".", ";", ":", "!", "?", "~",
-		"，", "。", "；", "：", "！", "？", "～"
+		"，", "。", "；", "：", "！", "？", "～", "…"
 	],
 
 	"trinketsMenu.windowDisplay": "奇珍異寶藏寶庫",
@@ -811,6 +815,15 @@
 	"trinketsMenu.talk.question.offers": "你提供什麼？",
 	"trinketsMenu.talk.question.favoriteItem": "最喜歡的物品？",
 	"trinketsMenu.talk.question.maxPressure": "可承受多少個泵？",
+	"trinketsMenu.talk.question.shopAge": "這家店開多久了？",
+	"trinketsMenu.talk.question.knowWhoIAm": "知道我是誰嗎？",
+	"trinketsMenu.talk.question.whatYouBuying": "你要買什麼？",
+	"trinketsMenu.talk.question.tipsAndTricks": "有什麼秘訣嗎？",
+	"trinketsMenu.talk.question.whoIsAjuniga": "Ajuñiga 是誰？",
+	"trinketsMenu.talk.question.berryJuice": "受到輻射的藍莓汁？",
+	"trinketsMenu.talk.question.inflateYourself": "你試過新自膨腹嗎？",
+	"trinketsMenu.talk.question.source": "這些從哪裡弄來的？",
+	"trinketsMenu.talk.question.discounts": "可以打折扣嗎？",
 	"trinketsMenu.dialogue.talk.whoAreYou": [
 		"\uF003我是店主呀，傻瓜～",
 		"\uF007我是你的供應商、朋友、商業夥伴……隨你怎麼稱呼都行！",
@@ -848,7 +861,68 @@
 		"\uF010……",
 		"\uF00D三。"
 	],
+	"trinketsMenu.dialogue.talk.shopAge": [
+		"\uF00A你很清楚絕對不能問女人的年紀—",
+		"\uF00B喔，你是說這家店開了多久啊……\uF003那既然這樣……",
+		"\uF00E我才剛把這裡整理好，所以……嗯……\uF003%1天吧。",
+		"隨著時間推移，一切只會變得越來越好……或者越來越糟，\uF00E誰知道呢？"
+	],
+	"trinketsMenu.dialogue.talk.knowWhoIAm": [
+		"\uF012……是嗎？"
+	],
+	"trinketsMenu.dialogue.talk.whatYouBuying": [
+		"\uF00A什麼？不？",
+		"\uF012我不向顧客買東西，我賣東西。",
+		"\uF003如果你想賣東西，就開一家店，就像我一樣！",
+		"\uF00E或者……你可以像……他們一樣出賣你的身體～"
+	],
+	"trinketsMenu.dialogue.talk.tipsAndTricks": [
+		"\uF003我其實不太擅長給你各種技巧和竅門。",
+		"\uF00C但我可以給你一些人生建議，聽我說：",
+		"\uF007當你99%確定自己注定要失敗時，最好的辦法就是轟轟烈烈地去做～",
+		"\uF008說不定還會對你有利呢！"
+	],
+	"trinketsMenu.dialogue.talk.whoIsAjuniga": [
+		"\uF00B傢伙，你真的不知道嗎？",
+		"\uF012大家都知道Ajuñiga啊，除非你不是這裡出生的人。",
+		"\uF003既然你想聽聽神學課，那我就說給你聽吧：",
+		"\uF011話說Ajuñiga負責看管一座非常高大的塔，人們原本在裡面和平共處。",
+		"後來有兩個小屁孩破壞了祂的一幅畫像，結果整座塔就這麼崩塌了。",
+		"情況變得非常糟糕，大家甚至開始無法理解彼此了。",
+		"大家四散到世界各地，據說直到今天，Ajuñiga都還在努力試著讓我們重新團聚……",
+		"\uF012這大家都知道吧？這可是常識。",
+		"\uF003除非……你其實曾經*親眼見過祂。*"
+	],
+	"trinketsMenu.dialogue.talk.berryJuice": [
+		"我跟你說，那東西可真夠可怕的。",
+		"\uF00B只要一滴，就能讓你的皮膚染色一整週，不管你怎麼搓都洗不掉。",
+		"\uF00A我曾經誤以為是汽水喝過。",
+		"結果肚子縫了好幾針……",
+		"\uF00F所以……小心點，好嗎？"
+	],
+	"trinketsMenu.dialogue.talk.inflateYourself": [
+		"\uF00E如果你是指那種專門用來搞這類事情的裝置，我有幾個。",
+		"\uF003我發明了一種東西，可以裝在淋浴熱水器上。",
+		"它能增加水壓，這樣你就能同時讓軟管和花灑頭都有水可用了。",
+		"\uF014所以當我一邊洗著溫水澡一邊玩的時候，肚子就能保持濕潤又舒服～",
+		"\uF015如果接著再用腳踏車打氣筒充氣，我甚至能感覺到肚子隨著每一次打氣而咕嚕咕嚕地鼓起來呢～",
+		"有時候如果用氦氣來充，氣體會一路竄到喉嚨，害我一直打嗝停不下來～",
+		"……",
+		"\uF016糟糕我是不是說太多了當作沒聽到——"
+	],
+	"trinketsMenu.dialogue.talk.source": [
+		"\uF007這些小玩意都是我的發明！\uF003嗯，一部分是。",
+		"其他的都是我打零工的時候偶然發現的。",
+		"我得到許可了嗎？\uF00C那是商業機密哦～",
+		"\uF00E從別的地方找來的東西總是更好～"
+	],
+	"trinketsMenu.dialogue.talk.discounts": [
+		"\uF00E呵呵呵～當然～",
+		"\uF00A不能。"
+	],
 
+	"trinketsMenu.shopMenu.label": "商店",
+	"trinketsMenu.extrasMenu.label": "額外",
 	"trinketsMenu.shopMenu.title": "選購飾品！",
 	"trinketsMenu.shopMenu.description": "選擇一件物品以查看其價格。",
 	"trinketsMenu.shopMenu.purchase": "購買！",
@@ -887,7 +961,7 @@
 	"trinket.canisterSlime.dialogue": "\uF00A這是我在實驗室裡找到的……\uF010來自犯罪現場……\uF00A別問了……",
 	"trinket.canisterBerry.name": "生化危害的氣槍用罐",
 	"trinket.canisterBerry.description": "解鎖藍莓（填充物）。",
-	"trinket.canisterBerry.dialogue": "\uF012我不確定這東西安不安全……標籤上寫著它經過強烈輻射照射？",
+	"trinket.canisterBerry.dialogue": "\uF012這完全不安全。連標籤上都寫著它經過強烈輻射照射。",
 	"trinket.artifactStageMusic.name": "自動點唱機",
 	"trinket.artifactStageMusic.description": "解鎖背景專屬音樂。（可透過選項選單存取。）",
 	"trinket.artifactStageMusic.dialogue": "\uF007裡面收錄了我親手製作的混音作品哦～\uF008它會根據你身處的環境，自動變換音樂！",

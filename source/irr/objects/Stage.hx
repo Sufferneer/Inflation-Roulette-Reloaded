@@ -35,7 +35,10 @@ class Stage extends FlxBasic {
 			trace('Specialized music path for stage ($musicPath) does not exist. Using default game music path');
 			data.music = 'stages/default';
 		}
-		Gameplay.currentStageRules = new StageRules(data.rules);
+		if (Preferences.data.enableStageRules)
+			Gameplay.currentStageRules = new StageRules(data.rules);
+		else
+			Gameplay.currentStageRules = new StageRules(null);
 		super();
 	}
 

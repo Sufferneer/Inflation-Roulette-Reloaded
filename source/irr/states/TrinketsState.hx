@@ -827,8 +827,12 @@ class TalkMenu extends FlxSpriteGroup {
 			button.hoverSound = buttonHoverSound;
 			button.clickSound = buttonClickSound;
 			button.onClick = function() {
+				var queue:Array<String> = Language.getPhraseArray('trinketsMenu.dialogue.talk.' + question).copy();
+				if (queue.length >= 4 && Trinkets.shopkeeperAskedQuestions.contains(question))
+					queue.unshift(Language.getPhraseFromRandom('trinketsMenu.dialogue.talkRepeated'));
+				Trinkets.shopkeeperAskedQuestions.push(question);
 				TrinketsState.instance.allowInput = false;
-				TrinketsState.instance.dialogueBox.setQueue(Language.getPhraseArray('trinketsMenu.dialogue.talk.' + question));
+				TrinketsState.instance.dialogueBox.setQueue(queue);
 			}
 			questionButtons.add(button);
 		}

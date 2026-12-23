@@ -650,7 +650,10 @@ class PlayState extends SuffState {
 		toggleLetterbox(false);
 		cameraFocusButton.visible = true;
 		canUseSkillKeybinds = true;
-		SuffState.playMusic(stage.data.music, 1, true);
+		if (Preferences.data.playStageMusic)
+			SuffState.playMusic(stage.data.music, 1, true);
+		else
+			SuffState.playMusic('stages/default', 1, true);
 
 		doTween('camHUD', FlxTween.tween(camHUD, {alpha: 1}, 0.5));
 

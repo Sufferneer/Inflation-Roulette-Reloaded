@@ -157,7 +157,8 @@ class DialogueBox extends FlxSpriteGroup {
 			}
 		}
 		if (FlxG.mouse.overlaps(bg, this.camera) && currentDialogue.length > 0) {
-			CursorHandler.setCursorStyle('press');
+			if (canClick)
+				CursorHandler.setCursorStyle('press');
 			if (FlxG.mouse.justPressed) {
 				if (currentLetterIndex < (currentDialogue.length - 1))
 					finishDialogue(true);

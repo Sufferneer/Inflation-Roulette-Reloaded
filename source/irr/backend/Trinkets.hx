@@ -25,6 +25,14 @@ class Trinkets {
 		return visitedTrinketsMenu = value;
 	}
 
+	public static var shopkeeperAskedQuestions(default, set):Array<String> = [];
+
+	static function set_shopkeeperAskedQuestions(value:Array<String>):Array<String> {
+		FlxG.save.data.shopkeeperAskedQuestions = value;
+		FlxG.save.flush();
+		return shopkeeperAskedQuestions = value;
+	}
+
 	public function new() {}
 
 	static function initTrinket(id:String, data:TrinketData) {
@@ -70,6 +78,9 @@ class Trinkets {
 		if (FlxG.save.data?.visitedTrinketsMenu == null)
 			FlxG.save.data.visitedTrinketsMenu = false;
 		visitedTrinketsMenu = FlxG.save.data.visitedTrinketsMenu;
+		if (FlxG.save.data?.shopkeeperAskedQuestions == null)
+			FlxG.save.data.shopkeeperAskedQuestions = [];
+		shopkeeperAskedQuestions = FlxG.save.data.shopkeeperAskedQuestions;
 
 		initTrinket('contractSynda', {
 			price: 60,

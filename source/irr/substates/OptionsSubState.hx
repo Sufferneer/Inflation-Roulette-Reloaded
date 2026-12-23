@@ -384,6 +384,7 @@ class OptionsSubState extends SuffSubState {
 						var backupCoins:Int = Trinkets.coins;
 						var backupUnlockedTrinketsMenu:Bool = Trinkets.unlockedTrinketsMenu;
 						var backupVisitedTrinketsMenu:Bool = Trinkets.visitedTrinketsMenu;
+						var backupShopkeeperAskedQuestions:Array<String> = Trinkets.shopkeeperAskedQuestions.copy();
 						try {
 							var rawJson = File.getContent(fileDialog.path);
 							var saveData:DynamicAccess<Dynamic> = Json.parse(rawJson);
@@ -403,12 +404,15 @@ class OptionsSubState extends SuffSubState {
 							Trinkets.unlockedTrinketsMenu = unlockedTrinketsMenuData ?? false;
 							var visitedTrinketsMenuData:Bool = saveData.get('visitedTrinketsMenu');
 							Trinkets.visitedTrinketsMenu = visitedTrinketsMenuData ?? false;
+							var shopkeeperAskedQuestionsData:Array<String> = saveData.get('shopkeeperAskedQuestions');
+							Trinkets.shopkeeperAskedQuestions = shopkeeperAskedQuestionsData;
 
 							FlxG.save.data.achievements = Achievements.progress;
 							FlxG.save.data.trinkets = Trinkets.progress;
 							FlxG.save.data.coins = Trinkets.coins;
 							FlxG.save.data.unlockedTrinketsMenu = Trinkets.unlockedTrinketsMenu;
 							FlxG.save.data.visitedTrinketsMenu = Trinkets.visitedTrinketsMenu;
+							FlxG.save.data.shopkeeperAskedQuestions = Trinkets.shopkeeperAskedQuestions;
 							FlxG.save.flush();
 						} catch(e:Dynamic) {
 							Achievements.progress = backupAchievements;
@@ -416,6 +420,7 @@ class OptionsSubState extends SuffSubState {
 							Trinkets.coins = backupCoins;
 							Trinkets.unlockedTrinketsMenu = backupUnlockedTrinketsMenu;
 							Trinkets.visitedTrinketsMenu = backupVisitedTrinketsMenu;
+							Trinkets.shopkeeperAskedQuestions = backupShopkeeperAskedQuestions;
 							openSubState(new ErrorPrompt('Error importing save JSON:\n\n' + e + '\n\nAll overrides mid-way are reversed.'));
 						}
 					}));
