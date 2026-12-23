@@ -37,7 +37,7 @@ import irr.backend.Utilities;
 import irr.backend.Constants;
 import flixel.util.FlxSave;
 import flixel.math.FlxMath;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
 import irr.backend.Controls;
@@ -374,8 +374,8 @@ class CharacterSelectState extends SuffState {
 		rightButton.visible = lastPage > 0;
 
 		var exitButton = new SuffIconButton(20, 20, 'buttons/exit', null, 2);
-		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeArea.X;
-		exitButton.y = FlxG.height - exitButton.height - 20 - ScreenSafeArea.Y;
+		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeZone.X;
+		exitButton.y = FlxG.height - exitButton.height - 20 - ScreenSafeZone.Y;
 		exitButton.scrollFactor.set();
 		exitButton.onClick = function() {
 			exitFunction();

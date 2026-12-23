@@ -10,7 +10,7 @@ import flixel.tweens.FlxTween;
 import flixel.FlxG;
 import flixel.text.FlxText;
 import flixel.tweens.FlxEase;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import irr.backend.Controls;
 import flixel.util.FlxColor;
 
@@ -57,8 +57,8 @@ class SocialsSubState extends SuffSubState {
 		});
 		add(headingText);
 
-		exitButton = new SuffIconButton(20, 20 + ScreenSafeArea.Y, 'buttons/exit', null, 2);
-		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeArea.X;
+		exitButton = new SuffIconButton(20, 20 + ScreenSafeZone.Y, 'buttons/exit', null, 2);
+		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeZone.X;
 		exitButton.onClick = function() {
 			exitMenu();
 		};

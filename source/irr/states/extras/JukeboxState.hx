@@ -15,7 +15,7 @@ import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
 import irr.backend.Utilities;
 import flixel.util.FlxColor;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import flixel.text.FlxText;
 import flixel.math.FlxMath;
 import irr.backend.WindowUtil;
@@ -95,8 +95,8 @@ class JukeboxState extends SuffState {
 		};
 		add(rightButton);
 
-		exitButton = new SuffIconButton(20, 20 + ScreenSafeArea.Y, 'buttons/exit', null, 2);
-		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeArea.X;
+		exitButton = new SuffIconButton(20, 20 + ScreenSafeZone.Y, 'buttons/exit', null, 2);
+		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeZone.X;
 		exitButton.onClick = function() {
 			exitMenu();
 		};

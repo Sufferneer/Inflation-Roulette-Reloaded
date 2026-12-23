@@ -12,6 +12,7 @@ import irr.backend.Preferences;
 import flixel.util.FlxColor;
 import flixel.FlxG;
 import flixel.math.FlxMath;
+import irr.backend.ScreenSafeZone;
 
 class Tooltip extends FlxSpriteGroup {
 	public static var instance:Null<Tooltip> = null;
@@ -108,8 +109,8 @@ class Tooltip extends FlxSpriteGroup {
 		}
 		instance.y = FlxMath.bound(instance.y, 0, FlxG.height - instance.bg.height);
 		#else
-		instance.x = (leMousePos.x > FlxG.width / 2) ? 20 + ScreenSafeArea.X : FlxG.width - instance.bg.width - 20 - ScreenSafeArea.X;
-		instance.y = (leMousePos.y > FlxG.height / 2) ? (Preferences.data.showDebugText ? 20 + Main.debugText.height + ScreenSafeArea.Y : 20 + ScreenSafeArea.Y) : FlxG.height - instance.bg.height - 20 - ScreenSafeArea.Y;
+		instance.x = (leMousePos.x > FlxG.width / 2) ? 20 + ScreenSafeZone.X : FlxG.width - instance.bg.width - 20 - ScreenSafeZone.X;
+		instance.y = (leMousePos.y > FlxG.height / 2) ? (Preferences.data.showDebugText ? 20 + Main.debugText.height + ScreenSafeZone.Y : 20 + ScreenSafeZone.Y) : FlxG.height - instance.bg.height - 20 - ScreenSafeZone.Y;
 		#end
 	}
 }

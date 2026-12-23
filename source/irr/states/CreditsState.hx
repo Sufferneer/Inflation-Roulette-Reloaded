@@ -25,7 +25,7 @@ import flixel.tweens.FlxEase;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import irr.ui.objects.SuffButton;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import flixel.math.FlxMath;
 import irr.backend.Preferences;
 import irr.backend.Controls;
@@ -137,7 +137,7 @@ class CreditsState extends SuffState {
 
 			creditsTxtGroup.add(leText);
 		}
-		creditsTxtGroup.x += ScreenSafeArea.X;
+		creditsTxtGroup.x += ScreenSafeZone.X;
 
 		var creditsUpperLimit = (FlxG.height - creditsTxtGroup.members[0].height) / 2;
 		var creditsLowerLimit = FlxG.height - creditsTxtGroup.height - (FlxG.height - creditsTxtGroup.members[creditsTxtGroup.members.length - 1].height) / 2;
@@ -160,8 +160,8 @@ class CreditsState extends SuffState {
 
 		add(creditsTxtGroup);
 
-		var exitButton = new SuffIconButton(20, 20 + ScreenSafeArea.Y, 'buttons/exit', null, 2);
-		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeArea.X;
+		var exitButton = new SuffIconButton(20, 20 + ScreenSafeZone.Y, 'buttons/exit', null, 2);
+		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeZone.X;
 		exitButton.onClick = function() {
 			exitMenu();
 		};

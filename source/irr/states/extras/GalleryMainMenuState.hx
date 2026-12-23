@@ -13,7 +13,7 @@ import irr.backend.Paths;
 import irr.backend.Language;
 import irr.backend.WindowUtil;
 import flixel.FlxG;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import flixel.math.FlxMath;
 import flixel.tweens.FlxTween;
 import flixel.math.FlxPoint;
@@ -60,19 +60,30 @@ class GalleryMainMenuState extends SuffState {
 		add(grid);
 
 		add(envelopes);
-		envelopeList = Gameplay.unlockedCharacterList.copy();
+		envelopeList = Paths.readDirectories('data/extras/gallery/envelopes', 'data/extras/gallery/envelopes/envelopeList.txt', '.json');
+		var deleteTheseEntries:Array<String> = [];
+		for (char in envelopeList) {
+			trace(char);
+			trace('Global: ${Gameplay.globalCharacterList}');
+			trace('Unlocked: ${Gameplay.unlockedCharacterList}');
+			if (Gameplay.globalCharacterList.contains(char) && !Gameplay.unlockedCharacterList.contains(char))
+				deleteTheseEntries.push(char);
+		}
+		for (delete in deleteTheseEntries)
+			envelopeList.remove(delete);
+
 		envelopeList.remove('dev');
 		envelopeList.push('dev');
 		envelopeList.remove('community');
 		envelopeList.push('community');
 		trace(envelopeList);
-		envelopesPerPage = Std.int(Math.max(1, (FlxG.width - ScreenSafeArea.X * 2 - 140 - 140) / (envelopeSpacing * 2)));
+		envelopesPerPage = Std.int(Math.max(1, (FlxG.width - ScreenSafeZone.X * 2 - 140 - 140) / (envelopeSpacing * 2)));
 		lastPage = Math.ceil(envelopeList.length / envelopesPerPage) - 1;
 		if (lastPage < 0)
 			lastPage = 0;
 		// Make sure dev envelope is at the last
 
-		leftButton = new SuffIconButton(20 + ScreenSafeArea.X, 20, 'buttons/left', null, 2);
+		leftButton = new SuffIconButton(20 + ScreenSafeZone.X, 20, 'buttons/left', null, 2);
 		leftButton.screenCenter(Y);
 		leftButton.onClick = function() {
 			changePage(-1);
@@ -80,7 +91,7 @@ class GalleryMainMenuState extends SuffState {
 		add(leftButton);
 
 		rightButton = new SuffIconButton(20, 20, 'buttons/right', null, 2);
-		rightButton.x = FlxG.width - rightButton.width - 20 - ScreenSafeArea.X;
+		rightButton.x = FlxG.width - rightButton.width - 20 - ScreenSafeZone.X;
 		rightButton.screenCenter(Y);
 		rightButton.onClick = function() {
 			changePage(1);
@@ -89,8 +100,8 @@ class GalleryMainMenuState extends SuffState {
 
 		changePage(0, true);
 
-		exitButton = new SuffIconButton(20, 20 + ScreenSafeArea.Y, 'buttons/exit', null, 2);
-		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeArea.X;
+		exitButton = new SuffIconButton(20, 20 + ScreenSafeZone.Y, 'buttons/exit', null, 2);
+		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeZone.X;
 		exitButton.onClick = function() {
 			exitMenu();
 		};

@@ -6,7 +6,7 @@ import irr.ui.objects.SuffIconButton;
 import irr.ui.objects.SuffSlider;
 import irr.states.PlayState;
 import irr.ui.objects.SuffScrollBar;
-import irr.substates.ScreenSafeAreaSubState;
+import irr.substates.ScreenSafeZoneSubState;
 import irr.backend.Preferences;
 import irr.backend.enums.SuffSliderScaling;
 import Main;
@@ -18,7 +18,7 @@ import irr.backend.Language;
 import flixel.FlxG;
 import irr.ui.SuffState;
 import flixel.math.FlxMath;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import irr.backend.Constants;
 import irr.backend.Paths;
 import flixel.util.FlxSave;
@@ -77,15 +77,15 @@ class OptionsSubState extends SuffSubState {
 		scrollBar = new SuffScrollBar(0, 0, function(percent:Float) {
 			optionsGroup.y = FlxMath.lerp(0, FlxG.height - (optionsGroup.height + 64), percent);
 		}, 32, FlxG.height, optionsGroup.height + 64);
-		bg2.makeGraphic(Std.int(Math.min(FlxG.width - scrollBar.width - ScreenSafeArea.X, optionsXPadding + optionsMaxWidth + optionsXPadding)), FlxG.height, FlxColor.BLACK);
+		bg2.makeGraphic(Std.int(Math.min(FlxG.width - scrollBar.width - ScreenSafeZone.X,optionsXPadding + optionsMaxWidth + optionsXPadding)), FlxG.height,FlxColor.BLACK);
 		bg2.alpha = 0.375;
 
 		scrollBar.x = bg2.width;
 		scrollBar.camera = this.camera;
 		add(scrollBar);
 
-		exitButton = new SuffIconButton(20, 20 + ScreenSafeArea.Y, 'buttons/exit', null, 2);
-		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeArea.X;
+		exitButton = new SuffIconButton(20, 20 + ScreenSafeZone.Y, 'buttons/exit', null, 2);
+		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeZone.X;
 		exitButton.onClick = function() {
 			exitOptionsMenu();
 		};
@@ -95,8 +95,8 @@ class OptionsSubState extends SuffSubState {
 	}
 
 	function generateOptions() {
-		optionsXPadding = 32 + ScreenSafeArea.X;
-		optionsY = optionsYPadding + ScreenSafeArea.Y;
+		optionsXPadding = 32 + ScreenSafeZone.X;
+		optionsY = optionsYPadding + ScreenSafeZone.Y;
 		optionsScrollUpperLimit = optionsY;
 		optionsScrollLowerLimit = optionsY;
 
@@ -223,8 +223,8 @@ class OptionsSubState extends SuffSubState {
 		#end
 
 		if (notInGame) {
-			createButtonOption('screenSafeArea', function() {
-				openSubState(new ScreenSafeAreaSubState());
+			createButtonOption('screenSafeZone', function() {
+				openSubState(new ScreenSafeZoneSubState());
 			});
 		}
 
@@ -261,6 +261,7 @@ class OptionsSubState extends SuffSubState {
 			}, Preferences.data.playStageMusic, true);
 		}
 
+		#if !mobile
 		createSliderOption('masterVolume', function(value:Float) {
 			Preferences.data.masterVolume = value;
 			FlxG.sound.volume = Preferences.data.masterVolume;
@@ -268,6 +269,7 @@ class OptionsSubState extends SuffSubState {
 		}, 0.0, 1.0, 0.05, function(value:Float) {
 			return Math.round(value * 100) + '%';
 		}, Preferences.data.masterVolume, LOGARITHMIC);
+		#end
 
 		createSliderOption('musicVolume', function(value:Float) {
 			Preferences.data.musicVolume = value;
@@ -340,11 +342,9 @@ class OptionsSubState extends SuffSubState {
 		}, Preferences.data.pauseOnUnfocus);
 		#end
 
-		#if !mobile
 		createBooleanOption("enableDebugKeybinds", function(value:Bool) {
 			Preferences.data.enableDebugKeybinds = value;
 		}, Preferences.data.enableDebugKeybinds);
-		#end
 
 		#if !mobile
 		// DEBUG TEXT SETTINGS
@@ -374,6 +374,7 @@ class OptionsSubState extends SuffSubState {
 		#end
 
 		if (notInGame) {
+			#if _ALLOW_FILE_CREATION
 			createHeading('save');
 			createButtonOption('importSaveData', function() {
 				var fileDialog = new FileDialogHandler();
@@ -432,6 +433,7 @@ class OptionsSubState extends SuffSubState {
 				var fileDialog = new FileDialogHandler();
 				fileDialog.save('irr_saveData.json', haxe.Json.stringify(save.data, '\t'));
 			});
+			#end
 			createHeading('danger');
 			createButtonOption('resetToDefault', function() {
 				openSubState(new DangerChoicePrompt(

@@ -563,16 +563,20 @@ class ResultsState extends SuffState {
 			if (FlxG.keys.justPressed.ANY || FlxG.mouse.justPressed) {
 				isLeaving = true;
 				Achievements.enabled = true;
-				FlxTween.tween(FlxG.sound.music, {volume: 0}, 0.8, {
-					onComplete: function(_) {
+				if (FlxG.sound.music != null) {
+					FlxG.sound.music.fadeOut(0.8, 0, function(_) {
 						SuffState.playMusic('null');
-					}
-				});
-				FlxTween.tween(FlxG.sound.music, {pitch: 3}, 0.1, {
-					onComplete: function(_) {
-						FlxTween.tween(FlxG.sound.music, {pitch: 0.5}, 0.4);
-					}
-				});
+					});
+					FlxTween.num(1, 3, 0.1, {
+						onComplete: function(_) {
+							FlxTween.num(3, 0.5, 0.4, {}, function(f) {
+								FlxG.sound.music.pitch = f;
+							});
+						}
+					}, function(f) {
+						FlxG.sound.music.pitch = f;
+					});
+				}
 				FlxTransitionableState.skipNextTransOut = true;
 				SuffState.switchState(new EarningsState(), TILES);
 			}

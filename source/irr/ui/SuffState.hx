@@ -44,7 +44,7 @@ class SuffState extends FlxUIState {
 			return;
 		}
 		currentMusicId = usedTag;
-		FlxG.sound.playMusic(Paths.getMusic(usedTag), volume * Preferences.data.musicVolume);
+		FlxG.sound.playMusic(Paths.getMusic(usedTag), null, volume * Preferences.data.musicVolume);
 		var metadata:MusicMetadata = Paths.getMusicMetadata(usedTag);
 		/*
 		if (metadata.toast)

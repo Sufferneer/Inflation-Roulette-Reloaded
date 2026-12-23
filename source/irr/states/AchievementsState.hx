@@ -22,7 +22,7 @@ import irr.backend.Preferences;
 import irr.backend.Achievements;
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import irr.backend.Utilities;
 import flixel.math.FlxPoint;
 import flixel.FlxObject;
@@ -151,7 +151,7 @@ class AchievementsState extends SuffState {
 		achievementProgress.scrollFactor.set();
 		add(achievementProgress);
 
-		exitButton = new SuffIconButton(20 + ScreenSafeArea.X, 20, 'buttons/exit', null, 2);
+		exitButton = new SuffIconButton(20 + ScreenSafeZone.X, 20, 'buttons/exit', null, 2);
 		exitButton.y = -exitButton.height;
 		exitButton.scrollFactor.set();
 		exitButton.onClick = function() {
@@ -317,14 +317,14 @@ class AchievementsState extends SuffState {
 
 	function showUI(instant:Bool = false) {
 		if (instant) {
-			exitButton.y = 20 + ScreenSafeArea.Y;
+			exitButton.y = 20 + ScreenSafeZone.Y;
 			overlay.x = FlxG.width - overlay.width;
 			cameraPosOffset.x = -overlay.width / 2;
 			cameraPosLerped.x = cameraPos.x - cameraPosOffset.x;
 		} else {
 			if (!Preferences.data.enablePhotosensitiveMode)
 				FlxG.camera.flash(0xFFFFFFFF, 0.5);
-			FlxTween.tween(exitButton, {y: 20 + ScreenSafeArea.Y}, 1, {
+			FlxTween.tween(exitButton, {y: 20 + ScreenSafeZone.Y}, 1, {
 				ease: FlxEase.backOut
 			});
 			FlxTween.tween(overlay, {x: FlxG.width - overlay.width}, 0.75, {

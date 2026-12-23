@@ -12,7 +12,7 @@ import irr.ui.objects.SuffButton;
 import flixel.FlxSprite;
 import flixel.FlxG;
 import flixel.text.FlxText;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import irr.backend.Language;
 import irr.backend.Constants;
 import irr.backend.Controls;
@@ -51,7 +51,7 @@ class QuickConfigSubState extends SuffSubState {
 		add(fillerCards);
 		add(stageCards);
 
-		var fillerText:FlxText = new FlxText(0, 20 + ScreenSafeArea.Y, Language.getPhrase('characterSelect.selectFiller'), 32);
+		var fillerText:FlxText = new FlxText(0, 20 + ScreenSafeZone.Y, Language.getPhrase('characterSelect.selectFiller'), 32);
 		fillerText.screenCenter(X);
 		add(fillerText);
 
@@ -136,8 +136,8 @@ class QuickConfigSubState extends SuffSubState {
 		confirmFiller(fillerList.length - 1);
 		confirmStage(stageList.length - 1);
 
-		exitButton = new SuffIconButton(20, 20 + ScreenSafeArea.Y, 'buttons/exit', null, 2);
-		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeArea.X;
+		exitButton = new SuffIconButton(20, 20 + ScreenSafeZone.Y, 'buttons/exit', null, 2);
+		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeZone.X;
 		exitButton.onClick = function() {
 			exitMenu();
 		};
@@ -145,7 +145,7 @@ class QuickConfigSubState extends SuffSubState {
 
 		confirmButton = new SuffButton(0, 0, Language.getPhrase('gameOn.text'), 250, 100);
 		confirmButton.x = (FlxG.width - confirmButton.width) / 2;
-		confirmButton.y = FlxG.height - confirmButton.height - 20 - ScreenSafeArea.Y;
+		confirmButton.y = FlxG.height - confirmButton.height - 20 - ScreenSafeZone.Y;
 		confirmButton.onClick = function() {
 			goGoGadgetPlayState();
 		};

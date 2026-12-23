@@ -229,8 +229,8 @@
 	"option.hideHUD.description": "Amaga pantalla en pantalla del joc durant partida. Útil per enregistrar de joc.",
 	"option.hideTooltip.name": "Amaga descripció emergent",
 	"option.hideTooltip.description": "Amaga descripcions emergents de botons en passar cursor.",
-	"option.screenSafeArea.name": "Zona segura de pantalla",
-	"option.screenSafeArea.description": "Ajusta el control lliscant fins que l'àrea sense obstacles cobreixi totes àrees visibles de pantalla.\n(Canvis a IU s'actualitzaran després de sortir)",
+	"option.screenSafeZone.name": "Zona segura de pantalla",
+	"option.screenSafeZone.description": "Ajusta el control lliscant fins que l'àrea sense obstacles cobreixi totes àrees visibles de pantalla.\n(Canvis a IU s'actualitzaran després de sortir)",
 	// Yes. This DOES mean Forced Aliasing as in like forcing to turn off anti-aliasing
 	"option.enableForcedAliasing.description": "Desactiva antialiàsing de tots sprites fins i tot quan està habilitat. Pot fer que alguns gràfics semblin oscats.",
 	"option.enableGLSL.name": "Ombradors GLSL",

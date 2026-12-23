@@ -42,7 +42,7 @@ import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
 import irr.backend.Paths;
 import flixel.FlxG;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import irr.backend.Preferences;
 import flixel.math.FlxMath;
 import irr.backend.Constants;
@@ -158,7 +158,7 @@ class PlayState extends SuffState {
 		camHUD.bgColor.alpha = 0;
 		camOther.bgColor.alpha = 0;
 
-		skillCardsGroupPaddingX = 10 + ScreenSafeArea.X;
+		skillCardsGroupPaddingX = 10 + ScreenSafeZone.X;
 
 		FlxG.cameras.reset(camGame);
 		FlxG.cameras.add(camEffects, false);
@@ -360,7 +360,7 @@ class PlayState extends SuffState {
 		skillsIcon.y = skillsText.y + (skillsText.height - skillsIcon.height) / 2;
 		uiBGGroup.add(skillsIcon);
 
-		pressureIcon = new GameIcon(ScreenSafeArea.X, 0, 'stats/pressure', 32);
+		pressureIcon = new GameIcon(ScreenSafeZone.X, 0, 'stats/pressure', 32);
 
 		pressureText = new FlxText(pressureIcon.x + pressureIcon.width + 4, 0, 0, '');
 		pressureText.setFormat(Paths.getFont('default'), 32, pressureBarColors[0]);
@@ -375,7 +375,7 @@ class PlayState extends SuffState {
 		confidenceBar = new SuffBar(0, 0, function() return 0, 0, 1, Std.int(uiBGTop.width), 20, 4, 1, confidenceBarColors[0], confidenceBarColors[1]);
 		uiBGGroup.add(confidenceBar);
 
-		confidenceIcon = new GameIcon(ScreenSafeArea.X, 0, 'stats/confidence', 32);
+		confidenceIcon = new GameIcon(ScreenSafeZone.X, 0, 'stats/confidence', 32);
 
 		confidenceText = new FlxText(confidenceIcon.x + confidenceIcon.width + 4, 0, 0, '');
 		confidenceText.setFormat(Paths.getFont('default'), 32, confidenceBarColors[0]);
@@ -391,20 +391,20 @@ class PlayState extends SuffState {
 		var shootButtonImage = Paths.getImage('ui/icons/game/shoot');
 		var shootButtonHighlightedImage = Paths.getImage('ui/icons/game/shootHighlighted');
 		shootButton = new SuffButton(0, 0, null, shootButtonImage, shootButtonHighlightedImage, shootButtonImage.width, shootButtonImage.height, false);
-		shootButton.y = FlxG.height - shootButton.height - ScreenSafeArea.Y;
+		shootButton.y = FlxG.height - shootButton.height - ScreenSafeZone.Y;
 		shootButton.camera = camHUD;
 		shootButton.onClick = function() {
 			deployGun(currentTurnIndex, function() return getPlayer(currentTurnIndex).getPressurePercentage());
 		}
 		if (Gameplay.currentStageRules.hasTimeLimit()) {
 			timeBalloon = new TimeBalloon(0, 0, Gameplay.currentStageRules.timeLimit);
-			timeBalloon.setPosition(uiBGTop.width - timeBalloon.width, FlxG.height - timeBalloon.height - ScreenSafeArea.Y);
+			timeBalloon.setPosition(uiBGTop.width - timeBalloon.width, FlxG.height - timeBalloon.height - ScreenSafeZone.Y);
 			uiBGGroup.add(timeBalloon);
 		}
 		add(shootButton);
 
-		pauseButton = new SuffIconButton(20, 20 + ScreenSafeArea.Y, 'buttons/pause', null, 2);
-		pauseButton.x = FlxG.width - pauseButton.width - 20 - ScreenSafeArea.X;
+		pauseButton = new SuffIconButton(20, 20 + ScreenSafeZone.Y, 'buttons/pause', null, 2);
+		pauseButton.x = FlxG.width - pauseButton.width - 20 - ScreenSafeZone.X;
 		pauseButton.camera = camHUD;
 		pauseButton.onClick = function() {
 			pauseGame();
@@ -413,8 +413,8 @@ class PlayState extends SuffState {
 		add(pauseButton);
 
 		cameraFocusButton = new SuffIconButton(20, 20, 'buttons/camera', null, 2);
-		cameraFocusButton.x = FlxG.width - cameraFocusButton.width - 20 - ScreenSafeArea.X;
-		cameraFocusButton.y = FlxG.height - cameraFocusButton.height - 20 - ScreenSafeArea.Y;
+		cameraFocusButton.x = FlxG.width - cameraFocusButton.width - 20 - ScreenSafeZone.X;
+		cameraFocusButton.y = FlxG.height - cameraFocusButton.height - 20 - ScreenSafeZone.Y;
 		cameraFocusButton.camera = camHUD;
 		cameraFocusButton.onClick = function() {
 			toggleCameraFocus();
@@ -1508,23 +1508,23 @@ class PlayState extends SuffState {
 		if (reallyMoveIn) {
 			doTween('letterboxTopTween', FlxTween.tween(letterboxTop, {y: 0}, 1, {
 				ease: FlxEase.cubeOut, onUpdate: function(_:FlxTween) {
-					pauseButton.y = letterboxTop.y + letterboxTop.height + 20 + ScreenSafeArea.Y;
+					pauseButton.y = letterboxTop.y + letterboxTop.height + 20 + ScreenSafeZone.Y;
 				}
 			}));
 			doTween('letterboxBottomTween', FlxTween.tween(letterboxBottom, {y: FlxG.height - letterboxBottom.height}, 1, {
 				ease: FlxEase.cubeOut, onUpdate: function(_) {
-					cameraFocusButton.y = letterboxBottom.y - cameraFocusButton.height - 20 - ScreenSafeArea.Y;
+					cameraFocusButton.y = letterboxBottom.y - cameraFocusButton.height - 20 - ScreenSafeZone.Y;
 				}
 			}));
 		} else {
 			doTween('letterboxTopTween', FlxTween.tween(letterboxTop, {y: -letterboxTop.height}, 1, {
 				ease: FlxEase.cubeOut, onUpdate: function(_:FlxTween) {
-					pauseButton.y = letterboxTop.y + letterboxTop.height + 20 + ScreenSafeArea.Y;
+					pauseButton.y = letterboxTop.y + letterboxTop.height + 20 + ScreenSafeZone.Y;
 				}
 			}));
 			doTween('letterboxBottomTween', FlxTween.tween(letterboxBottom, {y: FlxG.height}, 1, {
 				ease: FlxEase.cubeOut, onUpdate: function(_) {
-					cameraFocusButton.y = letterboxBottom.y - cameraFocusButton.height - 20 - ScreenSafeArea.Y;
+					cameraFocusButton.y = letterboxBottom.y - cameraFocusButton.height - 20 - ScreenSafeZone.Y;
 				}
 			}));
 		}
@@ -1540,10 +1540,10 @@ class PlayState extends SuffState {
 		}
 		reloadRevealUI();
 		if (moveIn) {
-			doTween('shootButtonMoveTween', FlxTween.tween(shootButton, {x: ScreenSafeArea.X}, 0.5, {ease: FlxEase.cubeOut}));
+			doTween('shootButtonMoveTween', FlxTween.tween(shootButton, {x: ScreenSafeZone.X}, 0.5, {ease: FlxEase.cubeOut}));
 			doTween('skillCardsGroupMoveTween', FlxTween.tween(skillCardsGroup, {x: skillCardsGroupPaddingX}, 0.5, {ease: FlxEase.cubeOut}));
 			doTween('uiBGGroupMoveTween', FlxTween.tween(uiBGGroup, {x: 0}, 0.25, {ease: FlxEase.cubeOut}));
-			doTween('uiRevealGroupMoveTween', FlxTween.tween(uiRevealGroup, {x: ScreenSafeArea.X + shootButton.width}, 0.325, {ease: FlxEase.cubeOut}));
+			doTween('uiRevealGroupMoveTween', FlxTween.tween(uiRevealGroup, {x: ScreenSafeZone.X + shootButton.width}, 0.325, {ease: FlxEase.cubeOut}));
 		} else {
 			doTween('shootButtonMoveTween', FlxTween.tween(shootButton, {x: -shootButton.width}, 0.5, {ease: FlxEase.cubeOut}));
 			doTween('skillCardsGroupMoveTween', FlxTween.tween(skillCardsGroup, {x: -skillCardsGroup.width}, 0.5, {ease: FlxEase.cubeOut}));

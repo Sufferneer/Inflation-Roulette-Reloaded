@@ -25,13 +25,7 @@ class Trinkets {
 		return visitedTrinketsMenu = value;
 	}
 
-	public static var shopkeeperAskedQuestions(default, set):Array<String> = [];
-
-	static function set_shopkeeperAskedQuestions(value:Array<String>):Array<String> {
-		FlxG.save.data.shopkeeperAskedQuestions = value;
-		FlxG.save.flush();
-		return shopkeeperAskedQuestions = value;
-	}
+	public static var shopkeeperAskedQuestions:Array<String> = [];
 
 	public function new() {}
 

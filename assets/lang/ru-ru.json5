@@ -269,7 +269,7 @@
 	"option.checkForUpdates.name": "Проверить наличие обновлений",
 	"option.checkForUpdates.description": "Проверять наличие обновлений игры при запуске.",
 	"option.enableDebugKeybinds.name": "Клавиши Отладки",
-	"option.enableDebugKeybinds.description": "Включает клавиши для отладки на ПК.",
+	"option.enableDebugKeybinds.description": "Включает клавиши для отладки.",
 	"option.showDebugText.name": "Информация для Отладки",
 	"option.showDebugText.description": "Отображает Информацию для Отладки в левом верхнем краю экрана.",
 	"option.showFramerateOnDebugText.name": "Частота Кадров",

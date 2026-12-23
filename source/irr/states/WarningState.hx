@@ -8,7 +8,7 @@ import irr.backend.Language;
 import irr.backend.WindowUtil;
 import irr.backend.Paths;
 import flixel.FlxG;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import flixel.addons.transition.FlxTransitionableState;
 
 class WarningState extends SuffState {
@@ -27,7 +27,7 @@ class WarningState extends SuffState {
 		warningTitle.screenCenter();
 		add(warningTitle);
 
-		warningDesc = new FlxText(0, 0, FlxG.width * 0.85 - ScreenSafeArea.X * 2, Language.getPhrase('warningMenu.content'));
+		warningDesc = new FlxText(0, 0, FlxG.width * 0.85 - ScreenSafeZone.X * 2, Language.getPhrase('warningMenu.content'));
 		warningDesc.setFormat(Paths.getFont('default'), 32, 0xFFFFFFFF, JUSTIFY);
 		warningDesc.x = Std.int((FlxG.width - warningDesc.width) / 2);
 		add(warningDesc);

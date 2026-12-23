@@ -39,7 +39,7 @@ import flixel.FlxG;
 import flixel.math.FlxMath;
 import flixel.tweens.FlxTween;
 import irr.backend.Language;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import irr.backend.Preferences;
 import irr.backend.Constants;
 import flixel.tweens.FlxEase;
@@ -158,8 +158,8 @@ class MainMenuState extends SuffState {
 		for (i in 0...topInfoTextList.length) {
 			var infoText = new FlxText(0, 0, 0, topInfoTextList[i]);
 			infoText.setFormat(Paths.getFont((i == 0) ? 'default' : 'unicode'), 16, FlxColor.WHITE);
-			infoText.x = FlxG.width - infoText.width - ScreenSafeArea.X;
-			infoText.y = infoText.height * i + ScreenSafeArea.Y;
+			infoText.x = FlxG.width - infoText.width - ScreenSafeZone.X;
+			infoText.y = infoText.height * i + ScreenSafeZone.Y;
 			topInfoTextGroup.add(infoText);
 		}
 
@@ -177,14 +177,14 @@ class MainMenuState extends SuffState {
 		for (i in 0...bottomInfoTextList.length) {
 			var infoText = new FlxText(0, 0, 0, bottomInfoTextList[i]);
 			infoText.setFormat(Paths.getFont('default'), 16, FlxColor.WHITE);
-			infoText.x = FlxG.width - infoText.width - ScreenSafeArea.X;
-			infoText.y = FlxG.height - infoText.height * (bottomInfoTextList.length - i) - ScreenSafeArea.Y;
+			infoText.x = FlxG.width - infoText.width - ScreenSafeZone.X;
+			infoText.y = FlxG.height - infoText.height * (bottomInfoTextList.length - i) - ScreenSafeZone.Y;
 			bottomInfoTextGroup.add(infoText);
 		}
 
 		var creditImage = Paths.getImage('ui/menus/nicklySufferLogo');
-		creditsButton = new SuffButton(20 + ScreenSafeArea.X, 0, '', creditImage, null, creditImage.width, creditImage.height, false);
-		creditsButton.y = FlxG.height - creditsButton.height - 20 - ScreenSafeArea.Y;
+		creditsButton = new SuffButton(20 + ScreenSafeZone.X, 0, '', creditImage, null, creditImage.width, creditImage.height, false);
+		creditsButton.y = FlxG.height - creditsButton.height - 20 - ScreenSafeZone.Y;
 		creditsButton.btnTextColorHovered = creditsButton.btnTextColorClicked = 0xFFFFFF00;
 		creditsButton.onClick = function() {
 			menuButtonFunctions('credits');
@@ -196,15 +196,15 @@ class MainMenuState extends SuffState {
 
 		for (jIndex => j in menuItems) {
 			for (iIndex => item in j) {
-				var curMenuItemSize:FlxPoint = new FlxPoint(Math.min(FlxG.width / 2 - ScreenSafeArea.X * 2, (menuItemSize.x - menuItemPadding.x * (j.length - 1))) / j.length,
-					Math.max(72, (FlxG.height - (20 + ScreenSafeArea.Y) * 2 - creditsButton.height) / menuItems.length - menuItemPadding.y));
+				var curMenuItemSize:FlxPoint = new FlxPoint(Math.min(FlxG.width / 2 - ScreenSafeZone.X * 2,(menuItemSize.x- menuItemPadding.x * (j.length - 1))) / j.length,
+					Math.max(72,(FlxG.height - (20 + ScreenSafeZone.Y) * 2 - creditsButton.height) / menuItems.length- menuItemPadding.y));
 				var button = new SuffButton(0, 0, Language.getPhrase('mainMenu.$item'), null, null, curMenuItemSize.x, curMenuItemSize.y);
 				if (disabledMenuItems.contains(item)) {
 					button.disabled = true;
 					button.tooltipText = Language.getPhrase('mainMenu.$item.tooltip.disabled');
 				}
-				button.x = Math.max(ScreenSafeArea.X, (FlxG.width / 2 - menuItemSize.x) / 2) + (curMenuItemSize.x + menuItemPadding.x) * iIndex;
-				button.y = 20 + ScreenSafeArea.Y + (curMenuItemSize.y + menuItemPadding.y) * jIndex;
+				button.x = Math.max(ScreenSafeZone.X, (FlxG.width / 2 - menuItemSize.x) / 2) + (curMenuItemSize.x + menuItemPadding.x) * iIndex;
+				button.y = 20 + ScreenSafeZone.Y + (curMenuItemSize.y + menuItemPadding.y) * jIndex;
 				button.tooltipText = Language.getPhrase('mainMenu.$item.tooltip', [], '');
 				button.onClick = function() {
 					menuButtonFunctions(item);

@@ -1,7 +1,7 @@
 package irr.substates;
 import irr.ui.objects.SuffSlider;
 import irr.ui.objects.SuffIconButton;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import openfl.display.Screen;
 import irr.ui.SuffSubState;
 import flixel.FlxSprite;
@@ -13,7 +13,7 @@ import flixel.text.FlxText;
 import irr.backend.Preferences;
 import irr.backend.Controls;
 
-class ScreenSafeAreaSubState extends SuffSubState {
+class ScreenSafeZoneSubState extends SuffSubState {
 	var bounds:FlxSprite;
 	var cornerTopLeft:FlxSprite;
 	var cornerTopRight:FlxSprite;
@@ -25,7 +25,7 @@ class ScreenSafeAreaSubState extends SuffSubState {
 	public function new() {
 		super();
 
-		WindowUtil.setTitle(Language.getPhrase('optionsMenu.windowDisplay'), Language.getPhrase('option.screenSafeArea.name'));
+		WindowUtil.setTitle(Language.getPhrase('optionsMenu.windowDisplay'), Language.getPhrase('option.screenSafeZone.name'));
 
 		var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/options/bg'));
 		bg.color = 0x303030;
@@ -54,11 +54,11 @@ class ScreenSafeAreaSubState extends SuffSubState {
 		cornerBottomRight.flipY = true;
 		add(cornerBottomRight);
 
-		var title = new FlxText(0, 0, FlxG.width * 0.5, Language.getPhrase('option.screenSafeArea.name'), 48);
+		var title = new FlxText(0, 0, FlxG.width * 0.5, Language.getPhrase('option.screenSafeZone.name'), 48);
 		title.alignment = CENTER;
 		title.screenCenter(X);
 
-		var subtitle = new FlxText(0, 0, title.width, Language.getPhrase('option.screenSafeArea.description'), 32);
+		var subtitle = new FlxText(0, 0, title.width, Language.getPhrase('option.screenSafeZone.description'), 32);
 		subtitle.alignment = CENTER;
 		subtitle.screenCenter(X);
 
@@ -66,7 +66,7 @@ class ScreenSafeAreaSubState extends SuffSubState {
 			updateSafeZone(value);
 		}, 0, 1, 0.05, function(value:Float) {
 			return '${Math.round(value * 100)}%';
-		}, Preferences.data.screenSafeArea, function(value:Float) {
+		}, Preferences.data.screenSafeZone, function(value:Float) {
 			updateSafeZone(value);
 		});
 		slider.screenCenter(X);
@@ -79,10 +79,10 @@ class ScreenSafeAreaSubState extends SuffSubState {
 		add(subtitle);
 		add(slider);
 
-		updateSafeZone(Preferences.data.screenSafeArea);
+		updateSafeZone(Preferences.data.screenSafeZone);
 
-		exitButton = new SuffIconButton(20, 20 + ScreenSafeArea.Y, 'buttons/exit', null, 2);
-		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeArea.X;
+		exitButton = new SuffIconButton(20, 20 + ScreenSafeZone.Y, 'buttons/exit', null, 2);
+		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeZone.X;
 		exitButton.onClick = function() {
 			exit();
 		};
@@ -97,7 +97,7 @@ class ScreenSafeAreaSubState extends SuffSubState {
 	}
 
 	function updateSafeZone(value:Float) {
-		Preferences.data.screenSafeArea = value;
+		Preferences.data.screenSafeZone = value;
 
 		var scale = 1 - value * 0.2;
 		bounds.scale.set(scale, scale);
@@ -109,15 +109,15 @@ class ScreenSafeAreaSubState extends SuffSubState {
 		cornerBottomLeft.setPosition(bounds.x, bounds.y + bounds.height - cornerBottomLeft.height);
 		cornerBottomRight.setPosition(bounds.x + bounds.width - cornerBottomRight.width, bounds.y + bounds.height - cornerBottomLeft.height);
 
-		ScreenSafeArea.recalculateConstants();
+		ScreenSafeZone.recalculateConstants();
 		if (exitButton != null) {
-			exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeArea.X;
-			exitButton.y = 20 + ScreenSafeArea.Y;
+			exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeZone.X;
+			exitButton.y = 20 + ScreenSafeZone.Y;
 		}
 	}
 
 	function exit() {
-		Preferences.data.screenSafeArea = slider.currentValue;
+		Preferences.data.screenSafeZone = slider.currentValue;
 		WindowUtil.setTitle(Language.getPhrase('optionsMenu.windowDisplay'));
 		close();
 	}

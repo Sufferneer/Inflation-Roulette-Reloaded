@@ -17,7 +17,7 @@ import irr.backend.Preferences;
 import flixel.text.FlxText;
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import irr.ui.SuffState;
 import irr.backend.Achievements;
 import irr.backend.Controls;
@@ -96,8 +96,8 @@ class PauseSubState extends SuffSubState {
 		for (num => txt in texts) {
 			var text:FlxText = new FlxText(0, 0, txt, 32);
 			text.x = FlxG.width;
-			text.y = FlxG.height - (text.height * texts.length) - 32 - ScreenSafeArea.Y + num * text.height;
-			FlxTween.tween(text, {x: FlxG.width - text.width - 32 - ScreenSafeArea.X}, 1, {
+			text.y = FlxG.height - (text.height * texts.length) - 32 - ScreenSafeZone.Y + num * text.height;
+			FlxTween.tween(text, {x: FlxG.width - text.width - 32 - ScreenSafeZone.X}, 1, {
 				startDelay: num * 0.1,
 				ease: FlxEase.quintOut
 			});

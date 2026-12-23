@@ -18,7 +18,7 @@ import irr.ui.plugins.CursorHandler;
 import flixel.util.FlxTimer;
 import irr.backend.Achievements;
 import irr.ui.plugins.AchievementToast;
-import irr.backend.ScreenSafeArea;
+import irr.backend.ScreenSafeZone;
 import irr.ui.plugins.Tooltip;
 import flixel.addons.transition.FlxTransitionableState;
 import irr.backend.Trinkets;
@@ -98,7 +98,7 @@ class PreloadState extends SuffState {
 				case 'tooltip':
 					Tooltip.initialize();
 					// shhhhh
-					ScreenSafeArea.recalculateConstants();
+					ScreenSafeZone.recalculateConstants();
 					trace('Setup Tooltip and Recalculated Screen Safe Area');
 				case 'cursor':
 					CursorHandler.initialize();
