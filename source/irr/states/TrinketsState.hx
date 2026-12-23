@@ -219,7 +219,7 @@ class TrinketsState extends SuffState {
 
 		blackShutter = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF000000);
 		blackShutter.camera = camHUD;
-		FlxTween.tween(blackShutter, {y: FlxG.height}, 1, {
+		FlxTween.tween(blackShutter, {y: -blackShutter.height}, 1, {
 			startDelay: 0.5,
 			onStart: function(_) {
 				SuffState.playUISound(Paths.getSound('ui/trinkets/shutter'));
@@ -359,7 +359,7 @@ class TrinketsState extends SuffState {
 		dialogueBox.setQueue(Language.getPhraseFromRandom('trinketsMenu.dialogue.close'), true);
 		dialogueBox.canSkip = false;
 		dialogueBox.onNext = function() {
-			blackShutter.y = -blackShutter.height;
+			FlxTween.cancelTweensOf(blackShutter);
 			FlxTween.tween(blackShutter, {y: 0}, 1, {
 				startDelay: 0.5,
 				onStart: function(_) {

@@ -430,6 +430,15 @@
 	"character.drey.name": "德雷・史嘉莉",
 	"character.drey.name.short": "德雷",
 	"character.drey.description": "调皮且极难预测。能与他人共同承担伤害。",
+    // Lephore: Character created by CrashCassette.
+    "character.lephore.name": "雷福尔・弗鲁蒂格",
+    "character.lephore.name.short": "雷福尔",
+    "character.lephore.description": "",
+    // Bun: Character created by Jeff3659. An erotic streamer bunny in search of fame.
+    // Designed to be defenseless but can recover gradually.
+    "character.bun.name": "BigBuns217",
+    "character.bun.name.short": "小邦",
+    "character.bun.description": "为名利出卖了灵魂。虽然毫无防备，但能够逐渐恢复。",
     // Option to choose a random character.
     "character.random.name": "随机",
     "character.random.name.short": "随机",
@@ -455,6 +464,9 @@
     // They are doing... product testing. Certainly, no test subjects were harmed.
     "stage.lab.name": "紫甄实验室",
     "stage.lab.description": "名不见经传的独立实验室，因检测来自可疑客户的产品而臭名昭著。",
+    // Neon Balloons: A strip club with a neon theme.
+    "stage.stripclub.name": "霓虹气球俱乐部",
+    "stage.stripclub.description": "一家霓虹闪烁、气氛热烈的脱衣舞俱乐部。这是唯一一个可以在公共场合进行性行为的地方。",
     // White Void: Literally just a white void with a glass table.
     "stage.void.name": "白色虚空",
     "stage.void.description": "大名鼎鼎的全能活动场所，无数艺术作品和动画里都有它的身影。",
@@ -568,6 +580,12 @@
     "achievement.allFillerWins.name": "均衡饮食",
     "achievement.allFillerWins.description": "体验每一种酷刑，每次都能守着自己的身体。",
     // Win as every filler. (Air, Water, Soda, Slime, Berry)
+    "achievement.allTrinketPurchases.name": "收藏家",
+    "achievement.allTrinketPurchases.description": "做得好。现在，你的任务就是好好保管这些来之不易的小玩意。",
+    // Buy every trinket from the Shop Menu.
+    "achievement.earn2000Coins.name": "敛财高手",
+    "achievement.earn2000Coins.description": "简单明了。就算你赚到了这么多钱，在现实生活中，你依然是个可怜的失败者。",
+    // Earn 2000 Coins in your lifetime.
 
     "achievementsMenu.windowDisplay": "成就",
     "achievementsMenu.title": "你的成就",
@@ -590,6 +608,7 @@
     "galleryMainMenu.envelope.synda.description": "为了提升生活品质，鲜达冲进大干一场！她的同伴总是说她粗心大意又不讲道理，难以相处——但她根本不在乎。她曾是一家知名实验室的高级保安，直到一场可怕的意外导致她受了不明原因的伤，并因此失去了工作。寻找康复方法时，她发现了一种可以让她拥有机械触手的实验性手术，唯一的问题是，那个手术贵得离谱。现在，经理承诺给她一大笔钱，条件是她必须牺牲自己的身体……\n\n鲜达是 NicklySuffer 拥有的人物，在《膨胀轮盘：重装上阵》开发之前制作。",
     "galleryMainMenu.envelope.jacob.description": "雅各布踏入竞技场！关于雅各布，大家所知甚少，他看起来就像是一个路人甲，没错，因为他确实是个路人甲。\n\n不久前，他和心爱的伴侣偶然看到一张海报，上面说有个角色可以参加一个游戏节目。由于伴侣的阅读理解能力很差，他只为自己的男友报了名，完全不知道这个游戏的内容、地点、有多恶心。现在，他被困在这个不知名的地方，被迫参加这个痛苦的游戏，直到合约到期……\n\n雅各布是开发者的朋友拥有的人物。",
 	"galleryMainMenu.envelope.drey.description": "德雷昂首阔步，自信满满地投入战斗！她自认是某个虚构电视剧的主角，这种过度自信有时甚至让幸运女神真的听命于她。一次地雷爆炸后，她全身碎裂，经手术后变成了一个半机械人。除了她那笨拙的大脑，她的身体完全由高品质塑料和整齐的电路构成。然而，由于没有真实的嘴巴，她只能通过静脉注射来获取营养。 \n\n为了升级她的头部，她偶然遇到了经理先生，承诺给她做个手术。手术在她的脖子上开了一个造口，以便食物进入食道，但现在她想要对身体进行更多升级。于是，她加入了这个游戏，一遍又一遍地玩着每一局……\n\n德雷是 NicklySuffer 拥有的人物，在《膨胀轮盘：重装上阵》开发之前制作。",
+    "galleryMainMenu.envelope.bun.description": "帐号：BigBuns217。一位主播为了快速致富成名，混入了名册。尽管他毫无才华、毫无技巧、毫无魅力，却决心在膨胀癖圈里闯出一番名堂。\n\n政府强制推行的「移民游乐计划」（MOD）邀请小邦来到该地区，加入一个神秘组织，承诺为他带来名利双收。他万万没想到，自己会被迫与其他参与者搏斗，并被录影供经理先生娱乐。不过，他似乎也乐在其中。真是个令人作呕的小东西。 \n\n小邦是游戏《Inflation Streamer Simulator》中的一个角色，由 Jeff3659 提供。 ",
     "galleryMainMenu.envelope.dev": "开发者画作",
     "galleryMainMenu.envelope.dev.description": "开发者及其他画家制作的概念画、草图和未使用的画作集合。\n\nangry           bird",
     "galleryMainMenu.envelope.community": "粉丝作品",
@@ -841,156 +860,258 @@
         "，", "。", "；", "：", "！", "？", "～"
     ],
 
+    // Trinkets Menu Dialogue Flagged Characters
+    // Some dialogue have Unicode characters from the Private Use Area, which is not displayed in-game.
+    // But instead, they tell the game to execute actions or change the speaker's sprite.
+
+    // \uF000: Close all sub-menus.
+    // \uF001: Open Shop Menu.
+    // \uF002: Open Extras Menu.
+
+    // \uF003: default: Neutral pose. /TwT_
+    // \uF004: wave: Waving. ^w^/
+    // \uF005: pointLeft: Pointing to left. _ow-
+    // \uF006: pointRight: Pointing to right. o3o_
+    // \uF007: proud: Eyes closed, hand placed on own chest with pride. uWu\
+    // \uF008: cheer: Arms up, tilted to right in a cheerful manner. /^W^/
+    // \uF009: pointFront: Pointing to player and winking. >Wo -[]
+    // \uF00A: annoyed: Annoyed expression. T.T
+    // \uF00B: surprised: Surprised expression. O.O
+    // \uF00C: wink: Wink. >Wo
+    // \uF00D: shy: Blushing, index finger pointing together. .//. ><
+    // \uF00E: laugh: Annoying face, laughing with hand over mouth. XDc
+    // \uF00F: shyLookLeft: Look left, blushing. .(//.)
+    // \uF010: shyLookRight: Look right, blushing. (.//).
+    // \uF011: read: Reading a piece of paper.
+    // \uF012: question: Questioning. T.o
+    // \uF014: tease: Suggestive, teasing. TwO
+    // \uF015: blush: Eyes covered, hands covering chest. /=//w//=\
+    // \uF016: flustered: Surprised blushing. O//M//O
+
+    // \uF013: Pause for 0.625 seconds.
+
     "trinketsMenu.windowDisplay": "珍奇小物宝库",
     "trinketsMenu.dialogue.firstOpen": [
-        "你好，欢迎来到我的「珍奇小物宝库」！～",
-        "我就是打理这儿的那位女士～",
-        "看样子你是第一次来我店里吧？来，让我带你逛逛～",
-        "在你左手边，是我放着所有珍奇宝物的地方。",
-        "按理说，这个架子是不对外展示的……不过嘛……既然你看起来挺有格调，那我就让你看看吧～",
-        "嘿，看来你已经拿到第一批代币了！这些就是你可以用来消费！",
-        "想买什么尽管选吧！ ……前提是你的代币够哦～",
-        "至于右手边，是我店里的「额外区域」，里面收录了我收藏下来的图片。",
-        "你还可以欣赏我亲自创作的音乐！我可是花了很多心血才完成的……",
-        "好啦，去吧！逛逛这里，看看内容，听听我的音乐；要是你打算花点钱，那就买些我的小玩意儿吧！"
+        "\uF004你好，欢迎来到我的「珍奇小物宝库」！～",
+        "\uF007我就是打理这儿的那位女士～",
+        "\uF003看样子你是第一次来我店里吧？来，让我带你逛逛～",
+        "\uF001\uF005在你左手边，是我放着所有珍奇宝物的地方。",
+        "\uF003按理说，这个架子是不对外展示的……不过嘛……既然你看起来挺有格调，那我就让你看看吧～",
+        "\uF009嘿，看来你已经拿到第一批代币了！这些就是你可以用来消费！",
+        "\uF00C想买什么尽管选吧！ ……前提是你的代币够哦～",
+        "\uF000\uF013\uF002\uF006至于右手边，是我店里的「额外区域」，里面收录了我收藏下来的图片。",
+        "\uF007你还可以欣赏我亲自创作的音乐！我可是花了很多心血才完成的……",
+        "\uF000\uF008好啦，去吧！逛逛这里，看看内容，听听我的音乐；要是你打算花点钱，那就买些我的小玩意儿吧！"
     ],
     "trinketsMenu.dialogue.open": [
-        "欢迎光临！",
-        "嗨～",
-        "想听听我的混音带吗？",
-        "想尝尝我的水果宾治吗？"
+        "\uF00C欢迎光临！",
+        "\uF00C嗨～",
+        "\uF003想听听我的混音带吗？",
+        "\uF003想尝尝我的水果宾治吗？"
     ],
     "trinketsMenu.dialogue.close": [
-        "再见！",
-        "拜拜！",
-        "欢迎下次光临！"
+        "\uF004再见！",
+        "\uF004拜拜！",
+        "\uF004欢迎下次光临！"
     ],
     "trinketsMenu.dialogue.shopOpen": [
-        "想买什么？",
-        "商品已备好！",
-        "你想要什么？",
-        "任你挑选！"
+        "\uF003想买什么？",
+        "\uF003商品已备好！",
+        "\uF003你想要什么？",
+        "\uF003任你挑选！"
     ],
     "trinketsMenu.dialogue.shopOpenPurchasedAll": [
-        "你已经买光了！",
-        "你全买光了！",
-        "你想看看货架的内面吗？"
+        "\uF008你已经买光了！",
+        "\uF008你全买光了！",
+        "\uF008你想看看货架的内面吗？"
     ],
     "trinketsMenu.dialogue.shopPurchase": [
-        "谢谢惠顾！",
-        "是你的了，朋友～",
-        "给你！",
-        "请享用！",
-        "很高兴与你交易～"
+        "\uF008谢谢惠顾！",
+        "\uF003是你的了，朋友～",
+        "\uF008给你！",
+        "\uF008请享用！",
+        "\uF003很高兴与你交易～"
     ],
     "trinketsMenu.dialogue.extrasOpen": [
-        "看看！",
-        "瞧瞧～",
-        "有喜欢的吗？",
-        "随便看看！"
+        "\uF003看看！",
+        "\uF003瞧瞧～",
+        "\uF003有喜欢的吗？",
+        "\uF003随便看看！"
     ],
     "trinketsMenu.dialogue.talkOpen": [
-        "你想聊什么？",
-        "最近怎样？",
-        "聊聊吧！"
+        "\uF003你想聊什么？",
+        "\uF003最近怎样？",
+        "\uF003聊聊吧！"
     ],
     "trinketsMenu.dialogue.talkRepeated": [
-        "我发誓我以前回答过这个问题…",
-        "如果你上次没听见…",
-        "让我再说一遍…"
+        "\uF00A我发誓我以前回答过这个问题…",
+        "\uF00A如果你上次没听见…",
+        "\uF00A让我再说一遍…"
     ],
-    "trinketsMenu.talk.whoAreYou": "你是谁？",
-    "trinketsMenu.talk.whereAreWe": "我们在哪里？",
-    "trinketsMenu.talk.offers": "你提供什么？",
-    "trinketsMenu.talk.favoriteItem": "最喜欢的物品？",
-    "trinketsMenu.talk.maxPressure": "可承受多少个泵？",
+    "trinketsMenu.talk.pageFooter": "第 %1 页，共 %2 页",
+    "trinketsMenu.talk.question.format": "＊%1",
+    "trinketsMenu.talk.question.whoAreYou": "你是谁？",
+    "trinketsMenu.talk.question.whereAreWe": "我们在哪里？",
+    "trinketsMenu.talk.question.offers": "你提供什么？",
+    "trinketsMenu.talk.question.favoriteItem": "最喜欢的物品？",
+    "trinketsMenu.talk.question.maxPressure": "可承受多少个泵？",
+    "trinketsMenu.talk.question.shopAge": "这家店开多久了？",
+    "trinketsMenu.talk.question.knowWhoIAm": "知道我是谁吗？",
+    "trinketsMenu.talk.question.whatYouBuying": "你要买什么？",
+    "trinketsMenu.talk.question.tipsAndTricks": "有什么秘诀吗？",
+    "trinketsMenu.talk.question.whoIsAjuniga": "Ajuñiga 是谁？",
+    "trinketsMenu.talk.question.berryJuice": "受到辐射的蓝莓汁？",
+    "trinketsMenu.talk.question.inflateYourself": "你试过新自膨腹吗？",
+    "trinketsMenu.talk.question.source": "这些从哪里弄来的？",
+    "trinketsMenu.talk.question.discounts": "可以打折扣吗？",
     "trinketsMenu.dialogue.talk.whoAreYou": [
-        "我是店主呀，傻瓜～",
-        "我是你的供应商、朋友、商业伙伴……随你怎么称呼都行！",
-        "吓？想让我说得更具体点？嗯……你可以叫我\"米拉\"。",
+        "\uF003我是店主呀，傻瓜～",
+        "\uF007我是你的供应商、朋友、商业伙伴……随你怎么称呼都行！",
+        "\uF00B吓？想让我说得更具体点？\uF007嗯……你可以叫我\"米拉\"。",
         "我是射手座。同时也是收藏家、机械师和音乐家。",
-        "这家店不久前才开的，毕竟我终于想好该怎么发挥自己的专长了。",
-        "总之，随时欢迎找我聊天，或是欣赏一下我的作品哦～"
+        "\uF003这家店不久前才开的，毕竟我终于想好该怎么发挥自己的专长了。",
+        "\uF00C总之，随时欢迎找我聊天，或是欣赏一下我的作品哦～"
     ],
     "trinketsMenu.dialogue.talk.whereAreWe": [
-        "我们现在身处大名鼎鼎的\"奇珍异宝藏宝库\"。",
-        "这里是各种机械、化学与神秘玩意的集中地！",
-        "我才刚签下租约没多久，不过我可没打算把这地方收拾好。",
+        "\uF008我们现在身处大名鼎鼎的\"奇珍异宝藏宝库\"。",
+        "\uF007这里是各种机械、化学与神秘玩意的集中地！",
+        "\uF003我才刚签下租约没多久，不过我可没打算把这地方收拾好。",
         "东西只要还能用，就没必要去修它，对吧？",
-        "至于具体位置呢……我们位于某地，座落在某时。"
+        "\uF00C至于具体位置呢……我们位于某地，座落在某时。"
     ],
     "trinketsMenu.dialogue.talk.offers": [
-        "我这儿提供各式各样的商品与服务。",
-        "像是玩具、古董机器、于法律边缘的武器……",
-        "我还可以帮你拟定契约、签署文件，甚至升级你的武器！",
-        "不过，唯独有一样东西我不提供……",
-        "我不提供「表演」类的服务。",
-        "我这人……比较害羞嘛……",
-        "但如果还有什么需要帮忙的，随时来找找我吧～"
+        "\uF003我这儿提供各式各样的商品与服务。",
+        "\uF008像是玩具、古董机器、于法律边缘的武器……",
+        "\uF009我还可以帮你拟定契约、签署文件，甚至升级你的武器！",
+        "\uF003不过，唯独有一样东西我不提供……",
+        "\uF00A我不提供「表演」类的服务。",
+        "\uF00D我这人……比较害羞嘛……",
+        "\uF004但如果还有什么需要帮忙的，随时来找找我吧～"
     ],
     "trinketsMenu.dialogue.talk.favoriteItem": [
-        "我最喜欢的东西绝对是*自动点唱机*。",
+        "\uF007我最喜欢的东西绝对是*自动点唱机*。",
         "因为不仅每个齿轮和线路都是我从零开始制作的，连音乐也是我创作的！",
         "绝对是我的毕生杰作。有时候连我自己都舍不得它……",
-        "不过你要是拿走也没关系。我家里还有好几个呢。"
+        "\uF003不过你要是拿走也没关系。\uF00E我家里还有好几个呢。"
     ],
     "trinketsMenu.dialogue.talk.maxPressure": [
-        "哦，真是个奇怪的问题～",
+        "\uF00E哦，真是个奇怪的问题～",
         "这到底是什么意思～……",
+        "\uF00F……",
+        "\uF010……",
+        "\uF00D三。"
+    ],
+    "trinketsMenu.dialogue.talk.shopAge": [
+        "\uF00A你很清楚绝对不能问女人的年纪—",
+        "\uF00B喔，你是说这家店开了多久啊……\uF003那既然这样……",
+        "\uF00E我才刚把这里整理好，所以……嗯……\uF003%1天吧。",
+        "随着时间推移，一切只会变得越来越好……或者越来越糟，\uF00E谁知道呢？"
+    ],
+    "trinketsMenu.dialogue.talk.knowWhoIAm": [
+        "\uF012……當然知道啊。"
+    ],
+    "trinketsMenu.dialogue.talk.whatYouBuying": [
+        "\uF00A什么？不？",
+        "\uF012我不向顾客买东西，我卖东西。",
+        "\uF003如果你想卖东西，就开一家店，就像我一样！",
+        "\uF00E或者……你可以像……他们一样出卖你的身体～"
+    ],
+    "trinketsMenu.dialogue.talk.tipsAndTricks": [
+        "\uF003我其实不太擅长给你各种技巧和窍门。",
+        "\uF00C但我可以给你一些人生建议，听我说：",
+        "\uF007当你99%确定自己注定要失败时，最好的办法就是轰轰烈烈地去做～",
+        "\uF008说不定还会对你有利呢！"
+    ],
+    "trinketsMenu.dialogue.talk.whoIsAjuniga": [
+        "\uF00B家伙，你真的不知道吗？",
+        "\uF012大家都知道Ajuñiga啊，除非你不是这里出生的人。",
+        "\uF003既然你想听听神学课，那我就说给你听吧：",
+        "\uF011话说Ajuñiga负责看管一座非常高大的塔，人们原本在里面和平共处。",
+        "后来有两个小屁孩破坏了祂的一幅画像，结果整座塔就这么崩塌了。",
+        "情况变得非常糟糕，大家甚至开始无法理解彼此了。",
+        "大家四散到世界各地，据说直到今天，Ajuñiga都还在努力试着让我们重新团聚……",
+        "\uF012这大家都知道吧？这可是常识。",
+        "\uF003除非……你其实曾经*亲眼见过祂。*"
+    ],
+    "trinketsMenu.dialogue.talk.berryJuice": [
+        "我跟你说，那东西可真够可怕的。",
+        "\uF00B只要一滴，就能让你的皮肤染色一整周，不管你怎么搓都洗不掉。",
+        "\uF00A我曾经误以为是汽水喝过。",
+        "结果肚子缝了好几针……",
+        "\uF00F所以……小心点，好吗？"
+    ],
+    "trinketsMenu.dialogue.talk.inflateYourself": [
+        "\uF00E如果你是指那种专门用来搞这类事情的装置，我有几个。",
+        "\uF003我发明了一种东西，可以装在淋浴热水器上。",
+        "它能增加水压，这样你就能同时让软管和花洒头都有水可用了。",
+        "\uF014所以当我一边洗着温水澡一边玩的时候，肚子就能保持湿润又舒服～",
+        "\uF015如果接着再用脚踏车打气筒充气，我什至能感觉到肚子随着每一次打气而咕噜咕噜地鼓起来呢～",
+        "有时候如果用氦气来充，气体会一路窜到喉咙，害我一直打嗝停不下来～",
         "……",
-        "……",
-        "三。"
+        "\uF016糟糕我是不是说太多了当作没听到——"
+    ],
+    "trinketsMenu.dialogue.talk.source": [
+        "\uF007这些小玩意都是我的发明！\uF003嗯，一部分是。",
+        "其他的都是我打零工的时候偶然发现的。",
+        "我得到许可了吗？\uF00C那是商业机密哦～",
+        "\uF00E从别的地方找来的东西总是更好～"
+    ],
+    "trinketsMenu.dialogue.talk.discounts": [
+        "\uF00E呵呵呵～当然～",
+        "\uF00A不能。"
     ],
 
+    "trinketsMenu.shopMenu.label": "商店",
+    "trinketsMenu.extrasMenu.label": "额外",
     "trinketsMenu.shopMenu.title": "选购饰品！",
     "trinketsMenu.shopMenu.description": "选择一件物品以查看其价格。",
     "trinketsMenu.shopMenu.purchase": "购买！",
     "trinket.contractSynda.name": "匆忙签名的演员合约",
     "trinket.contractSynda.description": "解锁鲜西娅・达阿斯。",
-    "trinket.contractSynda.dialogue": "这小姐说她需要钱动手术。不过，她看起来也挺迷人呢～",
+    "trinket.contractSynda.dialogue": "\uF011这小姐说她需要钱动手术。\uF00C不过，她看起来也挺迷人呢～",
     "trinket.contractJacob.name": "伪造的演员合约",
     "trinket.contractJacob.description": "解锁雅各布・哥丁顿。",
-    "trinket.contractJacob.dialogue": "签名看起来像是伪造的。你确定他想加入吗？",
+    "trinket.contractJacob.dialogue": "\uF011签名看起来像是伪造的。\uF012你确定他想加入吗？",
     "trinket.contractDrey.name": "草写的演员合约",
     "trinket.contractDrey.description": "解锁德雷・史嘉莉。",
-    "trinket.contractDrey.dialogue": "你之前给过她钱吗？我猜她这是在回报你呢。",
+    "trinket.contractDrey.dialogue": "\uF012你之前给过她钱吗？\uF003我猜她这是在回报你呢。",
     "trinket.contractLephore.name": "精心签署的演员合约",
     "trinket.contractLephore.description": "解锁雷福尔・弗鲁蒂格。",
-    "trinket.contractLephore.dialogue": "上面写她是以前的成员。很高兴看到她想再次加入呢～",
+    "trinket.contractLephore.dialogue": "\uF011上面写她是以前的成员。\uF003很高兴看到她想再次加入呢～",
     "trinket.contractBun.name": "电子签署的演员合约",
     "trinket.contractBun.description": "解锁小邦。",
-    "trinket.contractBun.dialogue": "他看起来就像那种空有外表、毫无才艺的\"网红预备役\"，笑死。",
+    "trinket.contractBun.dialogue": "\uF00E他看起来就像那种空有外表、毫无才艺的\"网红预备役\"，笑死。",
     "trinket.permitLab.name": "打字书写的拍摄许可证",
     "trinket.permitLab.description": "解锁紫甄实验室。",
-    "trinket.permitLab.dialogue": "听说这间实验室没有遵守工作安全条例……",
+    "trinket.permitLab.dialogue": "\uF012听说这间实验室没有遵守工作安全条例……",
     "trinket.permitBeach.name": "沙子覆盖的拍摄许可证",
     "trinket.permitBeach.description": "解锁红椒海滩度假村。",
-    "trinket.permitBeach.dialogue": "你一定要去夜总会看看哦～不过我自己是比较喜欢海滩。",
+    "trinket.permitBeach.dialogue": "\uF008你一定要去夜总会看看哦～\uF00C不过我自己是比较喜欢海滩。",
     "trinket.permitStripclub.name": "萤光闪烁的拍摄许可证",
     "trinket.permitStripclub.description": "解锁霓虹气球俱乐部。",
-    "trinket.permitStripclub.dialogue": "你在里面到底在拍什么呀，真的淘气～",
+    "trinket.permitStripclub.dialogue": "\uF014你在里面到底在拍什么呀，真的淘气～",
     "trinket.canisterWater.name": "湿淋淋的气枪用罐",
     "trinket.canisterWater.description": "解锁水（填充物）。",
-    "trinket.canisterWater.dialogue": "他们到底是怎么把那么多水，塞进这颗小小的颗粒里的！",
+    "trinket.canisterWater.dialogue": "\uF00B他们到底是怎么把那么多水，塞进这颗小小的颗粒里的！",
     "trinket.canisterSoda.name": "香甜的气枪用罐",
     "trinket.canisterSoda.description": "解锁苏打水（填充物）。",
-    "trinket.canisterSoda.dialogue": "橙味汽水……嗯……",
+    "trinket.canisterSoda.dialogue": "\uF003橙味汽水……嗯……",
     "trinket.canisterSlime.name": "黏糊糊的气枪用罐",
     "trinket.canisterSlime.description": "解锁史莱姆（填充物）。",
-    "trinket.canisterSlime.dialogue": "这是我在实验室里找到的……来自犯罪现场……别问了……",
+    "trinket.canisterSlime.dialogue": "\uF00A这是我在实验室里找到的……\uF010来自犯罪现场……\uF00A别问了……",
     "trinket.canisterBerry.name": "生化危害的气枪用罐",
     "trinket.canisterBerry.description": "解锁史莱姆（填充物）。",
-    "trinket.canisterBerry.dialogue": "這完全不安全。連標籤上都寫著它經過強烈輻射照射。",
+    "trinket.canisterBerry.dialogue": "\uF012這完全不安全。連標籤上都寫著它經過強烈輻射照射。",
     "trinket.artifactStageMusic.name": "自动点唱机",
     "trinket.artifactStageMusic.description": "解锁背景专属音乐。（可透过选项菜单存取。）",
-    "trinket.artifactStageMusic.dialogue": "里面收录了我亲手制作的混音作品哦～它会根据你身处的环境，自动变换音乐！",
+    "trinket.artifactStageMusic.dialogue": "\uF007里面收录了我亲手制作的混音作品哦～\uF008它会根据你身处的环境，自动变换音乐！",
     "trinket.artifactRubbing.name": "机㭜手套",
     "trinket.artifactRubbing.description": "解锁揉肚。（可透过选项菜单存取。）",
-    "trinket.artifactRubbing.dialogue": "它可以在半空悬浮！就像某种……幽灵手一样～",
+    "trinket.artifactRubbing.dialogue": "\uF00C它可以在半空悬浮！\uF003就像某种……幽灵手一样～",
     "trinket.artifactPlayerCountSlider.name": "打卡机",
     "trinket.artifactPlayerCountSlider.description": "解锁玩家人数滑杆。",
-    "trinket.artifactPlayerCountSlider.dialogue": "虽然看起来有点过时，但在派对游戏里相当有用呢！",
+    "trinket.artifactPlayerCountSlider.dialogue": "\uF00C虽然看起来有点过时，但在派对游戏里相当有用呢！",
     "trinket.artifactStageRules.name": "谜之药水",
     "trinket.artifactStageRules.description": "解锁背景专属的游戏规则。（可透过选项菜单存取。）",
-    "trinket.artifactStageRules.dialogue": "从各处随手找来的东西做成的～"
+    "trinket.artifactStageRules.dialogue": "\uF00E从各处随手找来的东西做成的～"
 }

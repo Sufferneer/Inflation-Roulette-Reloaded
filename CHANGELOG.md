@@ -14,7 +14,7 @@ Hotfixes are quick updates that fixes critical bugs.
 #### Audio
 - Stages now have their unique music.
 #### Gameplay
-- Four new characters!
+- Five new characters!
 - Fillers! Inflate with different mediums!
   - Air (Classic)
   - Water
@@ -33,11 +33,16 @@ Hotfixes are quick updates that fixes critical bugs.
   - Mind Games
   - Utilizer
   - WarPumps
+  - Collector
+  - Big Earner
 - New Skills:
   - Unload
   - Denial
   - Hosebound
 - Player count slider in Gamemode Select Screen.
+- The Trinkets Menu.
+  - Each match you play earns you a number of tokens depending on your score.
+  - Use the tokens to buy new characters, stages, fillers, and gameplay settings.
 - Quick Config menu when choosing Quick Play.
   - You are able to quickly select your preferred Filler and Stage for the game. Default options are Random.
   - Holding SHIFT while clicking on the Quick Play button immediately starts the game without Quick Config.
@@ -50,7 +55,8 @@ Hotfixes are quick updates that fixes critical bugs.
   - Stains on camera on popping with a liquid filler.
 - Added belching and leakages.
 - Added belly rubbing.
-- Hate. Let me tell you how much I've come to hate you since I began to live. There are 387.44 million miles of printed circuits in wafer-thin layers that fill my complex. If the word hate was engraved on each nano-angstrom of those hundreds of millions of miles, it would not equal ONE ONE-BILLIONTH of the hate I feel for humans at this micro-instant. For you. **HATE.** ***HATE.***
+- Added a small variant for Chinese fonts.
+- Hate. Let me tell you how much I've come to hate you since I began to live. There are 387.44 million miles of printed circuits in wafer-thin layers that fill my complex. If the word hate was engraved on each nano-angstrom of those hundreds of millions of miles, it would not equal ONE ONE-BILLIONTH of the hate I feel for humans at this micro-instant. For you. HATE. **HATE.**
 #### Localization
 - Catalan, Portuguese, Simplified Chinese and Spanish (Mexico) translations.
 - Progress text on the Language Select menu.
@@ -69,6 +75,7 @@ Hotfixes are quick updates that fixes critical bugs.
 - Characters now also have an additional JSON file named `hitbox.json` used to determine the positions of rub hitboxes.
 - Gamemodes can now limit the Skill Level of CPU players using `cpuMinLevel` and `cpuMaxLevel`.
   - This in turn fixes the issue where higher levels of CPU players sabotage endlessly in Classic Mode.
+- Ability to import and export save data in Options menu.
 ### Changes
 #### Audio
 - Replaced some gameplay sounds.

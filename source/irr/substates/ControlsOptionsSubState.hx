@@ -16,6 +16,8 @@ import irr.backend.Preferences;
 import flixel.input.keyboard.FlxKey;
 import irr.backend.Utilities;
 import irr.backend.Controls;
+import irr.ui.plugins.Tooltip;
+import irr.ui.SuffState;
 
 class ControlsOptionsSubState extends SuffSubState {
 	var bg:FlxSprite;
@@ -92,6 +94,15 @@ class ControlsOptionsSubState extends SuffSubState {
 
 		addHeading('danger');
 		var resetButton:SuffButton = new SuffButton(0, controlsY, Language.getPhrase('option.resetToDefault.name'), 480, 96);
+		resetButton.onClick = function() {
+			openSubState(new DangerChoicePrompt(
+				Language.getPhrase('resetKeybindsMenu.prompt'),
+				function() {
+					Preferences.resetKeybinds();
+					exitOptionsMenu();
+				}
+			));
+		}
 		resetButton.x = (FlxG.width - resetButton.width) / 2;
 		controlsGroup.add(resetButton);
 

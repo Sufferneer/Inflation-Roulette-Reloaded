@@ -132,7 +132,7 @@ class Preferences {
 	public static function resetKeybinds() {
 		var save:FlxSave = new FlxSave();
 		save.bind('controlsV2', Utilities.getSavePath());
-		save.data.keybinds = defaultKeybinds;
+		save.data.keybinds = keybinds = defaultKeybinds.copy();
 		save.flush();
 	}
 
