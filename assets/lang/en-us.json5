@@ -1036,7 +1036,7 @@
 		"\uF00BJust one drop of those can stain your skin for an entire week, no matter how much you try to scrub it off.",
 		"\uF00AI once drank some thinking it was soda.",
 		"Ended up getting stitches for my belly...",
-		"\uF00FJust... handle them with care, alright?"
+		"\uF00FJust... handle it with care, alright?"
 	],
 	"trinketsMenu.dialogue.talk.inflateYourself": [
 		"\uF00EIf you're talking about any contraptions for that specific purpose, then I got a few.",
@@ -1072,7 +1072,7 @@
 	"trinket.contractJacob.dialogue": "\uF011That signature looks forged. \uF012Are you sure he wanna join this?",
 	"trinket.contractDrey.name": "Curly Signed Cast Contract",
 	"trinket.contractDrey.description": "Unlocks Drey Scarlet.",
-	"trinket.contractDrey.dialogue": "\uF012Did you gave her money before? \uF003I guess she's doing this in return.",
+	"trinket.contractDrey.dialogue": "\uF012Have you given her money before? \uF003I guess she's doing this in return.",
 	"trinket.contractLephore.name": "Neatly Signed Cast Contract",
 	"trinket.contractLephore.description": "Unlocks Lephore Frutiger.",
 	"trinket.contractLephore.dialogue": "\uF011Says here she's a past member. \uF003Glad seeing her wanting to join again~",
