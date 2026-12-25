@@ -34,6 +34,10 @@ import tjson.TJSON as Json;
 import haxe.DynamicAccess;
 import irr.backend.Achievements;
 import irr.backend.Trinkets;
+#if android
+import extension.filesave.FileSave;
+import irr.backend.AndroidUtil;
+#end
 
 class OptionsSubState extends SuffSubState {
 	public static var notInGame:Bool = true;
@@ -374,66 +378,32 @@ class OptionsSubState extends SuffSubState {
 		#end
 
 		if (notInGame) {
-			#if _ALLOW_FILE_CREATION
 			createHeading('save');
 			createButtonOption('importSaveData', function() {
+				#if mobile
+				importSaveData(function() {
+					return File.getContent(AndroidUtil.getPath() + 'irr_saveFile.json');
+				}, true);
+				#elseif (desktop || html5)
 				var fileDialog = new FileDialogHandler();
 				fileDialog.open(null, Language.getPhrase('option.importSaveData.name'), [new FileFilter('JSON', 'json')], function () {
-					openSubState(new DangerChoicePrompt(Language.getPhrase('overrideSave.prompt'), function() {
-						var backupAchievements:Map<String, Dynamic> = Achievements.progress.copy();
-						var backupTrinkets:Map<String, Bool> = Trinkets.progress.copy();
-						var backupCoins:Int = Trinkets.coins;
-						var backupUnlockedTrinketsMenu:Bool = Trinkets.unlockedTrinketsMenu;
-						var backupVisitedTrinketsMenu:Bool = Trinkets.visitedTrinketsMenu;
-						var backupShopkeeperAskedQuestions:Array<String> = Trinkets.shopkeeperAskedQuestions.copy();
-						try {
-							var rawJson = File.getContent(fileDialog.path);
-							var saveData:DynamicAccess<Dynamic> = Json.parse(rawJson);
-							var achievementData:DynamicAccess<Dynamic> = saveData.get('achievements');
-							if (achievementData != null) {
-								for (key => value in achievementData)
-									Achievements.progress[key] = value;
-							}
-							var trinketsData:DynamicAccess<Bool> = saveData.get('trinkets');
-							if (trinketsData != null) {
-								for (key => value in trinketsData)
-									Trinkets.progress[key] = value;
-							}
-							var coinData:Int = saveData.get('coins');
-							Trinkets.coins = coinData ?? 0;
-							var unlockedTrinketsMenuData:Bool = saveData.get('unlockedTrinketsMenu');
-							Trinkets.unlockedTrinketsMenu = unlockedTrinketsMenuData ?? false;
-							var visitedTrinketsMenuData:Bool = saveData.get('visitedTrinketsMenu');
-							Trinkets.visitedTrinketsMenu = visitedTrinketsMenuData ?? false;
-							var shopkeeperAskedQuestionsData:Array<String> = saveData.get('shopkeeperAskedQuestions');
-							Trinkets.shopkeeperAskedQuestions = shopkeeperAskedQuestionsData;
-
-							FlxG.save.data.achievements = Achievements.progress;
-							FlxG.save.data.trinkets = Trinkets.progress;
-							FlxG.save.data.coins = Trinkets.coins;
-							FlxG.save.data.unlockedTrinketsMenu = Trinkets.unlockedTrinketsMenu;
-							FlxG.save.data.visitedTrinketsMenu = Trinkets.visitedTrinketsMenu;
-							FlxG.save.data.shopkeeperAskedQuestions = Trinkets.shopkeeperAskedQuestions;
-							FlxG.save.flush();
-						} catch(e:Dynamic) {
-							Achievements.progress = backupAchievements;
-							Trinkets.progress = backupTrinkets;
-							Trinkets.coins = backupCoins;
-							Trinkets.unlockedTrinketsMenu = backupUnlockedTrinketsMenu;
-							Trinkets.visitedTrinketsMenu = backupVisitedTrinketsMenu;
-							Trinkets.shopkeeperAskedQuestions = backupShopkeeperAskedQuestions;
-							openSubState(new ErrorPrompt('Error importing save JSON:\n\n' + e + '\n\nAll overrides mid-way are reversed.'));
-						}
-					}));
+					importSaveData(function() {
+						return File.getContent(fileDialog.path);
+					});
 				});
+				#end
 			});
 			createButtonOption('exportSaveData', function() {
 				var save = new FlxSave();
 				save.bind('game', Utilities.getSavePath());
+				var rawData:String = haxe.Json.stringify(save.data, '\t');
+				#if mobile
+				File.saveContent(AndroidUtil.getPath() + 'irr_saveFile.json', rawData);
+				#elseif (desktop || html5)
 				var fileDialog = new FileDialogHandler();
-				fileDialog.save('irr_saveData.json', haxe.Json.stringify(save.data, '\t'));
+				fileDialog.save('irr_saveData.json', rawData);
+				#end
 			});
-			#end
 			createHeading('danger');
 			createButtonOption('resetToDefault', function() {
 				openSubState(new DangerChoicePrompt(
@@ -529,6 +499,60 @@ class OptionsSubState extends SuffSubState {
 		} else {
 			PlayState.instance.camHUD.visible = !Preferences.data.hideHUD;
 		}
+	}
+
+	function importSaveData(rawDataFunc:Void->String #if mobile , mobile:Bool = false #end) {
+		var prompt:String = Language.getPhrase('overrideSave.prompt');
+		#if mobile
+		if (android)
+			prompt = Language.getPhrase('overrideSave.prompt.mobilePrefix', [AndroidUtil.getPath() + 'irr_saveFile.json']) + '\n\n' + prompt;
+		#end
+		openSubState(new DangerChoicePrompt(prompt, function() {
+			final backupAchievements:Map<String, Dynamic> = Achievements.progress.copy();
+			final backupTrinkets:Map<String, Bool> = Trinkets.progress.copy();
+			final backupCoins:Int = Trinkets.coins;
+			final backupUnlockedTrinketsMenu:Bool = Trinkets.unlockedTrinketsMenu;
+			final backupVisitedTrinketsMenu:Bool = Trinkets.visitedTrinketsMenu;
+			final backupShopkeeperAskedQuestions:Array<String> = Trinkets.shopkeeperAskedQuestions.copy();
+			try {
+				final rawData = rawDataFunc();
+				final saveData:DynamicAccess<Dynamic> = Json.parse(rawData);
+				final achievementData:DynamicAccess<Dynamic> = saveData.get('achievements');
+				if (achievementData != null) {
+					for (key => value in achievementData)
+						Achievements.progress[key] = value;
+				}
+				final trinketsData:DynamicAccess<Bool> = saveData.get('trinkets');
+				if (trinketsData != null) {
+					for (key => value in trinketsData)
+						Trinkets.progress[key] = value;
+				}
+				final coinData:Int = saveData.get('coins');
+				Trinkets.coins = coinData ?? 0;
+				final unlockedTrinketsMenuData:Bool = saveData.get('unlockedTrinketsMenu');
+				Trinkets.unlockedTrinketsMenu = unlockedTrinketsMenuData ?? false;
+				final visitedTrinketsMenuData:Bool = saveData.get('visitedTrinketsMenu');
+				Trinkets.visitedTrinketsMenu = visitedTrinketsMenuData ?? false;
+				final shopkeeperAskedQuestionsData:Array<String> = saveData.get('shopkeeperAskedQuestions');
+				Trinkets.shopkeeperAskedQuestions = shopkeeperAskedQuestionsData;
+
+				FlxG.save.data.achievements = Achievements.progress;
+				FlxG.save.data.trinkets = Trinkets.progress;
+				FlxG.save.data.coins = Trinkets.coins;
+				FlxG.save.data.unlockedTrinketsMenu = Trinkets.unlockedTrinketsMenu;
+				FlxG.save.data.visitedTrinketsMenu = Trinkets.visitedTrinketsMenu;
+				FlxG.save.data.shopkeeperAskedQuestions = Trinkets.shopkeeperAskedQuestions;
+				FlxG.save.flush();
+			} catch(e:Dynamic) {
+				Achievements.progress = backupAchievements;
+				Trinkets.progress = backupTrinkets;
+				Trinkets.coins = backupCoins;
+				Trinkets.unlockedTrinketsMenu = backupUnlockedTrinketsMenu;
+				Trinkets.visitedTrinketsMenu = backupVisitedTrinketsMenu;
+				Trinkets.shopkeeperAskedQuestions = backupShopkeeperAskedQuestions;
+				openSubState(new ErrorPrompt('Error importing save JSON:\n\n' + e + '\n\nAll changes are reversed.'));
+			}
+		}));
 	}
 
 	var allowMouseScrolling:Bool = true;

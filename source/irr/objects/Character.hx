@@ -334,12 +334,7 @@ class Character extends FlxSprite {
 			} else
 				discoloration.useMask = true;
 			discoloration.setMask(maskFrames.get(animToMask.get(animName)));
-			discoloration.setFrameBounds(
-				frame.uv.left,
-				frame.uv.top,
-				frame.uv.right,
-				frame.uv.bottom
-			);
+			discoloration.setFrameBounds(this.frame);
 		});
 
 		playAnim('idle');

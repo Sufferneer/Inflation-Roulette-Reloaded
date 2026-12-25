@@ -302,6 +302,7 @@
 	"option.enableStageRules.description": "啟用僅限當前背景的遊戲規則。",
 
 	"overrideSave.prompt": "這將覆蓋所有的成就進度與飾品購買紀錄。\n確定要繼續嗎？",
+	"overrideSave.prompt.mobilePrefix": "遊戲將嘗試開啟位於以下位置的檔案：\n%1\n請確認該檔案確實位於此位置。",
 	"resetSave.prompt": "這將重置所有的成就進度與飾品購買紀錄。\n確定要繼續嗎？",
 	"resetOptionsMenu.prompt": "這將把所有選項重置為初始狀態，包含所有的快捷鍵與設定。\n確定要繼續嗎？",
 	"resetKeybindsMenu.prompt": "這將把所有的快捷鍵重置為初始狀態。\n確定要繼續嗎？",

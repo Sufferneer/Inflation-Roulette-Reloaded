@@ -6,6 +6,7 @@ import extension.androidtools.os.Environment;
 import extension.androidtools.Tools;
 import extension.androidtools.Settings;
 import flixel.FlxG;
+import sys.FileSystem;
 #end
 
 class AndroidUtil {
@@ -18,6 +19,8 @@ class AndroidUtil {
 		else {
 			androidDirectory = Environment.getExternalStorageDirectory() + '/.' + FlxG.stage.application.meta.get('file');
 			trace('Android directory: $androidDirectory');
+			if (!FileSystem.exists(androidDirectory))
+				FileSystem.createDirectory(androidDirectory);
 			return androidDirectory + '/';
 		}
 		#else

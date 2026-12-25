@@ -11,12 +11,15 @@
 	<section if="android">
 		<architecture name="arm64"/>
 		<haxelib name="extension-androidtools"/>
+		<haxelib name="extension-file-save"/>
 		<haxeflag name="-dce" value="full" />
 		<haxeflag name="--macro" value="include('extension.androidtools')" />
 		<template path="templates/android"/>
 		<config:android mininum-sdk-version="21"/>
 		<config:android target-sdk-version="32"/>
 		<config:android permission="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+		<config:android permission="android.permission.WRITE_EXTERNAL_STORAGE" />
+		<config:android permission="android.permission.READ_EXTERNAL_STORAGE" />
 		<config:android attribute="android:requestLegacyExternalStorage=&quot;true&quot;"/>
 		<config:android layoutInDisplayCutoutMode="shortEdges" />
 		<config:android>
@@ -158,10 +161,6 @@
 	<haxedef name="HXCPP_STACK_LINE"/>
 	<haxedef name="HXCPP_STACK_TRACE"/>
 	<haxedef name='no-deprecation-warnings' />
-	
-	<!--Macro fixes-->
-	<!--<haxeflag name="--macro" value="allowPackage('flash')" />-->
-	<!--<haxeflag name="--macro" value="include('my.pack')" />-->
 
 	<!-- _________________________________ Custom _______________________________ -->
 

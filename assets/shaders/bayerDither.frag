@@ -1,9 +1,9 @@
-const mat4x4 threshold = mat4x4(
-	0., 8., 2., 10.,
-	12., 4., 14., 6.,
-	3., 11., 1., 9.,
-	15., 7., 13., 5.
-);
+const mat4x4 bayer4x4 = mat4x4(
+	0.0,  8.0,  2.0,  10.0,
+	12.0, 4.0,  14.0, 6.0,
+	3.0,  11.0, 1.0,  9.0,
+	15.0, 7.0,  13.0, 5.0
+) / 16.0;
 const float factor = 2.;
 const vec3 lum = vec3(0.2126, 0.7152, 0.0722);
 const vec3 colors[2] = vec3[2](
@@ -20,8 +20,7 @@ const vec3 colors[2] = vec3[2](
 );
 
 int getClosest(int x, int y, float v) {
-    mat4x4 thresholdT = transpose(threshold);
-    float t = thresholdT[x][y] / 16.;
+    float t = bayer4x4[y][x];
     if (v < t) {
         return 0;
     } else {

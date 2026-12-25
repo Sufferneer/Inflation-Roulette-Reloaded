@@ -20,7 +20,6 @@ import irr.objects.particles.Bloosh;
 import irr.objects.particleEmitters.PopEmitter;
 import irr.objects.particles.BulletShell;
 import irr.objects.particles.PlayerIndicator;
-import irr.backend.RecordingUtil;
 import irr.objects.particles.Liquid;
 import irr.objects.particles.Stain;
 import irr.objects.NPC;
@@ -53,6 +52,7 @@ import irr.backend.Achievements;
 import flixel.addons.transition.FlxTransitionableState;
 import irr.backend.Controls;
 import irr.ui.plugins.CursorHandler;
+import flixel.math.FlxPoint;
 
 class PlayState extends SuffState {
 	public var characterMap:Map<Int, Character> = [];
@@ -144,8 +144,6 @@ class PlayState extends SuffState {
 	public var timerActive:Bool = false;
 
 	public override function create() {
-		RecordingUtil.checkIfRecording();
-
 		Paths.clearStoredMemory();
 
 		currentLiveRoundDamage = Gameplay.currentGamemode.cylinderInitialDamage;
@@ -230,6 +228,17 @@ class PlayState extends SuffState {
 				char.flipX = true;
 			}
 			char.playAnim('idle' + char.currentPressure);
+			// Putting this here instead of the Character class to make it work when characters are flipped
+			var mouth:FlxPoint = char.getParticleOffset('mouth');
+			var navel:FlxPoint = char.getParticleOffset('navel');
+			if (char.discoloration != null) {
+				char.discoloration.setStartingPoints(
+					(char.offset.x + mouth.x) / char.width,
+					(char.offset.y + mouth.y) / char.height,
+					(char.offset.x + navel.x) / char.width,
+					(char.offset.y + navel.y) / char.height
+				);
+			}
 
 			char.cpuControlled = Gameplay.cpuControlled[i];
 			char.cpuSkillLevel = Gameplay.cpuLevel[i];

@@ -5,16 +5,16 @@ import irr.objects.Character;
 import irr.backend.Gameplay;
 import irr.backend.Filler;
 import irr.ui.SuffState;
-import flixel.group.FlxGroup;
 import flixel.FlxCamera;
 import flixel.FlxG;
 import irr.backend.Controls;
+import flixel.group.FlxContainer;
 
 class DiscolorationTestState extends SuffState {
 	var exiting:Bool = false;
 	var exitButton:SuffIconButton;
 
-	var characterGroup:FlxTypedGroup<Character>;
+	var characterGroup:FlxTypedContainer<Character>;
 	
 	var camGame:FlxCamera;
 	var camHUD:FlxCamera;
@@ -33,12 +33,9 @@ class DiscolorationTestState extends SuffState {
 
 		Gameplay.currentFiller = new Filler('berry');
 
-		characterGroup = new FlxTypedGroup<Character>();
-		for (index => charId in Gameplay.unlockedCharacterList) {
-			var firstX = FlxG.width / 2 - (Gameplay.unlockedCharacterList.length - 1) / 2 * 200;
-			var character = new Character(charId, firstX + index * 200, FlxG.height * 0.825);
-			characterGroup.add(character);
-		}
+		characterGroup = new FlxTypedContainer<Character>();
+		var character = new Character(FlxG.random.getObject(Gameplay.globalCharacterList), FlxG.width / 2, FlxG.height * 0.825);
+		characterGroup.add(character);
 		add(characterGroup);
 		FlxG.camera.zoom = 0.825;
 
@@ -80,5 +77,8 @@ class DiscolorationTestState extends SuffState {
 				for (char in characterGroup) char.currentPressure -= 1;
 			for (char in characterGroup) char.playAnim('shocked');
 		}
+
+		if (FlxG.mouse.wheel != 0)
+			FlxG.camera.zoom += FlxG.mouse.wheel * 0.0625;
 	}
 }

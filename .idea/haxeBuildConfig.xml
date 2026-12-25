@@ -66,6 +66,9 @@
               <DefineState>
                 <option name="name" value="openfl_dynamic" />
               </DefineState>
+              <DefineState>
+                <option name="name" value="android" />
+              </DefineState>
             </list>
           </option>
         </BuildFileOverrides>

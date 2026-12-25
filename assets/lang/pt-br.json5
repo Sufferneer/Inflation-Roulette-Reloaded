@@ -124,8 +124,8 @@
 
 	"extrasMenu.windowDisplay": "Extras",
 	"extrasMenu.title": "CONTEÚDO EXTRA",
-	"extrasMenu.gallery": "Galeria",
-	"extrasMenu.jukebox": "Jukebox",
+	"trinketsMenu.extrasMenu.gallery": "Galeria",
+	"trinketsMenu.extrasMenu.jukebox": "Jukebox",
 
 	"debugText.framerate": "FPS",
 	"debugText.gcMemory": "GC RAM",
@@ -305,7 +305,7 @@
 	"option.checkForUpdates.name": "Procurar Atualizações",
 	"option.checkForUpdates.description": "Automaticamente buscar por atualizações do jogo durante a inicialização.",
 	"option.enableDebugKeybinds.name": "Teclas de Desenvolvedor",
-	"option.enableDebugKeybinds.description": "Ativar teclas de desenvolvedor.",
+	"option.enableDebugKeybinds.description": "Ativar teclas de desenvolvedor no PC.",
 	"option.showDebugText.name": "Texto de Depuração",
 	"option.showDebugText.description": "Exibe informação de depuração no canto superior esquerdo da tela",
 	"option.showFramerateOnDebugText.name": "Framerate",
@@ -326,6 +326,7 @@
 	"option.enableStageRules.description": "Ativida modificadores de jogo exlusivos pro palco atual.",
 
 	"overrideSave.prompt": "Isso vai sobrescrever todo o progresso nas consquistas e bugigangas compradas.\nTem certeza que quer continuar?",
+	"overrideSave.prompt.mobilePrefix": "O jogo vai tentar abrir o arquivo no diretório:\n%1\nGaranta que esse arquivo esteja nessa exata localização.",
 	"resetSave.prompt": "Isso vai resetar todo o progresso nas consquistas e bugigangas compradas.\nTem certeza que quer continuar?",
 	"resetOptionsMenu.prompt": "Isso vai resetar todas as opções para o seu estado inicial, incluindo todas as teclas e configurações.\nTem certeza que quer continuar?",
 	"resetKeybindsMenu.prompt": "Isso vai resetar todas as teclas para o seu estado original.\nTem certeza que quer continuar?",
@@ -897,7 +898,7 @@
 		"\uF007Você também pode ouvir a música que eu mesma compus! Eu trabalhei muito duro nelas~",
 		"\uF000\uF008Beleza, agora vai! Bisbilhote o lugar, leia coisas, escute minha música, e se estiver pronto pra gastar uma grana, compre minhas bugigangas! Estarei esperando~"
 	],
-	"trinketsMenudialogue.open": [
+	"trinketsMenu.dialogue.open": [
 		"\uF00CBem-vinde!",
 		"\uF00COoooi~",
 		"\uF003Quer dar uma escutada na minha mixtape?",
@@ -942,17 +943,20 @@
 		"\uF00ASe você não me ouviu da última vez...",
 		"\uF00AMe deixa repetir isso..."
 	],
+	"trinketsMenu.talk.pageFooter": "Page %1 of %2",
 	"trinketsMenu.talk.question.format": "* %1",
+
+	// Try to keep questions under 24 characters long.
 	"trinketsMenu.talk.question.whoAreYou": "Quem é você?",
 	"trinketsMenu.talk.question.whereAreWe": "Onde estamos?",
 	"trinketsMenu.talk.question.offers": "O que você oferece?",
 	"trinketsMenu.talk.question.favoriteItem": "Qual seu item favorito?",
 	"trinketsMenu.talk.question.maxPressure": "Qual sua pressão máxima?",
-	"trinketsMenu.talk.question.howOld": "Qual a idade desse lugar?",
-	"trinketsMenu.talk.question.whoAmI": "Quem sou eu?",
+	"trinketsMenu.talk.question.shopAge": "Qual a idade desse lugar?",
+	"trinketsMenu.talk.question.knowWhoIAm": "Você sabe quem eu sou?",
 	"trinketsMenu.talk.question.whatYouBuying": "O que vai comprar?",
 	"trinketsMenu.talk.question.tipsAndTricks": "Você tem alguma dica?",
-	"trinketsMenu.talk.question.ajuniga": "Quem é Ajuñiga?",
+	"trinketsMenu.talk.question.whoIsAjuniga": "Quem é Ajuñiga?",
 	"trinketsMenu.talk.question.berryJuice": "Suco de mirtilo irradiado?",
 	"trinketsMenu.talk.question.inflateYourself": "Você se infla?",
 	"trinketsMenu.talk.question.source": "Onde você arrumou essas coisas?",
@@ -982,7 +986,7 @@
 		"\uF004Mas se precisar de qualquer ajuda que não seja isso, é só prender o grito~"
 	],
 	"trinketsMenu.dialogue.talk.favoriteItem": [
-		"\uF007Meu item favorito aqui definitivamente é a *Jukebox Automática*.",
+		"\uF007Meu item favorito aqui definitivamente é a *Jukebox Dinâmica*.",
 		"Por que eu não fiz fiz cada engrenagem e fiação do zero, mas também porque eu compus a música!",
 		"Definitivamente minha obra-prima. Até eu odeio vê-la partir às vezes...",
 		"\uF003Mas tá tudo bem se você pegar. \uF00EEu tenho muito mais dessas em casa."
@@ -994,13 +998,74 @@
 		"\uF010...",
 		"\uF00DTrês."
 	],
+	"trinketsMenu.dialogue.talk.shopAge": [
+		"\uF00AVocê sabe muito bem que nunca se deve perguntar a idade de uma mulh-",
+		"\uF00BAh, você quis dizer a lojaaaa... \uF003Bem, nesse caso...",
+		"\uF00EEu realmente ACABEI de arummar esse lugar, então eu \uF011diria... uh... \uF003%1 dias.", // Literally just the number of days since Dec. 23rd 2026.
+		"A coisas só vão melhorar com o passar do tempo~... Ou piorar, \uF00Equem pode dizer?"
+	],
+	"trinketsMenu.dialogue.talk.knowWhoIAm": [
+		"\uF012...Sim?"
+	],
+	"trinketsMenu.dialogue.talk.whatYouBuying": [
+		"\uF00AQue- Não-",
+		"\uF012A gente não compra coisas de clientes, a gente vende coisas-",
+		"\uF003Se você quiser vender coisas, é só abrir uma loja, tipo eu!",
+		"\uF00EOuuuu... você pode vender o seu corpo como... elus~"
+	],
+	"trinketsMenu.dialogue.talk.tipsAndTricks": [
+		"\uF003Eu realmente não sou a melhor garota pra te dar dicas pra o que quer que você esteja fazendo.",
+		"\uF00CMas eu POSSO te dar uns conselhos pra vida, então presta atenção:",
+		"\uF007A melhor coisa que você pode fazer quando tem 99% de certeza que está destinade a falhar, saia com um estouro~",
+		"\uF008Putz, talvez até saia pela culatra e te ajude a sair por cima!"
+	],
+	"trinketsMenu.dialogue.talk.whoIsAjuniga": [
+		"\uF00BCara, sério que você não sabe?",
+		"\uF012Todo mudo conhece Ajuñiga, am enos que você não tenha nascido aqui.",
+		"\uF003Bem se você quiser um cursingho em teologia, aqui vai:",
+		"\uF011Então, Ajuñiga cuida de uma torre muito grande e muito alta, onde todas as criaturas vivem juntas em paz.",
+		"Até que dues caras vandalizaram um Dos seus retratos, e fizerem com que toda a torre desmoronasse.",
+		"A coisas ficaram muito feias, as pessoas não conseguiam mais entender o que as outras falavam.",
+		"Elas se espalharam pelo mundo, e eles dizem que Ajuñiga ainda está tentando nos reunir até os dias de hoje...",
+		"\uF012Todo mundo sabe disso. É conhecimento comum-",
+		"\uF003A menos que... você *O tenha visto antes*.*"
+	],
+	"trinketsMenu.dialogue.talk.berryJuice": [
+		"Eu tô te dizendo aquilo é um negócio horrível.",
+		"\uF00BUma única gota daquilo pode manchar a sua pele por uma semana inteira, não importa o quanto você a esfregue.",
+		"\uF00AUma vez eu bebi um pouco achando que era refrigerante.",
+		"Acabei precisando que dessem pontos na minha barriga...",
+		"\uF00FSó... o manuseie com cuidado, tá bem?"
+	],
+	"trinketsMenu.dialogue.talk.inflateYourself": [
+		"\uF00ESe você tá falando de engenhocas feitas especialmente pra isso, então eu tenho algumas.",
+		"\uF003Eu inventei um dispositivo que você pode instalar no aquecedor do seu chuveiro.",
+		"Ele pressuriza o fluxo d'água o que te permite ter água tanto pra mangueira QUANTO pro chuveiro.",
+		"\uF014Então quando eu faço isso com um banho quente, Minha barriga pode permanecer hidratada e confortável~",
+		"\uF015Se após isso eu faço aquilo com uma bomba de pneu, Eu consigo sentir minha barriga borbulhando a cada bombeada~",
+		"Às vezes quando eu faço isso com hélio, elas sobem pela minha garganta e eu não consigo parar de arrotar~",
+		"...",
+		"\uF016DROGA EU FALEI DEMAIS NÃO FALEI FINGE QUE VOCÊ NÃO OUVIU NADA-"
+	],
+	"trinketsMenu.dialogue.talk.source": [
+		"\uF007Essas geringonças são de invenção minha! \uF003Bem, algumas delas.",
+		"No caso das que não são, eu as encontrei enquanto fazia uns bicos por aí.",
+		"Se eu obtive permissão? \uF00CIsso é um segredo de negócio~",
+		"\uF00EQualquer negócio é melhor quando você o encontra em outro lugar~"
+	],
+	"trinketsMenu.dialogue.talk.discounts": [
+		"\uF00EOhohohohoh~ Mas é claarrroooo~",
+		"\uF00AQue não."
+	],
 
-	"shopMenu.title": "Compre Bugigangas!",
-	"shopMenu.description": "Selecione um item para ver o seu preço.",
-	"shopMenu.purchase": "Comprar!",
+	"trinketsMenu.shopMenu.label": "Loja",
+	"trinketsMenu.extrasMenu.label": "Extras",
+	"trinketsMenu.shopMenu.title": "Compre Bugigangas!",
+	"trinketsMenu.shopMenu.description": "Selecione um item para ver o seu preço.",
+	"trinketsMenu.shopMenu.purchase": "Comprar!",
 	"trinket.contractSynda.name": "Contrato de Elenco Assinado Com Pressa",
 	"trinket.contractSynda.description": "Desbloqueia Synthia \"Synda\" D'Arcy.",
-	"trinket.contractSynda.dialogue": "\uF011A garota diz que quer o dinheiro pra uma cirurgia. \uF00CBom, ela parece atraente o bastante~",
+	"trinket.contractSynda.dialogue": "\uF011A garota diz que quer o dinheiro pra uma cirurgia. \uF00DBom, ela parece atraente o bastante~",
 	"trinket.contractJacob.name": "Contrato de Elenco Forjado",
 	"trinket.contractJacob.description": "Desbloqueia Jacob Goatington.",
 	"trinket.contractJacob.dialogue": "\uF011Essa assinatura parece forjada. \uF012Tem certeza que ele quer fazer parte disso?",
@@ -1021,7 +1086,7 @@
 	"trinket.permitBeach.dialogue": "\uF008Você definitivamente deveria se juntar ao clube noturno~ \uF00CEu pessoalmente gosto da praia até.",
 	"trinket.permitStripclub.name": "Licença de Filmagem Fluorescente)",
 	"trinket.permitStripclub.description": "Desbloqueia Balões Neon.",
-	"trinket.permitStripclub.dialogue": "\uF00BO que é que você tá filmando aí afinal, sua fofura safadinha~",
+	"trinket.permitStripclub.dialogue": "\uF00CO que é que você tá filmando aí afinal, sua fofura safadinha~",
 	"trinket.canisterWater.name": "Cartucho da Arma Encharcado",
 	"trinket.canisterWater.description": "Desbloqueia o enchimento de Água.",
 	"trinket.canisterWater.dialogue": "\uF00BEsses caras de alguma forma socaram toda essa água nessa pelotinha!",

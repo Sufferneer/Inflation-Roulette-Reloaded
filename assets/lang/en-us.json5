@@ -326,6 +326,7 @@
 	"option.enableStageRules.description": "Enables game modifiers exclusive to the current stage.",
 
 	"overrideSave.prompt": "This will override all achievement progress and trinket purchases.\nAre you sure you want to continue?",
+	"overrideSave.prompt.mobilePrefix": "The game will attempt to open the file at the directory:\n%1\nMake sure this file is in the exact directory.",
 	"resetSave.prompt": "This will reset all achievement progress and trinket purchases.\nAre you sure you want to continue?",
 	"resetOptionsMenu.prompt": "This will reset all options to its initial state, including all keybinds and settings.\nAre you sure you want to continue?",
 	"resetKeybindsMenu.prompt": "This will reset all keybinds to its initial state.\nAre you sure you want to continue?",
@@ -948,6 +949,8 @@
 	],
 	"trinketsMenu.talk.pageFooter": "Page %1 of %2",
 	"trinketsMenu.talk.question.format": "* %1",
+
+	// Try to keep questions under 24 characters long.
 	"trinketsMenu.talk.question.whoAreYou": "Who are you?",
 	"trinketsMenu.talk.question.whereAreWe": "Where are we?",
 	"trinketsMenu.talk.question.offers": "What do you offer?",

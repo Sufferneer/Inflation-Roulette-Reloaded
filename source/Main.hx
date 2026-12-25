@@ -17,7 +17,6 @@ import sys.FileSystem;
 import sys.io.File;
 import openfl.utils.Assets;
 import irr.backend.VersionUtil;
-import irr.backend.RecordingUtil;
 import Main;
 import flixel.input.keyboard.FlxKey;
 import flixel.FlxG;

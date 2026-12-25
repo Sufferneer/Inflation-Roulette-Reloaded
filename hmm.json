@@ -6,6 +6,11 @@
       "version": "2.1.1"
     },
     {
+      "name": "extension-file-save",
+      "type": "haxelib",
+      "version": "0.3.10"
+    },
+    {
       "name": "flixel",
       "type": "haxelib",
       "version": null
