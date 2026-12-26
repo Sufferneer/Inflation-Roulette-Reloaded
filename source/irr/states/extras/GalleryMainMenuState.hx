@@ -60,7 +60,7 @@ class GalleryMainMenuState extends SuffState {
 		add(grid);
 
 		add(envelopes);
-		envelopeList = Paths.readDirectories('data/extras/gallery/envelopes', 'data/extras/gallery/envelopes/envelopeList.txt', '.json');
+		envelopeList = Paths.readDirectories('data/extras/gallery/envelopes', 'data/extras/gallery/envelopes/envelopeList.txt', 'json');
 		var deleteTheseEntries:Array<String> = [];
 		for (char in envelopeList) {
 			trace(char);

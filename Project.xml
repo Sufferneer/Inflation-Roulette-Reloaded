@@ -5,7 +5,7 @@
 	package="com.nicklysuffer.inflationroulette" packageName="com.nicklysuffer.inflationroulette"
 	main="Main" company="NicklySuffer" />
 
-	<set name="versionState" value="b.3" />
+	<set name="versionState" value="b.4" />
 	<haxedef name="versionState" value="${versionState}" />
 
 	<section if="android">
