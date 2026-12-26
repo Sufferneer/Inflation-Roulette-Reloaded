@@ -11,7 +11,6 @@
 	<section if="android">
 		<architecture name="arm64"/>
 		<haxelib name="extension-androidtools"/>
-		<haxelib name="extension-file-save"/>
 		<haxeflag name="-dce" value="full" />
 		<haxeflag name="--macro" value="include('extension.androidtools')" />
 		<template path="templates/android"/>

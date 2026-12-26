@@ -35,7 +35,6 @@ import haxe.DynamicAccess;
 import irr.backend.Achievements;
 import irr.backend.Trinkets;
 #if android
-import extension.filesave.FileSave;
 import irr.backend.AndroidUtil;
 #end
 
