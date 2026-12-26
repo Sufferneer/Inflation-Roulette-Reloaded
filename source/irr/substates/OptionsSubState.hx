@@ -504,7 +504,7 @@ class OptionsSubState extends SuffSubState {
 	function importSaveData(rawDataFunc:Void->String #if mobile , mobile:Bool = false #end) {
 		var prompt:String = Language.getPhrase('overrideSave.prompt');
 		#if mobile
-		if (android)
+		if (mobile)
 			prompt = Language.getPhrase('overrideSave.prompt.mobilePrefix', [AndroidUtil.getPath() + 'irr_saveFile.json']) + '\n\n' + prompt;
 		#end
 		openSubState(new DangerChoicePrompt(prompt, function() {
