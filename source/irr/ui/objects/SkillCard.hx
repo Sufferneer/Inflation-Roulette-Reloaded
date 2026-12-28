@@ -4,7 +4,7 @@ import irr.backend.Skill;
 import flixel.text.FlxText;
 import flixel.FlxSprite;
 import irr.backend.Paths;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Language;
 import flixel.util.FlxColor;
 
@@ -26,7 +26,7 @@ class SkillCard extends SuffButton {
 		var usedImage = Paths.getImage('ui/skillCard');
 		super(x, y, null, usedImage, null, usedImage.width, usedImage.height, false);
 
-		skillBorder = new FlxSprite().loadGraphic(Utilities.makeBorder(usedImage.width, usedImage.height, 4));
+		skillBorder = new FlxSprite().loadGraphic(CommonUtil.makeBorder(usedImage.width, usedImage.height, 4));
 		add(skillBorder);
 
 		skillIcon = new GameIcon(5, 5, 'skills/${skill.id}', 90);

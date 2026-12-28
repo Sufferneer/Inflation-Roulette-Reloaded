@@ -6,7 +6,7 @@ import irr.ui.objects.SuffIconButton;
 import irr.utilities.states.UtilitiesMainMenuState;
 import irr.ui.SuffState;
 import flixel.addons.display.FlxBackdrop;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.FlxG;
 import irr.backend.Controls;
 
@@ -25,7 +25,7 @@ class UtilitiesBaseMenuState extends SuffState {
 	}
 
 	public override function create() {
-		musicList = Utilities.textFileToArray('data/utilities/musicList.txt');
+		musicList = CommonUtil.textFileToArray('data/utilities/musicList.txt');
 
 		super.create();
 

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TextureAtlas imagePath="fountain.png">
+    <SubTexture name="idle0000" x="0" y="0" width="325" height="694"/>
+    <SubTexture name="idle0001" x="325" y="0" width="325" height="694"/>
+    <SubTexture name="idle0002" x="650" y="0" width="325" height="694"/>
+    <SubTexture name="idle0003" x="975" y="0" width="325" height="694"/>
+</TextureAtlas>

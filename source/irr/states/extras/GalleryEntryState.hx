@@ -16,7 +16,7 @@ import flixel.text.FlxText;
 import irr.backend.Paths;
 import flixel.util.FlxColor;
 import flixel.FlxG;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.tweens.FlxEase;
 import irr.backend.Language;
 import flixel.tweens.FlxTween;
@@ -67,7 +67,7 @@ class GalleryEntryState extends SuffState {
 		overlay.x = FlxG.width / 2 - 40;
 		if (bg.color.brightness > (1 / 3)) {
 			// nice hue shifted dark-shaded color for overlay
-			overlay.color = Utilities.getDarkerShade(bg.color);
+			overlay.color = CommonUtil.getDarkerShade(bg.color);
 		} else {
 			// fuck it, if it's black enough you're getting the all-white white treatment
 			overlay.color = 0xFFFFFFFF;

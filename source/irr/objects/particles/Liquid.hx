@@ -7,6 +7,7 @@ import flixel.FlxG;
 import flixel.tweens.FlxTween;
 import flixel.math.FlxMath;
 import irr.backend.Constants;
+import irr.backend.CommonUtil;
 
 class Liquid extends FlxSprite {
 	var floorY:Float = 690;
@@ -49,11 +50,11 @@ class Liquid extends FlxSprite {
 		} else {
 			this.angle = Math.atan(this.velocity.y / this.velocity.x) * Constants.TO_DEGREES;
 			var speed = Math.sqrt(this.velocity.x * this.velocity.x + this.velocity.y * this.velocity.y);
-			originXLerp = FlxMath.lerp(originXLerp, velocity.x == 0 ? this.width / 2 : (velocity.x > 0 ? this.width : 0), elapsed * 8);
+			originXLerp = CommonUtil.decayLerp(originXLerp, velocity.x == 0 ? this.width / 2 : (velocity.x > 0 ? this.width : 0), elapsed, 8);
 			this.origin.x = originXLerp;
-			scaleXLerp = FlxMath.lerp(scaleXLerp, 1 + speed * 0.005, elapsed * 8);
+			scaleXLerp = CommonUtil.decayLerp(scaleXLerp, 1 + speed * 0.005, elapsed, 8);
 			this.scale.x = scaleXLerp;
-			scaleYLerp = FlxMath.lerp(scaleYLerp, 1, elapsed * 8);
+			scaleYLerp = CommonUtil.decayLerp(scaleYLerp, 1, elapsed, 8);
 			this.scale.y = scaleYLerp;
 		}
 	}

@@ -22,7 +22,7 @@ import irr.backend.Language;
 import flixel.tweens.FlxTween;
 import flixel.FlxG;
 import irr.backend.Constants;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.tweens.FlxEase;
 import flixel.util.FlxTimer;
 import irr.backend.Preferences;
@@ -207,7 +207,7 @@ class ResultsState extends SuffState {
 
 			var bar = new FlxSprite(i * FlxG.width / data.length).makeGraphic(Math.round(FlxG.width / data.length), FlxG.height, 0xFFFFFFFF);
 			var leColor = Constants.PLAYER_COLORS[i];
-			leColor = Utilities.getLighterShade(leColor, 0.5);
+			leColor = CommonUtil.getLighterShade(leColor, 0.5);
 			bar.color = leColor;
 			if (i % 2 == 0) {
 				bar.y = -bar.height;

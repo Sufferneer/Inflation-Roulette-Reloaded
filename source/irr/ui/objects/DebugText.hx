@@ -6,7 +6,7 @@ import Main;
 import irr.backend.Paths;
 import irr.backend.Preferences;
 import irr.backend.Language;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.FlxG;
 #if gl_stats
 import openfl.display._internal.stats.Context3DStats;
@@ -94,7 +94,7 @@ class DebugText extends TextField {
 			text += Language.getPhrase('debugText.format', [Language.getPhrase('debugText.framerate'), currentFPS]) + '\n';
 		#if (openfl && !html5)
 		if (Preferences.data.showMemoryUsageOnDebugText) {
-			text += Language.getPhrase('debugText.format', [Language.getPhrase('debugText.gcMemory'), Utilities.formatBytes(memCount, 1)]) + '\n';
+			text += Language.getPhrase('debugText.format', [Language.getPhrase('debugText.gcMemory'), CommonUtil.formatBytes(memCount, 1)]) + '\n';
 		}
 		#end
 		if (Preferences.data.showCurrentStateOnDebugText) {

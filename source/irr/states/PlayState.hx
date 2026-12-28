@@ -47,12 +47,13 @@ import flixel.math.FlxMath;
 import irr.backend.Constants;
 import irr.backend.Language;
 import irr.backend.WindowUtil;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Achievements;
 import flixel.addons.transition.FlxTransitionableState;
 import irr.backend.Controls;
 import irr.ui.plugins.CursorHandler;
 import flixel.math.FlxPoint;
+import flixel.addons.display.FlxRuntimeShader;
 
 class PlayState extends SuffState {
 	public var characterMap:Map<Int, Character> = [];
@@ -64,6 +65,8 @@ class PlayState extends SuffState {
 	var letterboxTop:FlxSprite;
 	var letterboxBottom:FlxSprite;
 	var letterboxDisplayed:Bool = false;
+
+	var debugTextGroup:FlxTypedContainer<FlxText> = new FlxTypedContainer<FlxText>(16);
 
 	public var pumpGun:FlxSprite;
 	var selectLight:FlxSprite;
@@ -127,6 +130,7 @@ class PlayState extends SuffState {
 	var isManuallyFocusingStage:Bool = false;
 
 	public var camGame:FlxCamera;
+	public var camGameShader:FlxRuntimeShader;
 	public var camEffects:FlxCamera;
 	public var camHUD:FlxCamera;
 	public var camOther:FlxCamera;
@@ -191,7 +195,8 @@ class PlayState extends SuffState {
 
 		stage = new Stage(Gameplay.currentStage);
 		if (stage.data?.cameraShader != null && stage.data?.cameraShader != '') {
-			camGame.filters = [new ShaderFilter(Paths.getShader(stage.data.cameraShader))];
+			camGameShader = Paths.getShader(stage.data.cameraShader);
+			camGame.filters = [new ShaderFilter(camGameShader)];
 		}
 
 		currentSessionEnablePopping = Preferences.data.enablePopping;
@@ -206,7 +211,7 @@ class PlayState extends SuffState {
 		} else {
 			FlxG.camera.setScrollBoundsRect(
 				FlxG.width / 2 + stage.data.cameraBounds[0] - stage.data.cameraBounds[2] / 2,
-				FlxG.height / 2 + stage.data.cameraBounds[1] - stage.data.cameraBounds[3] / 2,
+							   FlxG.height / 2 + stage.data.cameraBounds[1] - stage.data.cameraBounds[3] / 2,
 				stage.data.cameraBounds[2],
 				stage.data.cameraBounds[3]
 			);
@@ -338,6 +343,9 @@ class PlayState extends SuffState {
 		letterboxBottom.y = FlxG.height;
 		add(letterboxBottom);
 
+		debugTextGroup.cameras = [camOther];
+		add(debugTextGroup);
+
 		selectTargetText = new FlxText(Language.getPhrase('game.selectTarget'), 48);
 		selectTargetText.setBorderStyle(OUTLINE, 0xFF000000, 3.25);
 		selectTargetText.x = Std.int((FlxG.width - selectTargetText.width) / 2);
@@ -449,7 +457,7 @@ class PlayState extends SuffState {
 			members.insert(members.indexOf(particleGroup) + 1, new PlayerIndicator(player.x + offset.x, player.y + offset.y, humanPlayer, humanPlayerCount == 1));
 			humanPlayer ++;
 		}
-		toggleCameraFocusButton(!getPlayer(currentTurnIndex).cpuControlled);
+		// toggleCameraFocusButton(!getPlayer(currentTurnIndex).cpuControlled);
 
 		reloadRevealUI();
 
@@ -488,7 +496,7 @@ class PlayState extends SuffState {
 		if (delay == null)
 			usedDelay = function() return 0;
 		togglePlayerUI(false);
-		toggleCameraFocusButton(false);
+		// toggleCameraFocusButton(false);
 		toggleLetterbox(true);
 		var character = getPlayer(playerIndex);
 		character.playAnim('preShoot', false);
@@ -660,9 +668,9 @@ class PlayState extends SuffState {
 		cameraFocusButton.visible = true;
 		canUseSkillKeybinds = true;
 		if (Preferences.data.playStageMusic)
-			SuffState.playMusic(stage.data.music, 1, true);
+			SuffState.playMusic(stage.data.music, true);
 		else
-			SuffState.playMusic('stages/default', 1, true);
+			SuffState.playMusic('stages/default', true);
 
 		doTween('camHUD', FlxTween.tween(camHUD, {alpha: 1}, 0.5));
 
@@ -711,14 +719,14 @@ class PlayState extends SuffState {
 
 		canUseSkillKeybinds = false;
 		togglePlayerUI(false);
-		toggleCameraFocusButton(false);
+		// toggleCameraFocusButton(false);
 		if (skill.offensive) {
 			chooseForOffensiveSkill(playerIndex, skillIndex);
 			return;
 		}
 		timerActive = false;
 
-		var animName:String = 'skill' + Utilities.capitalize(skill.id);
+		var animName:String = 'skill' + CommonUtil.capitalize(skill.id);
 		var actualAnimName:String = animName + player.parseAnimationSuffix();
 		var soundName:String = animName;
 		if (player.animExists(actualAnimName)) {
@@ -886,7 +894,7 @@ class PlayState extends SuffState {
 			focusCameraOnPlayer(victimIndex);
 		}));
 
-		var animName:String = 'skill' + Utilities.capitalize(skill.id);
+		var animName:String = 'skill' + CommonUtil.capitalize(skill.id);
 		var actualAnimName:String = animName + getPlayer(attackerIndex).parseAnimationSuffix();
 		var soundName:String = animName;
 		if (getPlayer(attackerIndex).animExists(actualAnimName)) {
@@ -1322,7 +1330,7 @@ class PlayState extends SuffState {
 						if (currentPlayer.cpuControlled) {
 							startCPUAction();
 						} else {
-							toggleCameraFocusButton(true);
+							// toggleCameraFocusButton(true);
 						}
 						timerActive = true;
 					} else {
@@ -1461,6 +1469,8 @@ class PlayState extends SuffState {
 	}
 
 	function focusCameraOnPlayer(playerIndex:Int) {
+		if (isManuallyFocusingStage)
+			return;
 		var player = getPlayer(playerIndex);
 		var characterCameraOffset:Array<Float> = player.cameraOffset;
 		if (player.isEliminated() && (currentSessionEnablePopping && !player.disablePopping))
@@ -1540,6 +1550,8 @@ class PlayState extends SuffState {
 	}
 
 	function togglePlayerUI(moveIn:Bool = false) {
+		if (isManuallyFocusingStage)
+			moveIn = false;
 		shootButton.disabled = !moveIn;
 		canUseSkillKeybinds = moveIn;
 		if (!moveIn) {
@@ -1553,6 +1565,7 @@ class PlayState extends SuffState {
 			doTween('skillCardsGroupMoveTween', FlxTween.tween(skillCardsGroup, {x: skillCardsGroupPaddingX}, 0.5, {ease: FlxEase.cubeOut}));
 			doTween('uiBGGroupMoveTween', FlxTween.tween(uiBGGroup, {x: 0}, 0.25, {ease: FlxEase.cubeOut}));
 			doTween('uiRevealGroupMoveTween', FlxTween.tween(uiRevealGroup, {x: ScreenSafeZone.X + shootButton.width}, 0.325, {ease: FlxEase.cubeOut}));
+			updateBars();
 		} else {
 			doTween('shootButtonMoveTween', FlxTween.tween(shootButton, {x: -shootButton.width}, 0.5, {ease: FlxEase.cubeOut}));
 			doTween('skillCardsGroupMoveTween', FlxTween.tween(skillCardsGroup, {x: -skillCardsGroup.width}, 0.5, {ease: FlxEase.cubeOut}));
@@ -1585,7 +1598,7 @@ class PlayState extends SuffState {
 			togglePlayerUI(false);
 		} else {
 			focusCameraOnPlayer(currentTurnIndex);
-			togglePlayerUI(true);
+			togglePlayerUI(!Gameplay.cpuControlled[currentTurnIndex]);
 		}
 		updateSkillAvailability(currentTurnIndex);
 	}
@@ -1730,7 +1743,7 @@ class PlayState extends SuffState {
 		isManuallyFocusingStage = false;
 		isSelectingPlayer = false;
 		revealCylinderContents = false;
-		toggleCameraFocusButton(!getPlayer(currentTurnIndex).cpuControlled);
+		// toggleCameraFocusButton(!getPlayer(currentTurnIndex).cpuControlled);
 		reloadRevealUI();
 		focusCameraOnPlayer(currentTurnIndex);
 
@@ -1776,118 +1789,185 @@ class PlayState extends SuffState {
 		}));
 	}
 
-	public override function update(elapsed:Float) {
-		super.update(elapsed);
-
+	function updateBars() {
 		pressureBar.updateBar();
 		confidenceBar.updateBar();
+	}
+
+	public function debugPrint(...args:Dynamic) {
+		var str:String = Std.string(args[0]);
+		for (i in 1...args.length) {
+			str = str + ', ' + Std.string(args[i]);
+		}
+		for (text in debugTextGroup) {
+			text.y += 20;
+		}
+		var newText:FlxText = debugTextGroup.recycle(FlxText, function() {
+			var a = new FlxText(16, 16, 0, str, 16);
+			a.setBorderStyle(OUTLINE, 0xFF000000, 1.25);
+			return new FlxText(16, 16, 0, str, 16);
+		});
+		newText.setPosition(16, 16);
+		newText.text = str;
+		FlxTween.tween(newText, {alpha: 0}, 2.0, {
+			startDelay: 2.0,
+			onComplete: function(_) {
+				debugTextGroup.remove(newText, true);
+				newText.kill();
+				newText.destroy();
+			}
+		});
+		debugTextGroup.add(newText);
+	}
+
+	public override function update(elapsed:Float) {
+		super.update(elapsed);
 		
 		for (member in particleGroup) {
 			if (!member.exists || !member.alive || member == null)
 				particleGroup.remove(member, true);
 		}
 
-		if (!isPaused) {
-			FlxG.camera.zoom = FlxMath.lerp(FlxG.camera.zoom, camFollowZoom, FlxMath.bound(elapsed * 5, 0, 1));
-			
-			if (Gameplay.currentStageRules.hasTimeLimit() && timerActive) {
-				if (gameTimers.exists('evaluateCPUActions')) {
-					gameTimers.get('evaluateCPUActions').cancel();
-					gameTimers.remove('evaluateCPUActions');
-				}
-				var curPlayer = getPlayer(currentTurnIndex);
-				if (timeBalloon != null)
-					timeBalloon.timeRemaining = curPlayer.timeRemaining;
-				if (!curPlayer.isEliminated()) {
-					curPlayer.timeRemaining -= elapsed;
-					if (curPlayer.timeRemaining <= 0)
-						triggerTimeout(currentTurnIndex);
+		if (camGameShader != null) {
+			var cam = FlxG.camera;
+			var viewLeft = cam.scroll.x + (cam.width * 0.5) * (1 - 1 / cam.zoom);
+			var viewTop = cam.scroll.y + (cam.height * 0.5) * (1 - 1 / cam.zoom);
+			camGameShader.data.uCameraPos.value = [viewLeft, viewTop];
+			camGameShader.data.uCameraZoom.value = [cam.zoom];
+		}
+
+		if (isPaused)
+			return;
+		if (isManuallyFocusingStage) {
+			if (Controls.pressed('up'))
+				camFollow.y = FlxMath.bound(camFollow.y - elapsed * 300 / camFollowZoom, FlxG.camera.minScrollY + FlxG.height * 0.5, FlxG.camera.maxScrollY - FlxG.height * 0.5);
+			else if (Controls.pressed('down'))
+				camFollow.y = FlxMath.bound(camFollow.y + elapsed * 300 / camFollowZoom, FlxG.camera.minScrollY + FlxG.height * 0.5, FlxG.camera.maxScrollY - FlxG.height * 0.5);
+			if (Controls.pressed('left'))
+				camFollow.x = FlxMath.bound(camFollow.x - elapsed * 300 / camFollowZoom, FlxG.camera.minScrollX + FlxG.width * 0.5, FlxG.camera.maxScrollX - FlxG.width * 0.5);
+			else if (Controls.pressed('right'))
+				camFollow.x = FlxMath.bound(camFollow.x + elapsed * 300 / camFollowZoom, FlxG.camera.minScrollX + FlxG.width * 0.5, FlxG.camera.maxScrollX - FlxG.width * 0.5);
+			if (FlxG.mouse.wheel != 0)
+				camFollowZoom = FlxMath.bound(camFollowZoom + FlxG.mouse.wheel * 0.1, stage.data.stageCameraZoom, 3.0);
+		}
+		FlxG.camera.zoom = CommonUtil.decayLerp(FlxG.camera.zoom, camFollowZoom, elapsed, 5);
+
+		if (Gameplay.currentStageRules.hasTimeLimit() && timerActive) {
+			if (gameTimers.exists('evaluateCPUActions')) {
+				gameTimers.get('evaluateCPUActions').cancel();
+				gameTimers.remove('evaluateCPUActions');
+			}
+			var curPlayer = getPlayer(currentTurnIndex);
+			if (timeBalloon != null)
+				timeBalloon.timeRemaining = curPlayer.timeRemaining;
+			if (!curPlayer.isEliminated()) {
+				curPlayer.timeRemaining -= elapsed;
+				if (curPlayer.timeRemaining <= 0)
+					triggerTimeout(currentTurnIndex);
+			}
+		}
+
+		if (Controls.justPressed('shoot') && !Gameplay.cpuControlled[currentTurnIndex] && !shootButton.disabled) {
+			deployGun(currentTurnIndex, function() return getPlayer(currentTurnIndex).getPressurePercentage());
+		}
+
+		if (canUseSkillKeybinds) {
+			for (num => skillCard in skillCardsGroup.members) {
+				if (Controls.justPressed('skill${num + 1}')) {
+					activateSkill(currentTurnIndex, num);
 				}
 			}
+		}
 
-			if (Controls.justPressed('shoot') && !Gameplay.cpuControlled[currentTurnIndex] && !shootButton.disabled) {
-				deployGun(currentTurnIndex, function() return getPlayer(currentTurnIndex).getPressurePercentage());
+		if (Preferences.data.enableDebugKeybinds) {
+			if (Controls.justPressed('debug1')) {
+				// Achievements.enabled = false;
+				var player = getPlayer(currentTurnIndex);
+				if (FlxG.keys.pressed.CONTROL)
+					player.currentConfidence --;
+				else
+					player.currentConfidence ++;
+				updateSkillAvailability(currentTurnIndex);
+				debugPrint('Current player confidence: ' + player.currentConfidence);
+				updateBars();
+			} else if (Controls.justPressed('debug2')) {
+				// Achievements.enabled = false;
+				shoot(currentTurnIndex);
+				debugPrint('Cylinder content: ' + cylinderContent);
+			} else if (Controls.justPressed('debug3')) {
+				if (FlxG.keys.pressed.CONTROL)
+					currentLiveRoundDamage --;
+				else
+					currentLiveRoundDamage ++;
+				debugPrint('Bullet damage: ' + currentLiveRoundDamage);
+			} else if (Controls.justPressed('debug4')) {
+				var target = !FlxG.keys.pressed.CONTROL;
+				if (FlxG.keys.pressed.SHIFT) {
+					for (i in 0...cylinderContent.length)
+						cylinderContent[i] = target;
+				} else
+					cylinderContent[0] = target;
+				debugPrint('Cylinder content: ' + cylinderContent);
 			}
+		}
 
-			if (canUseSkillKeybinds) {
-				for (num => skillCard in skillCardsGroup.members) {
-					if (Controls.justPressed('skill${num + 1}')) {
-						activateSkill(currentTurnIndex, num);
+		if (isSelectingPlayer) {
+			if (Controls.justPressed('exit'))
+				cancelOffensiveSkill();
+			for (num => player in characterMap) {
+				if (num != offensiveSkillAttacker && !player.isEliminated() && player.mouseOverlapsBoundingBox()) {
+					if (!player.hovered) {
+						player.hovered = true;
+						selectLight.scale.x = 1;
+						selectLight.scale.y = player.height / 256;
+						selectLight.updateHitbox();
+						selectLight.x = player.x - selectLight.width / 2;
+						selectLight.scale.x = 1 / selectLight.width;
+						selectLight.y = player.y - selectLight.height;
+						selectLight.visible = true;
+						selectLight.color = Constants.PLAYER_COLORS[num];
+						doTween('selectLight', FlxTween.tween(selectLight, {'scale.x': player.width * 0.4 / selectLight.width}, 0.5, {ease: FlxEase.cubeOut}));
+					}
+					if (FlxG.mouse.justPressed && player.hovered) {
+						activateOffensiveSkill(offensiveSkillAttacker, offensiveSkillIndex, num);
+						break;
+					}
+				} else if (player.hovered) {
+					player.hovered = false;
+				}
+			}
+		} else {
+			if (Controls.justPressed('camera') && !cameraFocusButton.disabled)
+				toggleCameraFocus();
+			else if (Controls.justPressed('pause') && canPause) {
+				pauseGame();
+				openSubState(new PauseSubState());
+			}
+		}
+
+		for (player in characterMap) {
+			if (player.cursorOnBelly)
+				CursorHandler.setCursorStyle('rub');
+			if (player.velocity.x != 0 && player.velocity.y != 0) {
+				if (player.x < camGame.minScrollX) {
+					player.x = camGame.minScrollX;
+					player.velocity.x *= -1;
+				} else if (player.x > camGame.maxScrollX) {
+					player.x = camGame.maxScrollX;
+					player.velocity.x *= -1;
+				}
+				if (player.y + player.velocity.y * elapsed > stage.data.characterY) {
+					player.velocity.y *= -0.5;
+					player.y = stage.data.characterY + player.velocity.y * elapsed;
+					player.velocity.x *= 0.5;
+					player.playAnim('idleNull', false);
+					if (Math.abs(player.velocity.y) < 100) {
+						player.velocity.x = 0;
+						player.velocity.y = 0;
+						player.acceleration.y = 0;
 					}
 				}
 			}
-
-			if (Preferences.data.enableDebugKeybinds) {
-				if (Controls.justPressed('debug1')) {
-					// Achievements.enabled = false;
-					getPlayer(currentTurnIndex).currentConfidence += 1;
-					updateSkillAvailability(currentTurnIndex);
-				}
-				if (Controls.justPressed('debug2')) {
-					// Achievements.enabled = false;
-					shoot(currentTurnIndex);
-				}
-			}
-
-			if (isSelectingPlayer) {
-				if (Controls.justPressed('exit'))
-					cancelOffensiveSkill();
-				for (num => player in characterMap) {
-					if (num != offensiveSkillAttacker && !player.isEliminated() && player.mouseOverlapsBoundingBox()) {
-						if (!player.hovered) {
-							player.hovered = true;
-							selectLight.scale.x = 1;
-							selectLight.scale.y = player.height / 256;
-							selectLight.updateHitbox();
-							selectLight.x = player.x - selectLight.width / 2;
-							selectLight.scale.x = 1 / selectLight.width;
-							selectLight.y = player.y - selectLight.height;
-							selectLight.visible = true;
-							selectLight.color = Constants.PLAYER_COLORS[num];
-							doTween('selectLight', FlxTween.tween(selectLight, {'scale.x': player.width * 0.4 / selectLight.width}, 0.5, {ease: FlxEase.cubeOut}));
-						}
-						if (FlxG.mouse.justPressed && player.hovered) {
-							activateOffensiveSkill(offensiveSkillAttacker, offensiveSkillIndex, num);
-							break;
-						}
-					} else if (player.hovered) {
-						player.hovered = false;
-					}
-				}
-			} else {
-				if (Controls.justPressed('camera') && !cameraFocusButton.disabled)
-					toggleCameraFocus();
-				else if (Controls.justPressed('pause') && canPause) {
-					pauseGame();
-					openSubState(new PauseSubState());
-				}
-			}
-
-			for (player in characterMap) {
-				if (player.cursorOnBelly)
-					CursorHandler.setCursorStyle('rub');
-				if (player.velocity.x != 0 && player.velocity.y != 0) {
-					if (player.x < camGame.minScrollX) {
-						player.x = camGame.minScrollX;
-						player.velocity.x *= -1;
-					} else if (player.x > camGame.maxScrollX) {
-						player.x = camGame.maxScrollX;
-						player.velocity.x *= -1;
-					}
-					if (player.y + player.velocity.y * elapsed > stage.data.characterY) {
-						player.velocity.y *= -0.5;
-						player.y = stage.data.characterY + player.velocity.y * elapsed;
-						player.velocity.x *= 0.5;
-						player.playAnim('idleNull', false);
-						if (Math.abs(player.velocity.y) < 100) {
-							player.velocity.x = 0;
-							player.velocity.y = 0;
-							player.acceleration.y = 0;
-						}
-					}
-				}
-			}
-			// CursorHandler.currentCursorStyle = (switchCursor ? 'rub' : 'default');
 		}
 	}
 }

@@ -37,7 +37,7 @@ class SaveVariables {
 	public var enableDiscoloration:Bool = true;
 	public var enableOralLeaking:Bool = false;
 	public var enableNavelLeaking:Bool = false;
-	public var cacheOnGPU:Bool = false;
+	// public var cacheOnGPU:Bool = false;
 	public var showDebugText:Bool = false;
 	public var showFramerateOnDebugText:Bool = true;
 	public var showMemoryUsageOnDebugText:Bool = true;
@@ -89,7 +89,7 @@ class Preferences {
 
 	public static function savePrefs() {
 		var save:FlxSave = new FlxSave();
-		save.bind('preferences', Utilities.getSavePath());
+		save.bind('preferences', CommonUtil.getSavePath());
 		save.mergeData(defaultData, true);
 		for (key in Reflect.fields(data)) {
 			if (skipSavePrefsKeys.contains(key)) continue;
@@ -109,7 +109,7 @@ class Preferences {
 		save.flush();
 
 		var save:FlxSave = new FlxSave();
-		save.bind('controlsV2', Utilities.getSavePath());
+		save.bind('controlsV2', CommonUtil.getSavePath());
 		save.data.keybinds = keybinds;
 		save.flush();
 
@@ -118,7 +118,7 @@ class Preferences {
 
 	public static function resetPrefs() {
 		var save:FlxSave = new FlxSave();
-		save.bind('preferences', Utilities.getSavePath());
+		save.bind('preferences', CommonUtil.getSavePath());
 		save.mergeData(defaultData, true);
 		for (key in Reflect.fields(data)) {
 			if (skipSavePrefsKeys.contains(key)) continue;
@@ -131,7 +131,7 @@ class Preferences {
 
 	public static function resetKeybinds() {
 		var save:FlxSave = new FlxSave();
-		save.bind('controlsV2', Utilities.getSavePath());
+		save.bind('controlsV2', CommonUtil.getSavePath());
 		save.data.keybinds = keybinds = defaultKeybinds.copy();
 		save.flush();
 	}
@@ -146,7 +146,7 @@ class Preferences {
 			defaultData = new SaveVariables();
 
 		var save:FlxSave = new FlxSave();
-		save.bind('preferences', Utilities.getSavePath());
+		save.bind('preferences', CommonUtil.getSavePath());
 		if (save?.data != null) {
 			for (key in Reflect.fields(data)) {
 				if (skipSavePrefsKeys.contains(key) || !Reflect.hasField(save.data, key)) continue;
@@ -168,7 +168,7 @@ class Preferences {
 		}
 
 		var save:FlxSave = new FlxSave();
-		save.bind('controlsV2', Utilities.getSavePath());
+		save.bind('controlsV2', CommonUtil.getSavePath());
 		if (save?.data?.keybinds != null) {
 			var saveKeybinds:Map<String, Array<FlxKey>> = save.data.keybinds;
 			for (name => value in saveKeybinds)

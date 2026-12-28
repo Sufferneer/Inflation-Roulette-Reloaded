@@ -14,6 +14,7 @@ import flixel.math.FlxMath;
 import flixel.util.FlxTimer;
 import flixel.tweens.FlxTween;
 import flixel.math.FlxRect;
+import irr.backend.CommonUtil;
 
 class NPC extends FlxSprite {
 	// Metadata //
@@ -194,7 +195,7 @@ class NPC extends FlxSprite {
 
 		FlxG.overlap(this, PlayState.instance.npcGroup, onCollide, isColliding);
 
-		scaleLerped = FlxMath.lerp(scaleLerped, targetScale, elapsed * 6);
+		scaleLerped = CommonUtil.decayLerp(scaleLerped, targetScale, elapsed, 6);
 		this.scale.set(scaleLerped, scaleLerped);
 
 		if (targetX != null) {
@@ -208,8 +209,7 @@ class NPC extends FlxSprite {
 			this.velocity.x = this.movement.x;
 			this.velocity.y = this.movement.y;
 		} else {
-			var decayRatio = 1 / (1 + (elapsed * friction));
-			this.velocity.x *= decayRatio;
+			this.velocity.x = CommonUtil.decayLerp(this.velocity.x, 0, elapsed, friction * 10);
 		}
 		if (this.y > PlayState.instance.stage.data.characterY) {
 			this.velocity.y = this.velocity.y * -restitution;

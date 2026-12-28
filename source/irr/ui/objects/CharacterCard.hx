@@ -5,7 +5,7 @@ import flixel.FlxSprite;
 import flixel.text.FlxText;
 import irr.backend.Constants;
 import irr.backend.Paths;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Language;
 import flixel.util.FlxColor;
 
@@ -41,7 +41,7 @@ class CharacterCard extends SuffButton {
 		bg = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/characterSelect/cards/${characterData.id}/bg'));
 		add(bg);
 
-		outline = new FlxSprite().loadGraphic(Utilities.makeBorder(bg.width, bg.height));
+		outline = new FlxSprite().loadGraphic(CommonUtil.makeBorder(bg.width, bg.height));
 		add(outline);
 
 		charSprite = new FlxSprite();

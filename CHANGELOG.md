@@ -116,6 +116,8 @@ Hotfixes are quick updates that fixes critical bugs.
 - Game now has addon backwards compatibility, supporting addons made as far as v1.0.0.
 #### Utilities
 - Character Editor now generates addon metadata and localization files for you.
+#### Quality of Life
+- The Random option is now ordered first for characters, fillers, and stages. 
 ### Removals
 #### Gameplay
 - Modifiers

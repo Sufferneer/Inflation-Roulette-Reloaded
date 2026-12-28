@@ -5,6 +5,7 @@ import flixel.FlxSprite;
 import irr.backend.Paths;
 import flixel.FlxG;
 import flixel.math.FlxMath;
+import irr.backend.CommonUtil;
 
 class Puff extends FlxSprite {
 	var floorY:Float = 690;
@@ -26,7 +27,7 @@ class Puff extends FlxSprite {
 
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
-		scaleLerp = FlxMath.lerp(scaleLerp, targetScale, elapsed * 8);
+		scaleLerp = CommonUtil.decayLerp(scaleLerp, targetScale, elapsed, 8);
 		this.scale.set(scaleLerp, scaleLerp);
 		if (velocity.x > 0) {
 			velocity.x -= 1080 * elapsed;

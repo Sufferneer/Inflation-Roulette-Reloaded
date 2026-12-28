@@ -2,7 +2,7 @@ package irr.ui.objects;
 
 import flixel.FlxSprite;
 import irr.backend.Paths;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 
 class StageCard extends SuffButton {
 	var bg:FlxSprite;
@@ -20,7 +20,7 @@ class StageCard extends SuffButton {
 		bg = new FlxSprite().loadGraphic(bgGraphic);
 		add(bg);
 
-		outline = new FlxSprite().loadGraphic(Utilities.makeBorder(bg.width, bg.height, 5, 0xFFFFFFFF));
+		outline = new FlxSprite().loadGraphic(CommonUtil.makeBorder(bg.width, bg.height, 5, 0xFFFFFFFF));
 		add(outline);
 	}
 

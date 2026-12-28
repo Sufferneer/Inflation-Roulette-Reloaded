@@ -22,7 +22,7 @@ import irr.backend.ScreenSafeZone;
 import irr.backend.Constants;
 import irr.backend.Paths;
 import flixel.util.FlxSave;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.ui.plugins.Tooltip;
 import flixel.text.FlxText;
 import irr.ui.objects.SuffButton;
@@ -179,12 +179,12 @@ class OptionsSubState extends SuffSubState {
 			Preferences.data.enableGLSL = value;
 		}, Preferences.data.enableGLSL);
 
-		#if (openfl && !html5)
-		createBooleanOption("cacheOnGPU",
-		function(value:Bool) {
-			Preferences.data.cacheOnGPU = value;
-		}, Preferences.data.cacheOnGPU);
-		#end
+//		#if (openfl && !html5)
+//		createBooleanOption("cacheOnGPU",
+//		function(value:Bool) {
+//			Preferences.data.cacheOnGPU = value;
+//		}, Preferences.data.cacheOnGPU);
+//		#end
 
 		// GRAPHICS SETTINGS
 		createHeading('visuals');
@@ -192,10 +192,9 @@ class OptionsSubState extends SuffSubState {
 		createSliderOption('maxFramerate', function(value:Float) {
 			Preferences.data.maxFramerate = Math.round(value);
 			PauseSubState.usedFollowLerp = 0.1 * Preferences.data.cameraSpeed;
-		}, 30, 120, 10, function(value:Float) {
+		}, 30, FlxG.stage.window.display.currentMode.refreshRate, 10, function(value:Float) {
 			return '' + Math.round(value);
 		}, Preferences.data.maxFramerate);
-		// Prevent mobiles from overheating
 
 		#if desktop
 		createSliderOption('resolution', function(value:Float) {
@@ -394,7 +393,7 @@ class OptionsSubState extends SuffSubState {
 			});
 			createButtonOption('exportSaveData', function() {
 				var save = new FlxSave();
-				save.bind('game', Utilities.getSavePath());
+				save.bind('game', CommonUtil.getSavePath());
 				var rawData:String = haxe.Json.stringify(save.data, '\t');
 				#if mobile
 				File.saveContent(AndroidUtil.getPath() + 'irr_saveFile.json', rawData);

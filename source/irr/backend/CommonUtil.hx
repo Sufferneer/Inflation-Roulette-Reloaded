@@ -25,7 +25,7 @@ using StringTools;
 /**
  * Utilities for various functions.
  */
-class Utilities {
+class CommonUtil {
 	/**
 	 * Reads a text file, separates each line, and returns them as an Array.
 	 * 
@@ -74,7 +74,7 @@ class Utilities {
 	inline public static function formatKey(key:Null<FlxKey>):String {
 		var keyName = 'NONE';
 		if (key != null) keyName = '$key';
-		return Language.getPhrase('keybind.' + keyName, [], Utilities.capitalize(keyName));
+		return Language.getPhrase('keybind.' + keyName, [], CommonUtil.capitalize(keyName));
 	}
 
 	/**
@@ -99,8 +99,8 @@ class Utilities {
 		return spr.graphic;
 	}
 
-	inline public static function lerp(a:Float, b:Float, ratio:Float, exponent:Float = 1):Float {
-		return a + (b - a) * Math.pow(ratio, exponent);
+	inline public static function decayLerp(a:Float, b:Float, elapsed:Float, ?decay:Float = 1.0) {
+		return b + (a - b) * Math.exp(-decay * elapsed);
 	}
 
 	/**

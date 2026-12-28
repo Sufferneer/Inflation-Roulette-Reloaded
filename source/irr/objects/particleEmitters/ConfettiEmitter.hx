@@ -13,6 +13,7 @@ class ConfettiEmitter extends FlxTypedEmitter<Confetti> {
 		Confetti.floorY = floorY;
 
 		var leImage:FlxGraphic = Paths.getImage('game/particles/confetti');
+		leImage.destroyOnNoUse = false;
 		loadParticles(leImage, 30, 0, true);
 
 		launchAngle.set(angle - 45, angle + 45);

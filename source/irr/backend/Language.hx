@@ -141,7 +141,7 @@ class Language {
 
 	public static function parseLangLegacy(rawText:String = ''):Map<String, String> {
 		var lePhrases:Map<String, String> = [];
-		var loadedText:Array<String> = Utilities.stringToArray(rawText);
+		var loadedText:Array<String> = CommonUtil.stringToArray(rawText);
 		for (text in loadedText) {
 			// Ignore comments and empty lines
 			if (text.startsWith('//') || text == '\n' && text.length <= 0)

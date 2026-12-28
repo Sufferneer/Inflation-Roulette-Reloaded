@@ -125,7 +125,7 @@
 				}
 			],
 			"position": ["c-1690", "300"],
-			"scrollFactor": [1.5, 1.2],
+			"scrollFactor": [1.5, 1.0],
 			"walkStep": [90, 0],
 			"walkMovement": [0, 50],
 			"velocity": [320, 0],

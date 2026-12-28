@@ -9,6 +9,7 @@ import irr.backend.Paths;
 import flixel.util.FlxColor;
 import irr.backend.Language;
 import flixel.math.FlxMath;
+import irr.backend.CommonUtil;
 
 using StringTools;
 
@@ -93,10 +94,10 @@ class GalleryEnvelope extends SuffButton {
 		return min + this.seed / 236195 * (max - min);
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
-		this.x = FlxMath.lerp(this.x, intendedPos.x, elapsed * speedLerp);
-		this.y = FlxMath.lerp(this.y, intendedPos.y, elapsed * speedLerp);
+		this.x = CommonUtil.decayLerp(this.x, intendedPos.x, elapsed, speedLerp);
+		this.y = CommonUtil.decayLerp(this.y, intendedPos.y, elapsed, speedLerp);
 	}
 }

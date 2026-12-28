@@ -3,6 +3,7 @@ package irr.objects.particles;
 import flixel.effects.particles.FlxParticle;
 import flixel.FlxG;
 import flixel.math.FlxMath;
+import irr.backend.CommonUtil;
 
 class Confetti extends FlxParticle {
 	var _swaySpeed:Float = 3;
@@ -34,8 +35,8 @@ class Confetti extends FlxParticle {
 			offset.x = Math.sin(_age * _swaySpeed / 4) * _swayDist;
 			scale.set(_actualScaleX, Math.sin(_age * _swaySpeed) * _actualScaleY);
 
-			velocity.x = FlxMath.lerp(velocity.x, 0, elapsed / 2);
-			velocity.y = FlxMath.lerp(velocity.y, 150, elapsed);
+			velocity.x = CommonUtil.decayLerp(velocity.x, 0, elapsed, 0.5);
+			velocity.y = CommonUtil.decayLerp(velocity.y, 150, elapsed, 1.0);
 		}
 	}
 }

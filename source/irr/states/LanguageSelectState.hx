@@ -19,7 +19,7 @@ import flixel.math.FlxPoint;
 import flixel.FlxG;
 import irr.backend.Paths;
 import irr.backend.Preferences;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Language;
 import flixel.addons.transition.FlxTransitionableState;
 import irr.backend.ScreenSafeZone;
@@ -108,7 +108,7 @@ class LanguageSelectState extends SuffState {
 		
 		add(contributorText);
 
-		languages = Utilities.textFileToArray('lang/languageList.txt');
+		languages = CommonUtil.textFileToArray('lang/languageList.txt');
 		languages.unshift(Language.defaultLanguage);
 		/*
 		for (lang in languages.copy()) {

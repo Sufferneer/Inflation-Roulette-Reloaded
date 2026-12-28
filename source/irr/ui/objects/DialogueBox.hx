@@ -56,7 +56,7 @@ class DialogueBox extends FlxSpriteGroup {
 		bgRect = new Rectangle(0, 0, Std.int(width), Std.int(height));
 		var nineSlice = [4, 4, 124, 124];
 
-		bg = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/menus/trinkets/dialogueBox', true, false), bgRect, nineSlice, 0x11);
+		bg = new FlxUI9SliceSprite(0, 0, Paths.getImage('ui/menus/trinkets/dialogueBox'), bgRect, nineSlice, 0x11);
 		bg.color = 0xFF000000;
 		bg.alpha = 0.4;
 		add(bg);

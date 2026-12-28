@@ -10,7 +10,7 @@ import irr.utilities.backend.LangFileConvert;
 import flash.net.FileFilter;
 import irr.backend.WindowUtil;
 import irr.backend.Language;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.ui.SuffState;
 import sys.FileSystem;
 import flixel.util.FlxSave;
@@ -50,12 +50,12 @@ class UtilitiesMainMenuState extends UtilitiesBaseMenuState {
 
 		if (!initialized) {
 			initialized = true;
-			FlxG.save.bind('editor', Utilities.getSavePath());
+			FlxG.save.bind('editor', CommonUtil.getSavePath());
 			if (FlxG.save.data.hasOpenedUtilitiesMenu == null) {
 				FlxG.save.data.hasOpenedUtilitiesMenu = true;
 				openWarningPrompt();
 			}
-			FlxG.save.bind('game', Utilities.getSavePath());
+			FlxG.save.bind('game', CommonUtil.getSavePath());
 			FlxG.sound.music.onComplete = function() {
 				playRandomMusic();
 			};
@@ -77,7 +77,7 @@ class UtilitiesMainMenuState extends UtilitiesBaseMenuState {
 		switch (name) {
 			case 'characterCreator':
 				var save:FlxSave = new FlxSave();
-				save.bind('editor', Utilities.getSavePath());
+				save.bind('editor', CommonUtil.getSavePath());
 				if (save.data.lastOpenedProject == null)
 					save.data.lastOpenedProject = '';
 				LoadDirectoryPrompt.loadFileFunction = function(path:String) {
@@ -97,10 +97,10 @@ class UtilitiesMainMenuState extends UtilitiesBaseMenuState {
 					openSubState(new NewSpriteProjectPrompt());
 				}
 				if (save.data.lastOpenedProject == null || !FileSystem.exists(save.data.lastOpenedProject)) {
-					save.data.lastOpenedProject = Utilities.getExecutablePath() + '\\projects\\';
+					save.data.lastOpenedProject = CommonUtil.getExecutablePath() + '\\projects\\';
 				}
 				if (!FileSystem.exists(save.data.lastOpenedProject)) {
-					save.data.lastOpenedProject = Utilities.getExecutablePath();
+					save.data.lastOpenedProject = CommonUtil.getExecutablePath();
 				}
 				openSubState(new LoadDirectoryPrompt(save.data.lastOpenedProject));
 			case 'stagePreviewer':
@@ -113,21 +113,21 @@ class UtilitiesMainMenuState extends UtilitiesBaseMenuState {
 					}
 				}
 				LoadFilePrompt.newFileFunction = null;
-				openSubState(new LoadFilePrompt('${Utilities.getExecutablePath()}\\assets\\data\\stages\\', [new FileFilter('JSON', 'json')]));
+				openSubState(new LoadFilePrompt('${CommonUtil.getExecutablePath()}\\assets\\data\\stages\\', [new FileFilter('JSON', 'json')]));
 			case 'offsetEditor':
 				LoadDirectoryPrompt.loadFileFunction = function(path:String) {
 					UtilitiesBaseMenuState.loadedPath = path;
 					SuffState.switchState(new OffsetEditorState());
 				}
 				LoadDirectoryPrompt.newFileFunction = null;
-				openSubState(new LoadDirectoryPrompt('${Utilities.getExecutablePath()}\\assets\\data\\characters\\goober\\'));
+				openSubState(new LoadDirectoryPrompt('${CommonUtil.getExecutablePath()}\\assets\\data\\characters\\goober\\'));
 			case 'rubHitboxEditor':
 				LoadDirectoryPrompt.loadFileFunction = function(path:String) {
 					UtilitiesBaseMenuState.loadedPath = path;
 					SuffState.switchState(new RubHitboxEditorState());
 				}
 				LoadDirectoryPrompt.newFileFunction = null;
-				openSubState(new LoadDirectoryPrompt('${Utilities.getExecutablePath()}\\assets\\data\\characters\\goober\\'));
+				openSubState(new LoadDirectoryPrompt('${CommonUtil.getExecutablePath()}\\assets\\data\\characters\\goober\\'));
 			case 'langConverter':
 				WindowUtil.setTitle(Language.getPhrase('utilitiesMenu.windowDisplay'), Language.getPhrase('utilitiesMenu.langConverter'));
 				LoadFilePrompt.loadFileFunction = function(path:String) {
@@ -143,7 +143,7 @@ class UtilitiesMainMenuState extends UtilitiesBaseMenuState {
 					}
 				}
 				LoadFilePrompt.newFileFunction = null;
-				openSubState(new LoadFilePrompt('${Utilities.getExecutablePath()}\\assets\\lang\\', [new FileFilter('LANG', 'lang')]));
+				openSubState(new LoadFilePrompt('${CommonUtil.getExecutablePath()}\\assets\\lang\\', [new FileFilter('LANG', 'lang')]));
 		}
 	}
 

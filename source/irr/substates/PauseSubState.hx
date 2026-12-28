@@ -31,8 +31,6 @@ class PauseSubState extends SuffSubState {
 
 	public static var usedFollowLerp:Float = 0;
 
-	public static var resetMusic:Bool = false;
-
 	public function new() {
 		super();
 
@@ -117,9 +115,6 @@ class PauseSubState extends SuffSubState {
 				FlxG.camera.followLerp = usedFollowLerp;
 				FlxG.sound.music.volume = Preferences.data.musicVolume;
 				close();
-				if (resetMusic) {
-					SuffState.playMusic(PlayState.instance.stage.data.music);
-				}
 			case 'restart':
 				restartGame(FlxG.keys.pressed.SHIFT);
 				close();
@@ -149,9 +144,12 @@ class PauseSubState extends SuffSubState {
 		PlayState.instance.restartGame(restartCutscene);
 		FlxG.camera.followLerp = usedFollowLerp;
 		FlxG.sound.music.volume = Preferences.data.musicVolume;
-		if (!restartCutscene)
-			SuffState.playMusic(PlayState.instance.stage.data.music, true);
-		else
+		if (!restartCutscene) {
+			if (Preferences.data.playStageMusic)
+				SuffState.playMusic(PlayState.instance.stage.data.music, true);
+			else
+				SuffState.playMusic('stages/default', true);
+		} else
 			SuffState.playMusic('cutscene');
 	}
 

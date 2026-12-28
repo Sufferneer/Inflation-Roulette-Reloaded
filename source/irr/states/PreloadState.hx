@@ -7,7 +7,7 @@ import irr.backend.AndroidUtil;
 import irr.ui.SuffState;
 import flixel.FlxSprite;
 import flixel.text.FlxText;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.FlxG;
 import irr.backend.WindowUtil;
 import irr.backend.Preferences;
@@ -39,7 +39,7 @@ class PreloadState extends SuffState {
 	public override function create() {
 		super.create();
 
-		FlxG.save.bind('game', Utilities.getSavePath());
+		FlxG.save.bind('game', CommonUtil.getSavePath());
 		WindowUtil.calculateResolutions();
 		Preferences.loadPrefs();
 		if (AndroidUtil.checkAllFilesPermission())
@@ -83,7 +83,7 @@ class PreloadState extends SuffState {
 					Gameplay.initialize();
 				case 'music':
 					#if (!html && !mobile)
-					var musicList = Utilities.textFileToArray('data/extras/jukebox/musicList.txt', true);
+					var musicList = CommonUtil.textFileToArray('data/extras/jukebox/musicList.txt', true);
 					for (music in musicList) {
 						trace('Cached music: $music');
 						Paths.getMusic(music);

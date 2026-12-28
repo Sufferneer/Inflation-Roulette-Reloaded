@@ -27,6 +27,8 @@ import flixel.math.FlxMath;
 import irr.ui.plugins.CursorHandler;
 import irr.backend.Controls;
 import irr.ui.SuffState;
+import openfl.filters.ShaderFilter;
+import flixel.addons.display.FlxRuntimeShader;
 
 using StringTools;
 
@@ -36,6 +38,7 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 	public static var stageData:StageData;
 
 	var camGame:FlxCamera;
+	var camGameShader:FlxRuntimeShader;
 	var camHUD:FlxCamera;
 	var camFollow:FlxObject;
 
@@ -50,7 +53,7 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 		return UtilitiesBaseMenuState.loadedPath;
 	}
 
-	override function create() {
+	public override function create() {
 		camGame = new FlxCamera();
 		camHUD = new FlxCamera();
 		camHUD.bgColor.alpha = 0;
@@ -68,16 +71,6 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 
 		camFollow = new FlxObject(FlxG.width / 2, FlxG.height / 2, 1, 1);
 		FlxG.camera.follow(camFollow, LOCKON, 1);
-		if ((stageData?.formatVersion ?? '1.0.0') == '1.0.0') {
-			FlxG.camera.setScrollBoundsRect(stageData.cameraBounds[0], stageData.cameraBounds[1], stageData.cameraBounds[2], stageData.cameraBounds[3]);
-		} else {
-			FlxG.camera.setScrollBoundsRect(
-				FlxG.width / 2 + stageData.cameraBounds[0] - stageData.cameraBounds[2] / 2,
-							   FlxG.height / 2 + stageData.cameraBounds[1] - stageData.cameraBounds[3] / 2,
-				stageData.cameraBounds[2],
-				stageData.cameraBounds[3]
-			);
-		}
 		remove(bg);
 
 		characterGroup = new FlxTypedContainer<CharacterDummy>();
@@ -103,8 +96,8 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 	}
 
 	function moveCamera(deltaX:Float = 0, deltaY:Float = 0) {
-		camFollow.x = Math.round(FlxMath.bound(camFollow.x + deltaX, stageData.cameraBounds[0] + FlxG.width / 2, stageData.cameraBounds[0] + stageData.cameraBounds[2] - FlxG.width / 2));
-		camFollow.y = Math.round(FlxMath.bound(camFollow.y + deltaY, stageData.cameraBounds[1] + FlxG.height / 2, stageData.cameraBounds[1] + stageData.cameraBounds[3] - FlxG.height / 2));
+		camFollow.x = Math.round(FlxMath.bound(camFollow.x + deltaX, FlxG.camera.minScrollX + FlxG.width / 2, FlxG.camera.maxScrollX - FlxG.width / 2));
+		camFollow.y = Math.round(FlxMath.bound(camFollow.y + deltaY, FlxG.camera.minScrollY + FlxG.height / 2, FlxG.camera.maxScrollY - FlxG.height / 2));
 		updateCameraTxt();
 	}
 
@@ -180,6 +173,21 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 		pumpGun.x = characterGroup.members[0].x - pumpGun.width / 2;
 		pumpGun.y = stageData.gunY;
 		pumpGun.scrollFactor.set(stageData.gunScrollFactor[0], stageData.gunScrollFactor[1]);
+
+		if ((stageData?.formatVersion ?? '1.0.0') == '1.0.0') {
+			FlxG.camera.setScrollBoundsRect(stageData.cameraBounds[0], stageData.cameraBounds[1], stageData.cameraBounds[2], stageData.cameraBounds[3]);
+		} else {
+			FlxG.camera.setScrollBoundsRect(
+				FlxG.width / 2 + stageData.cameraBounds[0] - stageData.cameraBounds[2] / 2,
+							   FlxG.height / 2 + stageData.cameraBounds[1] - stageData.cameraBounds[3] / 2,
+				stageData.cameraBounds[2],
+				stageData.cameraBounds[3]
+			);
+		}
+		if (stageData?.cameraShader != null && stageData?.cameraShader != '') {
+			camGameShader = Paths.getShader(stageData.cameraShader);
+			camGame.filters = [new ShaderFilter(camGameShader)];
+		}
 
 		camFollow.x = Std.int(FlxG.width / 2);
 		camFollow.y = Std.int(FlxG.height / 2);
@@ -310,6 +318,14 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 			zoomCamera(-0.2 * moveRate * elapsed);
 		} else if (FlxG.keys.pressed.E) {
 			zoomCamera(0.2 * moveRate * elapsed);
+		}
+
+		if (camGameShader != null) {
+			var cam = FlxG.camera;
+			var viewLeft = cam.scroll.x + (cam.width * 0.5) * (1 - 1 / cam.zoom);
+			var viewTop = cam.scroll.y + (cam.height * 0.5) * (1 - 1 / cam.zoom);
+			camGameShader.data.uCameraPos.value = [viewLeft, viewTop];
+			camGameShader.data.uCameraZoom.value = [cam.zoom];
 		}
 	}
 

@@ -12,7 +12,7 @@ import flixel.FlxG;
 import flixel.text.FlxText;
 import irr.backend.Language;
 import flixel.util.FlxSave;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import sys.FileSystem;
 import irr.ui.SuffState;
 import sys.io.File;
@@ -47,9 +47,9 @@ class NewSpriteProjectPrompt extends UtilitiesBaseMenuSubState {
 		add(name);
 
 		var save:FlxSave = new FlxSave();
-		save.bind('editor', Utilities.getSavePath());
+		save.bind('editor', CommonUtil.getSavePath());
 		if (save.data.defaultAuthorName == null) {
-			save.data.defaultAuthorName = Utilities.getUsername();
+			save.data.defaultAuthorName = CommonUtil.getUsername();
 		}
 
 		var text:FlxText = new FlxText(text.x, text.y + text.height + 32, 0, Language.getPhrase('characterCreator.parameter.author'), 32);
@@ -114,7 +114,7 @@ class NewSpriteProjectPrompt extends UtilitiesBaseMenuSubState {
 			}
 			var projectName:String = name.text + ' - ' + author.text;
 			var save:FlxSave = new FlxSave();
-			save.bind('editor', Utilities.getSavePath());
+			save.bind('editor', CommonUtil.getSavePath());
 			save.data.defaultAuthorName = author.text;
 			FileSystem.createDirectory('projects/$projectName');
 			FileSystem.createDirectory('projects/$projectName/anims');
@@ -134,7 +134,7 @@ class NewSpriteProjectPrompt extends UtilitiesBaseMenuSubState {
 			};
 			File.saveContent('projects/$projectName/spriteData.json', Json.stringify(spriteData, '\t'));
 
-			var path = '${Utilities.getExecutablePath()}\\projects\\$projectName';
+			var path = '${CommonUtil.getExecutablePath()}\\projects\\$projectName';
 			save.data.lastOpenedProject = path;
 			trace('Opening project: ' + FlxG.save.data.lastOpenedProject);
 			save.flush();

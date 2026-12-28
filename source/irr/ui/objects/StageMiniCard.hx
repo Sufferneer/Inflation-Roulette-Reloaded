@@ -6,7 +6,7 @@ import irr.backend.Constants;
 import irr.backend.Paths;
 import flixel.math.FlxPoint;
 import flixel.math.FlxRect;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Language;
 import flixel.util.FlxColor;
 
@@ -35,7 +35,7 @@ class StageMiniCard extends SuffButton {
 		bg.updateHitbox();
 		add(bg);
 
-		outline = new FlxSprite().loadGraphic(Utilities.makeBorder(Constants.CHARACTER_CARD_DIMENSIONS[0], Constants.CHARACTER_CARD_DIMENSIONS[1]));
+		outline = new FlxSprite().loadGraphic(CommonUtil.makeBorder(Constants.CHARACTER_CARD_DIMENSIONS[0], Constants.CHARACTER_CARD_DIMENSIONS[1]));
 		add(outline);
 
 		charNameText = new FlxText(6, 6, width - 6 * 2, Language.getPhrase('stage.$stage.name').toUpperCase());

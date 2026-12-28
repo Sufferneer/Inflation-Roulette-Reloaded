@@ -43,7 +43,7 @@ import irr.backend.ScreenSafeZone;
 import irr.backend.Preferences;
 import irr.backend.Constants;
 import flixel.tweens.FlxEase;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Achievements;
 import flixel.input.keyboard.FlxKey;
 import flixel.util.FlxColor;
@@ -298,7 +298,7 @@ class MainMenuState extends SuffState {
 		while (leText == splashText.text) {
 			leText = getRandomSplashText();
 		}
-		if (Utilities.supportedBySuffirat(leText))
+		if (CommonUtil.supportedBySuffirat(leText))
 			splashText.font = Paths.getFont('default', false);
 		else
 			splashText.font = Paths.getFont('unicode');
@@ -419,7 +419,7 @@ class MainMenuState extends SuffState {
 		dongCommentText.alpha = FlxMath.bound(splashText.offset.x / -2000, 0, 1);
 
 		logo.angle = splashText.angle = Math.sin(this.elapsedTime * Constants.TO_RADIANS * 45 / 2) * 2;
-		displayedLogoScale = FlxMath.lerp(displayedLogoScale, GameLogo.logoScale, elapsed * 10);
+		displayedLogoScale = CommonUtil.decayLerp(displayedLogoScale, GameLogo.logoScale, elapsed, 10);
 		var leScale = displayedLogoScale - Math.pow(Math.sin(this.elapsedTime * Constants.TO_RADIANS * 45 / 4), 2) * 0.05;
 		logo.scale.set(leScale, leScale);
 
@@ -434,10 +434,10 @@ class MainMenuState extends SuffState {
 			if (FlxG.mouse.overlaps(bottomInfoTextGroup.members[bottomInfoTextGroup.members.length - 1])
 				&& FlxG.mouse.justPressed) {
 				currentEasterEggInput = '';
-				FlxG.save.bind('preferences', Utilities.getSavePath());
+				FlxG.save.bind('preferences', CommonUtil.getSavePath());
 				FlxG.save.data.easterEggStartup = '';
 				FlxG.save.flush();
-				FlxG.save.bind('game', Utilities.getSavePath());
+				FlxG.save.bind('game', CommonUtil.getSavePath());
 			}
 
 			splashTextChangeTimer += elapsed;
@@ -459,10 +459,10 @@ class MainMenuState extends SuffState {
 				for (easterEgg in Constants.EASTER_EGG_INPUTS) {
 					var formattedInput = currentEasterEggInput.toLowerCase();
 					if (currentEasterEggInput.toLowerCase() == easterEgg) {
-						FlxG.save.bind('preferences', Utilities.getSavePath());
+						FlxG.save.bind('preferences', CommonUtil.getSavePath());
 						FlxG.save.data.easterEggStartup = formattedInput;
 						FlxG.save.flush();
-						FlxG.save.bind('game', Utilities.getSavePath());
+						FlxG.save.bind('game', CommonUtil.getSavePath());
 						SuffState.switchState(new InitStartupState(), INTERMISSION, true);
 						break;
 					}

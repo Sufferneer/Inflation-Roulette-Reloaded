@@ -7,7 +7,7 @@ import flixel.FlxSprite;
 import flixel.text.FlxText;
 import flixel.math.FlxPoint;
 import irr.backend.Paths;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Preferences;
 import flixel.util.FlxColor;
 import flixel.FlxG;
@@ -43,7 +43,7 @@ class Tooltip extends FlxSpriteGroup {
 
 		bg = new FlxSprite().makeGraphic(1, 1, 0xFF000000, 'plugins/tooltip/bg');
 		bg.alpha = 0.7;
-		bgOutline = new FlxSprite().loadGraphic(Utilities.makeBorder(1, 1, 4, 0xFFFFFFFF, 'plugins/tooltip/outline'));
+		bgOutline = new FlxSprite().loadGraphic(CommonUtil.makeBorder(1, 1, 4, 0xFFFFFFFF, 'plugins/tooltip/outline'));
 		bgOutline.graphic.persist = true;
 
 		add(bg);
@@ -82,7 +82,7 @@ class Tooltip extends FlxSpriteGroup {
 		instance.bg.updateHitbox();
 
 		Paths.destroyGraphic(FlxG.bitmap.get('plugins/tooltip/outline'));
-		instance.bgOutline.loadGraphic(Utilities.makeBorder(leWidth, leHeight, 4, 0xFFFFFFFF, 'plugins/tooltip/outline'));
+		instance.bgOutline.loadGraphic(CommonUtil.makeBorder(leWidth, leHeight, 4, 0xFFFFFFFF, 'plugins/tooltip/outline'));
 		instance.visible = (CursorHandler.cursorVisible) && (text.length > 0);
 		FlxGraphic.defaultPersist = false;
 		return value;

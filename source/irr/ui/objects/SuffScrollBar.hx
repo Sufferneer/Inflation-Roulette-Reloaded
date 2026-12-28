@@ -3,7 +3,7 @@ package irr.ui.objects;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.group.FlxSpriteGroup;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.math.FlxMath;
 import flixel.math.FlxPoint;
 import flixel.tweens.FlxTween;
@@ -58,7 +58,7 @@ class SuffScrollBar extends FlxSpriteGroup {
     public function updateScrollBar(delta:Float = 0) {
         bar.y = this.y + FlxMath.bound(bar.y + delta, this.y, this.y + bg.height - bar.height);
         if (scrollCallback != null)
-            scrollCallback(Utilities.invLerp(this.y, this.y + bg.height - bar.height, bar.y));
+            scrollCallback(CommonUtil.invLerp(this.y, this.y + bg.height - bar.height, bar.y));
     }
 
     override public function update(elapsed:Float) {
@@ -93,7 +93,7 @@ class SuffScrollBar extends FlxSpriteGroup {
 					onUpdate: function(_) {
 						if (bg != null && bar != null && scrollCallback != null) {
 							try {
-								scrollCallback(Utilities.invLerp(this.y, this.y + bg.height - bar.height, bar.y));
+								scrollCallback(CommonUtil.invLerp(this.y, this.y + bg.height - bar.height, bar.y));
 							} catch(e:Dynamic) {}
 						}
 					}

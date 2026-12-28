@@ -33,7 +33,7 @@ import irr.backend.ScreenSafeZone;
 import irr.ui.objects.SuffTextButton;
 import flixel.FlxBasic;
 import flixel.group.FlxGroup;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.ui.objects.SuffIconButton;
 import irr.states.extras.GalleryMainMenuState;
 import irr.states.extras.JukeboxState;
@@ -168,7 +168,7 @@ class TrinketsState extends SuffState {
 		add(extrasMenu);
 
 		talkMenu = new TalkMenu();
-		Utilities.setGroupCamera(talkMenu, camHUD);
+		CommonUtil.setGroupCamera(talkMenu, camHUD);
 		add(talkMenu);
 
 		exitButton = new SuffIconButton(20, 20 + ScreenSafeZone.Y, 'buttons/exit', null, 2);
@@ -407,8 +407,8 @@ class TrinketsState extends SuffState {
 			cameraPosOffset.y = (FlxG.mouse.getViewPosition().y - FlxG.height / 2) / 16 / FlxG.camera.zoom;
 		}
 
-		cameraPosLerped.x = FlxMath.lerp(cameraPosLerped.x, cameraPos.x + cameraPosOffset.x, elapsed * 6);
-		cameraPosLerped.y = FlxMath.lerp(cameraPosLerped.y, cameraPos.y + cameraPosOffset.y, elapsed * 6);
+		cameraPosLerped.x = CommonUtil.decayLerp(cameraPosLerped.x, cameraPos.x + cameraPosOffset.x, elapsed, 6);
+		cameraPosLerped.y = CommonUtil.decayLerp(cameraPosLerped.y, cameraPos.y + cameraPosOffset.y, elapsed, 6);
 
 		if (!allowInput) return;
 		if (Controls.justPressed('exit')) {

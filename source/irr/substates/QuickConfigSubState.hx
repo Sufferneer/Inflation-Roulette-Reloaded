@@ -56,7 +56,7 @@ class QuickConfigSubState extends SuffSubState {
 		add(fillerText);
 
 		var fillerList = Gameplay.unlockedFillerList.copy();
-		fillerList.push('random');
+		fillerList.unshift('random');
 		maxFillerPage = Std.int(Math.max(0, (fillerList.length - 1) / itemPerPage));
 		for (num => fillerID in fillerList) {
 			var fillerData = new Filler(fillerID);
@@ -97,7 +97,7 @@ class QuickConfigSubState extends SuffSubState {
 		add(stageText);
 
 		var stageList = Gameplay.unlockedStageList.copy();
-		stageList.push('random');
+		stageList.unshift('random');
 		maxStagePage = Std.int(Math.max(0, (stageList.length - 1) / itemPerPage));
 		for (num => stageID in stageList) {
 			var card:StageMiniCard = new StageMiniCard(0, 0, stageID);
@@ -133,8 +133,8 @@ class QuickConfigSubState extends SuffSubState {
 			add(rightButton);
 		}
 
-		confirmFiller(fillerList.length - 1);
-		confirmStage(stageList.length - 1);
+		confirmFiller(0);
+		confirmStage(0);
 
 		exitButton = new SuffIconButton(20, 20 + ScreenSafeZone.Y, 'buttons/exit', null, 2);
 		exitButton.x = FlxG.width - exitButton.width - 20 - ScreenSafeZone.X;

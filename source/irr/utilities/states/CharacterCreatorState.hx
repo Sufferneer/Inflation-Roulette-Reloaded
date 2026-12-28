@@ -28,7 +28,7 @@ import flixel.text.FlxText;
 import irr.backend.WindowUtil;
 import irr.backend.Language;
 import sys.FileSystem;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.ui.SuffState;
 import sys.io.File;
 
@@ -379,7 +379,7 @@ class CharacterCreatorState extends UtilitiesBaseMenuState {
 		currentAnimsType = defaultAnimsType.copy();
 		currentOptionalAnims = defaultOptionalAnims.copy();
 		for (i in spriteData.skills) {
-			i = Utilities.capitalize(i);
+			i = CommonUtil.capitalize(i);
 			currentFiles.insert(7, {name: 'skill' + i, type: ExplorerFileFileType.folder, icon: 'animation'});
 			currentAnimsType.set('skill' + i, ONLY_INFLATED_STATES);
 			currentOptionalAnims.push('skill' + i);

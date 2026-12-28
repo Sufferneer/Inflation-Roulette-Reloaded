@@ -9,7 +9,7 @@ import flixel.FlxSprite;
 import flixel.FlxG;
 import irr.backend.Constants;
 import flixel.util.FlxColor;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Preferences;
 import irr.backend.Paths;
 import flixel.tweens.FlxTween;
@@ -30,7 +30,7 @@ class CharacterBanner extends SuffButton {
 		var sectionHeight:Int = Std.int(FlxG.height * (1 - CharacterSelectState.cardOccupicationHeight));
 
 		var color1:FlxColor = Constants.PLAYER_COLORS[playerIndex];
-		var color2:FlxColor = Utilities.getDarkerShade(color1, 0.25);
+		var color2:FlxColor = CommonUtil.getDarkerShade(color1, 0.25);
 		var image = FlxGraphic.fromBitmapData(FlxGradient.createGradientBitmapData(sectionWidth, sectionHeight, [color1, color2]));
 
 		super(sectionWidth * playerIndex, y, sectionWidth, sectionHeight, false);

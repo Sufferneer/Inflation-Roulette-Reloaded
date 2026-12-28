@@ -23,7 +23,7 @@ import irr.backend.Achievements;
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
 import irr.backend.ScreenSafeZone;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.math.FlxPoint;
 import flixel.FlxObject;
 import flixel.math.FlxMath;
@@ -261,9 +261,9 @@ class AchievementsState extends SuffState {
 			achievementDescription.text = Language.getPhrase('achievement.${data.id}.description');
 			if (Achievements.isLocked(data.id)) {
 				if (data.hideName)
-					achievementName.text = Utilities.replaceWithSubstr(achievementName.text, '?');
+					achievementName.text = CommonUtil.replaceWithSubstr(achievementName.text, '?');
 				if (data.hideDescription)
-					achievementDescription.text = Utilities.replaceWithSubstr(achievementDescription.text, '?');
+					achievementDescription.text = CommonUtil.replaceWithSubstr(achievementDescription.text, '?');
 			}
 		} else {
 			achievementName.text = Language.getPhrase('achievementsMenu.title');
@@ -361,8 +361,8 @@ class AchievementsState extends SuffState {
 			cameraPos.y = FlxG.height / 2 + (FlxG.mouse.getViewPosition().y - FlxG.height / 2) / 16;
 		}
 
-		cameraPosLerped.x = FlxMath.lerp(cameraPosLerped.x, cameraPos.x - cameraPosOffset.x, elapsed * 8);
-		cameraPosLerped.y = FlxMath.lerp(cameraPosLerped.y, cameraPos.y - cameraPosOffset.y, elapsed * 8);
+		cameraPosLerped.x = CommonUtil.decayLerp(cameraPosLerped.x, cameraPos.x - cameraPosOffset.x, elapsed, 8);
+		cameraPosLerped.y = CommonUtil.decayLerp(cameraPosLerped.y, cameraPos.y - cameraPosOffset.y, elapsed, 8);
 
 		if (Controls.justPressed('exit')) {
 			exitMenu();

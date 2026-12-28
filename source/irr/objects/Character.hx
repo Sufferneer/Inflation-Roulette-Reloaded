@@ -26,6 +26,7 @@ import irr.backend.Paths;
 import flixel.FlxG;
 import flixel.math.FlxMath;
 import irr.ui.SuffState;
+import irr.backend.CommonUtil;
 
 using StringTools;
 
@@ -378,7 +379,7 @@ class Character extends FlxSprite {
 				// trace(discoloration.intensity);
 				discolorationIntensity += 0.01 * elapsed * getPressurePercentage();
 				discolorationIntensity = FlxMath.bound(discolorationIntensity, 0, 1);
-				discoloration.intensity = FlxMath.lerp(discoloration.intensity, discolorationIntensity, elapsed / 4);
+				discoloration.intensity = CommonUtil.decayLerp(discoloration.intensity, discolorationIntensity, elapsed, 4);
 			}
 		}
 

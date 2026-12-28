@@ -13,7 +13,7 @@ import flixel.FlxG;
 import irr.backend.Constants;
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.util.FlxColor;
 import irr.backend.ScreenSafeZone;
 import flixel.text.FlxText;
@@ -66,7 +66,7 @@ class JukeboxState extends SuffState {
 		});
 
 		add(barGroup);
-		var list:Array<String> = Utilities.textFileToArray('data/extras/jukebox/musicList.txt');
+		var list:Array<String> = CommonUtil.textFileToArray('data/extras/jukebox/musicList.txt');
 		for (num => item in list) {
 			Paths.getMusic(item);
 			var bar:JukeboxBar = new JukeboxBar(0, FlxG.height, item);

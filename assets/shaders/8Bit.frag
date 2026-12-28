@@ -1,3 +1,4 @@
+#pragma header
 const float uPixelSize = 2.;
 
 float getBayer8x8(vec2 pos) {
@@ -29,11 +30,15 @@ void main() {
 	vec2 pixelatedUv = (virtualCoord + 0.5) * uPixelSize / openfl_TextureSize;
 	vec4 color = flixel_texture2D(bitmap, pixelatedUv);
 
+	vec2 screenPos = virtualCoord * uPixelSize;
+	vec2 worldPos = screenPos + uCameraPos * uCameraZoom;
+	vec2 bayerCoord = floor(worldPos / uPixelSize);
+
 	// Apply dither
-	color.r = getClosest(color.r, virtualCoord, 3.0);
-	color.g = getClosest(color.g, virtualCoord, 3.0);
-	color.b = getClosest(color.b, virtualCoord, 2.0);
-	color.a = getClosest(color.a, virtualCoord, 1.0);
+	color.r = getClosest(color.r, bayerCoord, 3.0);
+	color.g = getClosest(color.g, bayerCoord, 3.0);
+	color.b = getClosest(color.b, bayerCoord, 2.0);
+	color.a = getClosest(color.a, bayerCoord, 1.0);
 
 	gl_FragColor = color;
 }

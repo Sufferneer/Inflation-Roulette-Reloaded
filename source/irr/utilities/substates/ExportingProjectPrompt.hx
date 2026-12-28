@@ -22,7 +22,7 @@ import irr.backend.typedefs.CharacterBoxData;
 import irr.backend.typedefs.CharacterResultsData;
 import flixel.text.FlxText;
 import flixel.FlxSprite;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.FlxG;
 import irr.backend.Language;
 import irr.backend.Paths;
@@ -45,7 +45,7 @@ class ExportingProjectPrompt extends UtilitiesBaseMenuSubState {
 
 	final boxWidth:Int = 720;
 
-	var exportPath:String = Utilities.getExecutablePath(false) + '/export/';
+	var exportPath:String = CommonUtil.getExecutablePath(false) + '/export/';
 
 	var characterName:String;
 	var characterID:String;
@@ -56,7 +56,7 @@ class ExportingProjectPrompt extends UtilitiesBaseMenuSubState {
 	public function new() {
 		exportedAnims = [];
 		characterName = CharacterCreatorState.metadata.name;
-		characterID = Utilities.spaceToDash(characterName).toLowerCase();
+		characterID = CommonUtil.spaceToDash(characterName).toLowerCase();
 		characterDescription = CharacterCreatorState.metadata.description;
 		characterAuthor = CharacterCreatorState.metadata.author;
 		projectName = characterName + ' - ' + characterAuthor;

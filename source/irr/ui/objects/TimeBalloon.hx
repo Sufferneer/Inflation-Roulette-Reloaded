@@ -5,7 +5,7 @@ import flixel.group.FlxSpriteGroup;
 import flixel.text.FlxText;
 import irr.backend.Paths;
 import flixel.util.FlxStringUtil;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.math.FlxMath;
 
 class TimeBalloon extends FlxSpriteGroup {
@@ -45,7 +45,7 @@ class TimeBalloon extends FlxSpriteGroup {
 		if (displayedTime >= 60)
 			timeText = FlxStringUtil.formatTime(displayedTime);
 		else {
-			timeText = '' + Utilities.formatDecimal(timeRemaining, 1);
+			timeText = '' + CommonUtil.formatDecimal(timeRemaining, 1);
 		}
 		if (displayedTime < 10)
 			text.color = 0xFF0000;

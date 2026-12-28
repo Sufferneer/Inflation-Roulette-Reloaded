@@ -14,7 +14,7 @@ import flixel.math.FlxMath;
 import flixel.text.FlxText;
 import irr.backend.Preferences;
 import flixel.input.keyboard.FlxKey;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Controls;
 import irr.ui.plugins.Tooltip;
 import irr.ui.SuffState;
@@ -133,7 +133,7 @@ class ControlsOptionsSubState extends SuffSubState {
 			var what = '';
 			var key:Null<FlxKey> = Preferences.keybinds.get(keybind)[i];
 			if (key == null) key = FlxKey.NONE;
-			if (key != null) what = Utilities.formatKey(key);
+			if (key != null) what = CommonUtil.formatKey(key);
 			var keybindButton:SuffButton = new SuffButton(keyX, 0, what, 320 - 64, 64, true);
 			keybindButton.x += 32;
 			keybindButton.y = controlsY + (keybindHeading.height - keybindButton.height) / 2;

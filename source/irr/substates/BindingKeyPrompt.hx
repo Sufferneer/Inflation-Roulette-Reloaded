@@ -8,7 +8,7 @@ import irr.backend.Paths;
 import irr.backend.Preferences;
 import irr.backend.Language;
 import irr.ui.objects.SuffButton;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.input.keyboard.FlxKey;
 import irr.ui.SuffState;
 import irr.backend.Controls;
@@ -52,7 +52,7 @@ class BindingKeyPrompt extends SuffSubState {
 		subtitle.screenCenter(X);
 		subtitle.scrollFactor.set();
 
-		keyName = new FlxText(0, 0, subtitle.width, Utilities.formatKey(Preferences.keybinds.get(keybind)[keybindIndex]), 64);
+		keyName = new FlxText(0, 0, subtitle.width, CommonUtil.formatKey(Preferences.keybinds.get(keybind)[keybindIndex]), 64);
 		keyName.alignment = CENTER;
 		keyName.scrollFactor.set();
 		keyName.screenCenter();
@@ -108,7 +108,7 @@ class BindingKeyPrompt extends SuffSubState {
 		var array = Preferences.keybinds.get(keybind);
 		array[keybindIndex] = inputKeybind;
 
-		keyName.text = Utilities.formatKey(inputKeybind);
+		keyName.text = CommonUtil.formatKey(inputKeybind);
 
 		bindingKey = false;
 		updateKeyButton();
@@ -120,7 +120,7 @@ class BindingKeyPrompt extends SuffSubState {
 		var array = Preferences.keybinds.get(keybind);
 		array[keybindIndex] = FlxKey.NONE;
 
-		keyName.text = Utilities.formatKey(FlxKey.NONE);
+		keyName.text = CommonUtil.formatKey(FlxKey.NONE);
 
 		bindingKey = false;
 		updateKeyButton();

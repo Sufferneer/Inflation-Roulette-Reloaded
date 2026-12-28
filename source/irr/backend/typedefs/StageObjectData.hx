@@ -5,6 +5,8 @@ typedef StageObjectData = {
 	?type:String,
 	graphic:String,
 	position:Array<String>,
+	?offset:Array<Float>,
+	?origin:Array<Float>,
 	?shader:String,
 	?shaderValues:Map<String, Float>,
 	?hideInDecreaseDetail:Bool,

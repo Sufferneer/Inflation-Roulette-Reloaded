@@ -168,18 +168,19 @@ class ScoringUtil {
 				if (!Gameplay.cpuControlled[winningPlayerPosition])
 					coinFloat += ScoringUtil.calculateScoreToPercent(ResultsState.totalScores[winningPlayerPosition]) * 100;
 
-				// Iterate through the earnings of other human players, multiplied by 20%.
+				// Iterate through the percentage of other human players, multiplied by 20.
 				for (index => score in ResultsState.totalScores) {
 					if (Gameplay.cpuControlled[index]) continue;
 					coinFloat += ScoringUtil.calculateScoreToPercent(ResultsState.totalScores[index]) * 20;
 				}
 			case AUTOPLAY:
-				// 20. Take it or leave it.
-				coinFloat += 20;
+				// 16. Take it or leave it.
+				coinFloat += 16;
 				
 		}
-		trace('Earning mode: $earningMode, earnings: $coinFloat');
+		var coinInt = Std.int(Math.max(0, coinFloat));
+		trace('Earning mode: $earningMode, earnings: $coinFloat, rounded earnings: $coinInt');
 		// Round everything down to an integer.
-		return Std.int(Math.max(0, coinFloat));
+		return coinInt;
 	}
 }

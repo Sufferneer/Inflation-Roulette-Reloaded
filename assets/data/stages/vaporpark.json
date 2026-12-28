@@ -1,0 +1,143 @@
+{
+	"stageCameraZoom": 0.7,
+	"characterCameraZoom": 1.2,
+	"cameraBounds": [0, -60, 2160, 1080],
+	"formatVersion": "2.0.0",
+	"cameraShader": "8Bit",
+	"backgroundObjects": [
+		{
+			"id": "bg",
+			"graphic": "bg",
+			"position": ["c", "c"],
+			"scrollFactor": [0.1, 0.1]
+		},
+		{
+			"id": "mountains",
+			"graphic": "mountains",
+			"position": ["c-50", "c-250"],
+			"scrollFactor": [0.2, 0.2]
+		},
+		{
+			"id": "fountain",
+			"graphic": "fountain",
+			"position": ["c", "c+50"],
+			"scrollFactor": [0.3, 0.3],
+			"scale": [1.5, 1.5],
+			"origin": [162.5, 65],
+			"alpha": 0.375,
+			"angle": 135,
+			"angularVelocity": 4.0,
+			"animations": [
+				{
+					"name": "idle",
+					"prefix": "idle0",
+					"fps": 8
+				}
+			]
+		},
+		{
+			"id": "clouds",
+			"graphic": "clouds",
+			"position": ["c + 960", "c - 340"],
+			"scrollFactor": [0.25, 0.25],
+			"scale": [4, 4],
+			"velocity": [-192, 0],
+			"respawnTime": 10,
+			"blend": "OVERLAY",
+			"hideInDecreaseDetail": true
+		},
+		{
+			"id": "clouds2",
+			"graphic": "clouds",
+			"position": ["c + 960", "c - 340"],
+			"scrollFactor": [0.25, 0.25],
+			"scale": [4, 4],
+			"velocity": [-160, 0],
+			"respawnTime": 12,
+			"flipX": true,
+			"blend": "OVERLAY",
+			"hideInDecreaseDetail": true
+		},
+		{
+			"id": "bushBg",
+			"graphic": "bushBg",
+			"position": ["c", "c+120"],
+			"scrollFactor": [0.4, 0.3]
+		},
+		{
+			"id": "city",
+			"graphic": "city",
+			"position": ["c+480", "c-175"],
+			"scrollFactor": [0.5, 0.45],
+			"hideInDecreaseDetail": true
+		},
+		{
+			"id": "what",
+			"graphic": "what",
+			"position": ["c - 1280", "c - 100"],
+			"color": "#A0A0C0",
+			"scale": [0.8, 0.8],
+			"walkStep": [40, 0],
+			"walkMovement": [0, 10],
+			"velocity": [160, 0],
+			"respawnTime": 16,
+			"scrollFactor": [0.65, 0.65]
+		},
+		{
+			"id": "bushFg",
+			"graphic": "bushFg",
+			"position": ["c", "c+200"],
+			"scrollFactor": [0.8, 0.8],
+			"scale": [1.2, 1.0]
+		},
+		{
+			"id": "floor",
+			"graphic": "floor",
+			"position": ["c", "c"],
+			"scrollFactor": [0.9, 0.9],
+			"scale": [1.2, 1.0]
+		},
+		{
+			"id": "statueLeft",
+			"graphic": "statueLeft",
+			"position": ["c-670", "c-40"],
+			"scrollFactor": [0.92, 0.92]
+		},
+		{
+			"id": "statueRight",
+			"graphic": "statueRight",
+			"position": ["c+670", "c-40"],
+			"scrollFactor": [0.92, 0.92]
+		}
+	],
+	"characterX": [-420, 420],
+	"characterY": 690,
+	"gunY": 520,
+	"gunScrollFactor": [1.25, 1.15],
+	"tableObjects": [
+		{
+			"id": "table",
+			"graphic": "table",
+			"position": ["c", "500"],
+			"scrollFactor": [1.2, 1.1]
+		}
+	],
+	"foregroundObjects": [
+		{
+			"id": "statueLeftBack",
+			"graphic": "statueLeftBack",
+			"position": ["c-850", "450"],
+			"scrollFactor": [1.4, 1.4],
+			"alpha": 0.7,
+			"hideInDecreaseDetail": true
+		},
+		{
+			"id": "statueRightBack",
+			"graphic": "statueRightBack",
+			"position": ["c+850", "400"],
+			"scrollFactor": [1.4, 1.4],
+			"alpha": 0.7,
+			"hideInDecreaseDetail": true
+		}
+	]
+}

@@ -12,7 +12,7 @@ import irr.backend.Language;
 import irr.backend.Paths;
 import irr.backend.Preferences;
 import irr.backend.typedefs.AchievementData;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 
 using StringTools;
 
@@ -120,7 +120,7 @@ class AchievementProgressBar extends FlxSpriteGroup {
 			if (!progress.contains(item)) {
 				text.color = 0xFF808080;
 				if (data.hideItems)
-					text.text = Utilities.replaceWithSubstr(text.text, '?');
+					text.text = CommonUtil.replaceWithSubstr(text.text, '?');
 			}
 			text.size = Std.int(Math.min(32, (leWidth / progressListColumns) / (text.width + 16) * 32));
 			text.fieldWidth = leWidth / progressListColumns;

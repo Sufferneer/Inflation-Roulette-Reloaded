@@ -6,7 +6,7 @@ import flixel.FlxSprite;
 import flixel.text.FlxText;
 import irr.backend.Constants;
 import irr.backend.Paths;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Language;
 
 class FillerCard extends SuffButton {
@@ -26,7 +26,7 @@ class FillerCard extends SuffButton {
 		bg = new FlxSprite().loadGraphic(Paths.getImage('ui/menus/characterSelect/fillers/${filler.id}'));
 		add(bg);
 
-		outline = new FlxSprite().loadGraphic(Utilities.makeBorder(bg.width, bg.height));
+		outline = new FlxSprite().loadGraphic(CommonUtil.makeBorder(bg.width, bg.height));
 		add(outline);
 
 		charNameText = new FlxText(6, 6, width - 6 * 2, Language.getPhrase('filler.${filler.id}.name').toUpperCase());

@@ -33,7 +33,7 @@ import irr.ui.objects.SuffButton;
 import irr.backend.Language;
 import irr.backend.WindowUtil;
 import irr.backend.Paths;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import irr.backend.Constants;
 import flixel.util.FlxSave;
 import flixel.math.FlxMath;
@@ -102,12 +102,12 @@ class CharacterSelectState extends SuffState {
 
 		var characterList = Gameplay.unlockedCharacterList.copy();
 		if (characterList.length >= 3) {
-			characterList.push('random');
+			characterList.unshift('random');
 		}
 
 		var fillerList = Gameplay.unlockedFillerList.copy();
 		if (fillerList.length >= 3) {
-			fillerList.push('random');
+			fillerList.unshift('random');
 		}
 
 		stageGroup = new FlxSpriteGroup();
@@ -160,7 +160,7 @@ class CharacterSelectState extends SuffState {
 		add(playerOutlineShadows);
 
 		var firstBanner = bannerGroup.members[0];
-		playerOutline = new FlxSprite().loadGraphic(Utilities.makeBorder(Std.int(firstBanner.width), Std.int(firstBanner.height), 10,
+		playerOutline = new FlxSprite().loadGraphic(CommonUtil.makeBorder(Std.int(firstBanner.width), Std.int(firstBanner.height), 10,
 			0xFFFFFFFF));
 		playerOutline.x = firstBanner.x;
 		add(playerOutline);
@@ -215,7 +215,7 @@ class CharacterSelectState extends SuffState {
 
 		add(stageSelectGroup);
 		stages = Gameplay.unlockedStageList.copy();
-		stages.push('random');
+		stages.unshift('random');
 		// trace(stages);
 		for (num => i in stages) {
 			var stage:StageCard = new StageCard(0, 0, i);
@@ -250,7 +250,7 @@ class CharacterSelectState extends SuffState {
 		stageSelectGroup.y = FlxG.height;
 
 		var save = new FlxSave();
-		save.bind('preferences', Utilities.getSavePath());
+		save.bind('preferences', CommonUtil.getSavePath());
 		var CPUControlled:String = save.data.characterCPUControlled ?? "01111111";
 		var SkillLevel:String = save.data.characterSkillLevel ?? "22222222";
 		for (i in 0...Gameplay.currentCharacterList.length) {
@@ -928,7 +928,7 @@ class CharacterSelectState extends SuffState {
 			characterCPUControlled += i ? '1' : '0';
 		}
 		var save:FlxSave = new FlxSave();
-		save.bind('preferences', Utilities.getSavePath());
+		save.bind('preferences', CommonUtil.getSavePath());
 		save.data.characterCPUControlled = characterCPUControlled;
 		var characterSkillLevel = '';
 		for (num => i in Gameplay.cpuLevel) {

@@ -6,6 +6,7 @@ import irr.backend.Paths;
 import flixel.math.FlxMath;
 import flixel.util.FlxColor;
 import flixel.FlxSprite;
+import irr.backend.Preferences;
 
 class SuffTileTransition extends FlxSpriteGroup {
 	static var imageList:Array<String> = [];
@@ -61,17 +62,23 @@ class SuffTileTransition extends FlxSpriteGroup {
 			return;
 
 		if (tick <= 0) {
-			tick = durationPerBlock;
-			members[currentBlock].visible = isTransIn;
-			if (onUpdate != null) onUpdate(currentBlock);
-			currentBlock ++;
-			if (prevBlock != currentBlock) {
-				SuffState.playUISound(Paths.getSoundRandom('ui/transition/pop', 1, 5), FlxG.random.float(0.25, 0.75), FlxG.random.float(2, 3));
-				prevBlock = currentBlock;
+			for (i in 0...Math.ceil(Math.abs(tick / durationPerBlock))) {
+				if (currentBlock >= members.length)
+					continue;
+				members[currentBlock].visible = isTransIn;
+				if (onUpdate != null)
+					onUpdate(currentBlock);
+				currentBlock ++;
+				if (prevBlock != currentBlock) {
+					SuffState.playUISound(Paths.getSoundRandom('ui/transition/pop', 1, 5), FlxG.random.float(0.25, 0.75), FlxG.random.float(2, 3));
+					prevBlock = currentBlock;
+				}
 			}
 			if (currentBlock >= members.length) {
-				if (onComplete != null) onComplete();
+				if (onComplete != null)
+					onComplete();
 			}
+			tick = durationPerBlock;
 		} else {
 			tick -= elapsed;
 		}
@@ -79,7 +86,7 @@ class SuffTileTransition extends FlxSpriteGroup {
 }
 
 class SuffTransitionTile extends FlxSpriteGroup {
-	public static final blockSize:Int = 160;
+	public static final blockSize:Int = 120;
 	public function new(x:Float, y:Float, suffix:String, color:FlxColor = 0xFF000000) {
 		super(x, y);
 
@@ -90,6 +97,7 @@ class SuffTransitionTile extends FlxSpriteGroup {
 		gold.setGraphicSize(blockSize, blockSize);
 		gold.updateHitbox();
 		gold.alpha = 0.1;
+		gold.antialiasing = !Preferences.data.enableForcedAliasing;
 		add(gold);
 	}
 

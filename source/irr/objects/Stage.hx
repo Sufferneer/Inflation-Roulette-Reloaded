@@ -175,6 +175,10 @@ class Stage extends FlxBasic {
 		}
 		if (objectData.updateHitbox == true)
 			object.updateHitbox();
+		if (objectData.offset != null && objectData.offset.length == 2)
+			object.offset.set(objectData.offset[0], objectData.offset[1]);
+		if (objectData.origin != null && objectData.origin.length == 2)
+			object.origin.set(objectData.origin[0], objectData.origin[1]);
 		if (objectData.color != null)
 			object.color = FlxColor.fromString(objectData.color);
 		if (objectData.alpha != null)

@@ -50,22 +50,6 @@ class Paths {
 	 * Clear stored assets in memory that is currently not used.
 	 */
 	public static function clearUnusedMemory() {
-		// clear non-local assets in the tracked assets list
-		for (key in currentTrackedTextures.keys()) {
-			// if it is not currently contained within the used local assets
-			if (!localTrackedAssets.contains(key) && !isDumpExcluded(key)) {
-				destroyGraphic(currentTrackedTextures.get(key)); // get rid of the graphic
-				currentTrackedTextures.remove(key); // and remove the key from local cache map
-			}
-		}
-		for (key in currentTrackedShaders.keys()) {
-			// if it is not currently contained within the used local assets
-			if (!localTrackedAssets.contains(key) && !isDumpExcluded(key)) {
-				currentTrackedShaders[key] = null;
-				currentTrackedShaders.remove(key);
-			}
-		}
-
 		System.gc();
 	}
 
@@ -81,9 +65,8 @@ class Paths {
 	public static function clearStoredMemory() {
 		// clear anything not in the tracked assets list
 		for (key in FlxG.bitmap._cache.keys()) {
-			if (!currentTrackedTextures.exists(key) && !isDumpExcluded(key) && !FlxG.bitmap.get(key).persist) {
+			if (!isDumpExcluded(key) && !FlxG.bitmap.get(key).persist) {
 				destroyGraphic(FlxG.bitmap.get(key));
-				currentTrackedTextures.remove(key);
 			}
 		}
 
@@ -158,7 +141,7 @@ class Paths {
 	 * @param addons Whether the function checks the addon folders as well.
 	 */
 	inline public static function readDirectories(path:String, listPath:String = '', fileFormat:String = '', addons:Bool = true):Array<String> {
-		var pathsInFolder:Array<String> = Utilities.textFileToArray(listPath);
+		var pathsInFolder:Array<String> = CommonUtil.textFileToArray(listPath);
 		#if sys
 		// Main folder
 		if (FileSystem.exists(Paths.getPath(path))) {
@@ -200,7 +183,7 @@ class Paths {
 	 * @param addons Whether the function checks the addon folders as well.
 	 */
 	public static function readFolderDirectories(path:String, listPath:String = '', fileToCheck:String = '', addons:Bool = true):Array<String> {
-		var pathsInFolder:Array<String> = Utilities.textFileToArray(listPath);
+		var pathsInFolder:Array<String> = CommonUtil.textFileToArray(listPath);
 		#if sys
 		// Main folder
 		if (FileSystem.exists(Paths.getPath(path))) {
@@ -289,26 +272,17 @@ class Paths {
 	}
 
 	/**
-	 * The list of textures stored in memory for quick access.
-	 */
-	public static var currentTrackedTextures:Map<String, FlxGraphic> = [];
-
-	/**
 	 * Returns a FlxGraphic in the `images/` folder.
 	 * 
 	 * @param key The directory of the image in the `images/` folder.
-	 * @param allowGPU Whether to allow VRAM to store this image or not.
 	 */
-	static public function getImage(key:String, useLang:Bool = true, ?allowGPU:Bool = true):Null<FlxGraphic> {
+	static public function getImage(key:String, useLang:Bool = true):Null<FlxGraphic> {
 		var bitmap:BitmapData = null;
 		var file:String = null;
 
 		#if _ALLOW_ADDONS
 		file = getAddonsImages(key);
-		if (currentTrackedTextures.exists(file)) {
-			localTrackedAssets.push(file);
-			return currentTrackedTextures.get(file);
-		} else if (FileSystem.exists(file))
+		if (FileSystem.exists(file))
 			bitmap = BitmapData.fromFile(file);
 		else
 		#end
@@ -326,21 +300,21 @@ class Paths {
 		else
 		#end
 		{
-			if (currentTrackedTextures.exists(file)) {
-				localTrackedAssets.push(file);
-				return currentTrackedTextures.get(file);
-			} else if (OpenFlAssets.exists(file, IMAGE))
+			if (OpenFlAssets.exists(file, IMAGE))
 				bitmap = OpenFlAssets.getBitmapData(file);
 		}
 
-		if (bitmap != null) {
-			var retVal = cacheBitmap(file, bitmap, allowGPU);
-			if (retVal != null)
-				return retVal;
+		if (bitmap == null) {
+			trace('Image does not exist: [$file]');
+			return null;
 		}
 
-		trace('Image does not exist: [$file]');
-		return null;
+		var retVal = cacheBitmap(file, bitmap);
+		if (retVal == null) {
+			trace('Image does not exist: [$file]');
+			return null;
+		}
+		return retVal;
 	}
 
 	/**
@@ -348,9 +322,8 @@ class Paths {
 	 * 
 	 * @param file The directory of the image in the `images/` folder.
 	 * @param bitmap The bitmap data to be stored.
-	 * @param allowGPU Whether to allow VRAM to be used or not.
 	 */
-	static public function cacheBitmap(file:String, ?bitmap:BitmapData = null, ?allowGPU:Bool = true) {
+	static public function cacheBitmap(file:String, ?bitmap:BitmapData = null) {
 		if (bitmap == null) {
 			#if sys
 			if (FileSystem.exists(file))
@@ -363,26 +336,11 @@ class Paths {
 			}
 		}
 
-		#if desktop
-		if (allowGPU && Preferences.data?.cacheOnGPU && bitmap.image != null) {
-			bitmap.lock();
-			@:privateAccess
-			if (bitmap.__texture == null) {
-				bitmap.image.premultiplied = true;
-				bitmap.getTexture(FlxG.stage.context3D);
-			}
-			bitmap.getSurface();
-			bitmap.disposeImage();
-			bitmap.image.data = null;
-			bitmap.image = null;
-			bitmap.readable = true;
-		}
-		#end
 		var newGraphic:FlxGraphic = FlxGraphic.fromBitmapData(bitmap, false, file);
-		newGraphic.persist = true;
-		newGraphic.destroyOnNoUse = false;
-		localTrackedAssets.push(file);
-		currentTrackedTextures.set(file, newGraphic);
+		if (isDumpExcluded(file)) {
+			newGraphic.destroyOnNoUse = false;
+			newGraphic.persist = true;
+		}
 		return newGraphic;
 	}
 
@@ -440,10 +398,9 @@ class Paths {
 	 * Returns a Sparrow v2 Atlas to be used for animations for sprites.
 	 * 
 	 * @param key The directory of both the image and XML file.
-	 * @param allowGPU Whether to allow VRAM to store the texture atlas or not.
 	 */
-	static public function getSparrowAtlas(key:String, xmlPath:String = null, ?allowGPU:Bool = true):FlxAtlasFrames {
-		var imageLoaded:FlxGraphic = getImage(key, allowGPU);
+	static public function getSparrowAtlas(key:String, xmlPath:String = null):FlxAtlasFrames {
+		var imageLoaded:FlxGraphic = getImage(key);
 		#if _ALLOW_ADDONS
 		var xmlExists:Bool = false;
 
@@ -513,21 +470,24 @@ class Paths {
 		return getPath('lang/${Preferences.data.language}/$key');
 	}
 
-	public static final fragmentHeader:String = '#pragma header\nuniform float iTime;\nuniform float iTimeDelta;\nuniform float iFrameRate;\nuniform vec4 iMouse;\n\n';
+	public static final fragmentHeader:String = '#pragma header\nuniform float iTime;\nuniform float iTimeDelta;\nuniform float iFrameRate;\nuniform vec4 iMouse;\nuniform vec2 uCameraPos;\nuniform float uCameraZoom;\n\n';
 	public static var replaceMap:Array<Array<String>> = [
 		['void mainImage(', 'void main('],
 		['( out vec4 fragColor, in vec2 fragCoord )', '()'],
 		['fragCoord', '(openfl_TextureCoordv * openfl_TextureSize)'],
 		['iResolution', 'openfl_TextureSize'],
+		['u_resolution', 'openfl_TextureSize'],
 		['fragColor', 'gl_FragColor'],
+		['out_color', 'gl_FragColor'],
 		['texture(', 'flixel_texture2D('],
-		['iChannel0', 'bitmap']
+		['iChannel0', 'bitmap'],
+		['u_textures[0]', 'bitmap']
 	];
 	
 	public static var currentTrackedShaders:Map<String, FlxRuntimeShader> = [];
 
 	public static function getShader(path:String):Null<FlxRuntimeShader> {
-		var file = 'irr.shaders/$path.frag';
+		var file = 'shaders/$path.frag';
 		if (currentTrackedShaders.exists(file))
 			return currentTrackedShaders.get(file);
 		var fragmentStr = Paths.getTextFromFile(file).trim();

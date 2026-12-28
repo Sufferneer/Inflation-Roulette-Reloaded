@@ -4,6 +4,7 @@ import flixel.FlxSprite;
 import irr.backend.Paths;
 import flixel.FlxG;
 import flixel.math.FlxMath;
+import irr.backend.CommonUtil;
 
 class Scrap extends FlxSprite {
 	var _swaySpeed:Float = 3;
@@ -29,13 +30,13 @@ class Scrap extends FlxSprite {
 		if (y + velocity.y * elapsed >= floorY - height * 0.5) {
 			velocity.y = 0;
 			acceleration.y = 0;
-			angle = FlxMath.lerp(angle, 0, elapsed * 3);
+			angle = CommonUtil.decayLerp(angle, 0, elapsed, 3);
 		} else {
 			offset.x = Math.sin(age * _swaySpeed) * _swayDist;
 			angle = Math.sin(age * _swaySpeed) * _swayDist / 5;
 
-			velocity.y = FlxMath.lerp(velocity.y, 150, elapsed * 3);
+			velocity.y = CommonUtil.decayLerp(velocity.y, 150, elapsed, 3);
 		}
-		velocity.x = FlxMath.lerp(velocity.x, 0, elapsed * 5);
+		velocity.x = CommonUtil.decayLerp(velocity.x, 0, elapsed, 5);
 	}
 }

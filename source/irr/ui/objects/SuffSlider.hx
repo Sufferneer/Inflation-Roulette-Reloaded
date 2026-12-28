@@ -5,7 +5,7 @@ import flixel.group.FlxSpriteGroup;
 import flixel.FlxSprite;
 import flixel.text.FlxText;
 import irr.backend.Paths;
-import irr.backend.Utilities;
+import irr.backend.CommonUtil;
 import flixel.FlxG;
 import flixel.math.FlxMath;
 import irr.ui.plugins.Tooltip;
@@ -65,7 +65,7 @@ class SuffSlider extends FlxSpriteGroup {
 
 		minX = outline.x;
 		maxX = outline.x + outline.width - parent.width;
-		parent.x = Utilities.lerp(minX, maxX, Utilities.invLerp(range[0], range[1], defaultValue), scaling == LOGARITHMIC ? 0.5 : 1);
+		parent.x = FlxMath.lerp(minX, maxX, Math.pow(CommonUtil.invLerp(range[0], range[1], defaultValue), scaling == LOGARITHMIC ? 0.5 : 1));
 		parentActualX = parent.x;
 
 		add(outline);
@@ -82,12 +82,12 @@ class SuffSlider extends FlxSpriteGroup {
 	}
 
 	function recalculateValue(callback:Bool = true) {
-		var leActualPercent = Utilities.invLerp(minX, maxX, parentActualX);
-		var leActualValue = Utilities.lerp(range[0], range[1], leActualPercent, scaling == LOGARITHMIC ? 2 : 1);
+		var leActualPercent = CommonUtil.invLerp(minX, maxX, parentActualX);
+		var leActualValue = FlxMath.lerp(range[0], range[1], Math.pow(leActualPercent, scaling == LOGARITHMIC ? 2 : 1));
 		var leStep = step;
 		var leSnappedValue = Math.round(leActualValue / leStep) * leStep;
-		var leSnappedPercent = Utilities.invLerp(range[0], range[1], leSnappedValue);
-		parent.x = this.x + Utilities.lerp(minX, maxX, leSnappedPercent, scaling == LOGARITHMIC ? 0.5 : 1);
+		var leSnappedPercent = CommonUtil.invLerp(range[0], range[1], leSnappedValue);
+		parent.x = this.x + FlxMath.lerp(minX, maxX, Math.pow(leSnappedPercent, scaling == LOGARITHMIC ? 0.5 : 1));
 		currentValue = FlxMath.lerp(range[0], range[1], leSnappedPercent);
 		if (callback)
 			onChangeCallback(currentValue);
@@ -96,8 +96,8 @@ class SuffSlider extends FlxSpriteGroup {
 	}
 
 	function snapSlider() {
-		var leActualPercent = Utilities.invLerp(minX, maxX, parentActualX);
-		var leActualValue = Utilities.lerp(range[0], range[1], leActualPercent, scaling == LOGARITHMIC ? 2 : 1);
+		var leActualPercent = CommonUtil.invLerp(minX, maxX, parentActualX);
+		var leActualValue = FlxMath.lerp(range[0], range[1], Math.pow(leActualPercent, scaling == LOGARITHMIC ? 2 : 1));
 		var leStep = step;
 		var leSnappedValue = Math.round(leActualValue / leStep) * leStep;
 		// var leSnappedPercent = Utilities.invLerp(range[0], range[1], leSnappedValue);
