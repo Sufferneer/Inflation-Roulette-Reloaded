@@ -260,8 +260,6 @@
 	"option.maxFramerate.description": "Cuántas actualizaciones de pantalla y del juego debe realizar el juego en un segundo.",
 	"option.pauseOnUnfocus.name": "Pausa al perder el enfoque",
 	"option.pauseOnUnfocus.description": "Pausa automáticamente el juego cuando pierde el enfoque.",
-//	"option.cacheOnGPU.name": "Caché en VRAM",
-//	"option.cacheOnGPU.description": "Permite usar la GPU para almacenar texturas usando VRAM y así reducir el uso de RAM.\nPuede que no funcione correctamente con tarjetas gráficas de gama baja.",
 	"option.enableDebugKeybinds.name": "Atajos de depuración",
 	"option.enableDebugKeybinds.description": "Activa las teclas de depuración.",
 	"option.showDebugText.name": "Texto de depuración",

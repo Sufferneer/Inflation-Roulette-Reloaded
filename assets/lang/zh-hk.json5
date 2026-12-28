@@ -278,8 +278,6 @@
 	"option.checkForUpdates.description": "啟動遊戲時自動檢查最新更新。",
 	"option.pauseOnUnfocus.name": "自動暫停",
 	"option.pauseOnUnfocus.description": "當遊戲視窗失去焦點時，自動暫停遊戲。",
-//	"option.cacheOnGPU.name": "顯存快取",
-//	"option.cacheOnGPU.description": "允許使用 GPU 透過 VRAM 儲存材質，從而降低 RAM 使用量。\n可能無法在低階 GPU 上正常運作。",
 	"option.enableDebugKeybinds.name": "調試快捷鍵",
 	"option.enableDebugKeybinds.description": "啟用調試快捷鍵。",
 	"option.showDebugText.name": "調試文字",

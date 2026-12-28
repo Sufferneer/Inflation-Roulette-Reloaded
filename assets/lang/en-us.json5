@@ -300,8 +300,6 @@
 	"option.maxFramerate.description": "How many screen refreshes and game updates should the game do in one second.",
 	"option.pauseOnUnfocus.name": "Pause On Unfocus",
 	"option.pauseOnUnfocus.description": "Automatically pauses the game when out of focus.",
-//	"option.cacheOnGPU.name": "VRAM Caching",
-//	"option.cacheOnGPU.description": "Allows the GPU to be used for storing textures using VRAM for lower RAM usage.\nMay not work correctly with lower-end graphics cards.",
 	"option.checkForUpdates.name": "Check for Updates",
 	"option.checkForUpdates.description": "Automatically check for latest updates of the game on startup.",
 	"option.enableDebugKeybinds.name": "Developer Keybinds",

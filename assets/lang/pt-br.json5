@@ -300,8 +300,6 @@
 	"option.maxFramerate.description": "Quantas atualizacões da tela e atualizações do jogo devem ser feitas por segundo.",
 	"option.pauseOnUnfocus.name": "Pausar Quando Desfocado",
 	"option.pauseOnUnfocus.description": "Automaticamente pausa o jogo quando o mesmo está fora de foco.",
-//	"option.cacheOnGPU.name": "Caching de VRAM",
-//	"option.cacheOnGPU.description": "Permite que a GPU seja usada para guardar texturas usando VRAM para um menor uso de RAM.\nPode não funcionar corretamente com placas de vídeo mais fracas.",
 	"option.checkForUpdates.name": "Procurar Atualizações",
 	"option.checkForUpdates.description": "Automaticamente buscar por atualizações do jogo durante a inicialização.",
 	"option.enableDebugKeybinds.name": "Teclas de Desenvolvedor",

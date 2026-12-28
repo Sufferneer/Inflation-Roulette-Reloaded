@@ -264,8 +264,6 @@
 	"option.maxFramerate.description": "Сколько раз экран должен обновляться за секунду.",
 	"option.pauseOnUnfocus.name": "Пауза в Расфокусе",
 	"option.pauseOnUnfocus.description": "Ставит игру на паузу в свёрнутом состоянии и расфокусе.",
-//	"option.cacheOnGPU.name": "Кеширование в Видеопамяти",
-//	"option.cacheOnGPU.description": "Позволяет использовать видеопамять для уменьшения расхода оперативной памяти.\nМожет работать некорректно на слабых видеокартах.",
 	"option.checkForUpdates.name": "Проверить наличие обновлений",
 	"option.checkForUpdates.description": "Проверять наличие обновлений игры при запуске.",
 	"option.enableDebugKeybinds.name": "Клавиши Отладки",

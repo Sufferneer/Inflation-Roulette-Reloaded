@@ -261,8 +261,6 @@
 	"option.maxFramerate.description": "Quantes actualitzacions de pantalla i de joc ha de fer el joc en un segon.",
 	"option.pauseOnUnfocus.name": "Pausa de desenfoc",
 	"option.pauseOnUnfocus.description": "Pausa automàticament el joc quan està desenfocat.",
-//	"option.cacheOnGPU.name": "Memòria cau de VRAM",
-//	"option.cacheOnGPU.description": "Permet que la GPU s'utilitzi per emmagatzemar textures mitjançant VRAM per a un ús menor de RAM.\nPot ser que no funcioni correctament amb targetes gràfiques de gamma baixa.",
 	"option.checkForUpdates.name": "Comprova actualitzacions",
 	"option.checkForUpdates.description": "Comprova automàticament si hi ha darreres actualitzacions del joc a inici.",
 	"option.enableDebugKeybinds.name": "Assignacions de depuració",

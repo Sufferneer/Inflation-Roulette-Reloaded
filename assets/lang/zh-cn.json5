@@ -300,8 +300,6 @@
     "option.maxFramerate.description": "游戏在一秒钟内应该进行多少次屏幕刷新和游戏更新。",
     "option.pauseOnUnfocus.name": "自动暂停",
     "option.pauseOnUnfocus.description": "当游戏窗口失去焦点时，自动暂停游戏。",
-//    "option.cacheOnGPU.name": "显存缓存",
-//    "option.cacheOnGPU.description": "允许使用 GPU 通过 VRAM 存储纹理，从而降低 RAM 使用量。\n可能无法在低端 GPU 上正常运行。",
     "option.checkForUpdates.name": "自动检查更新",
     "option.checkForUpdates.description": "启动游戏时自动检查最新更新。",
     "option.enableDebugKeybinds.name": "调试快捷键",
