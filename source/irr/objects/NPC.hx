@@ -4,7 +4,7 @@ import irr.backend.enums.NPCAction;
 import irr.backend.typedefs.NPCData;
 
 import tjson.TJSON as Json;
-import irr.backend.typedefs.AnimationData;
+import irr.backend.typedefs.CharacterAnimationData;
 import irr.states.PlayState;
 import flixel.FlxSprite;
 import irr.backend.Paths;
@@ -76,7 +76,7 @@ class NPC extends FlxSprite {
 			this.frames = Paths.getSparrowAtlas('game/npcs/$npcId/universal');
 		else
 			this.frames = Paths.getSparrowAtlas('game/npcs/$npcId/' + currentCharacterId);
-		var animationArray:Array<AnimationData> = rawJson.animations ?? [];
+		var animationArray:Array<CharacterAnimationData> = rawJson.animations ?? [];
 		for (anim in animationArray) {
 			var name = anim.name;
 			var prefix = anim.prefix;

@@ -347,7 +347,7 @@ class Character extends FlxSprite {
 			// trace(trimmed + '-loop' + parseAnimationSuffix());
 			if (idleAfterAnimation && !trimmed.startsWith('idle'))
 				playAnim('idle');
-			else if ((animExists(trimmed + '-loop') || animExists(trimmed + '-loop' + parseAnimationSuffix())) && !idleAfterAnimation)
+			else if ((hasAnim(trimmed + '-loop') || hasAnim(trimmed + '-loop' + parseAnimationSuffix())) && !idleAfterAnimation)
 				playAnim(trimmed + '-loop', false, false);
 		});
 		
@@ -380,6 +380,8 @@ class Character extends FlxSprite {
 				discolorationIntensity += 0.01 * elapsed * getPressurePercentage();
 				discolorationIntensity = FlxMath.bound(discolorationIntensity, 0, 1);
 				discoloration.intensity = CommonUtil.decayLerp(discoloration.intensity, discolorationIntensity, elapsed, 4);
+			} else {
+				discoloration.intensity = discolorationIntensity;
 			}
 		}
 
@@ -603,7 +605,7 @@ class Character extends FlxSprite {
 	}
 
 	inline function substituteAnim(key:String):String {
-		if (animExists(key + parseAnimationSuffix()) || animExists(key))
+		if (hasAnim(key + parseAnimationSuffix()) || hasAnim(key))
 			return key;
 		return missingAnimReplace.get(key) ?? key;
 	}
@@ -638,7 +640,7 @@ class Character extends FlxSprite {
 		autoPitchAnims.set(name, autoPitch);
 	}
 
-	public function animExists(AnimName:String):Bool {
+	public function hasAnim(AnimName:String):Bool {
 		return (animation.getByName(AnimName) != null);
 	}
 
@@ -646,10 +648,10 @@ class Character extends FlxSprite {
 			Frame:Int = 0):Void {
 		var usedAnimName:String = joinAnimationName(AnimName);
 		var trimmedAnimName:String = trimAnimationName(AnimName);
-		if (!animExists(usedAnimName)) {
+		if (!hasAnim(usedAnimName)) {
 			if (missingAnimReplace.exists(trimmedAnimName)) {
 				usedAnimName = joinAnimationName(substituteAnim(AnimName));
-				if (!animExists(usedAnimName)) {
+				if (!hasAnim(usedAnimName)) {
 					trace('Animation [${usedAnimName}] for $id does not exist, no replacements exist, skipping');
 					return;
 				}
@@ -731,7 +733,7 @@ class Character extends FlxSprite {
 
 	function joinAnimationName(AnimName:String, checkForExistence:Bool = true):String {
 		var usedAnimName:String = AnimName;
-		if (checkForExistence && animExists(AnimName + parseAnimationSuffix()))
+		if (checkForExistence && hasAnim(AnimName + parseAnimationSuffix()))
 			usedAnimName = AnimName + parseAnimationSuffix();
 		return usedAnimName;
 	}

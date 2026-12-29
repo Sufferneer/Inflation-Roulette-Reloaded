@@ -17,5 +17,5 @@ typedef NPCData = {
 	?restitution:Float,
 	?friction:Float,
 	?hitboxSize:Array<Float>,
-	?animations:Array<AnimationData>
+	?animations:Array<CharacterAnimationData>
 }

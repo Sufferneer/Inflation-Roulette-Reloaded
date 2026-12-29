@@ -5,5 +5,5 @@
 	"skillsFixedPool": ["sabotage"],
 	"skillsCostMultiplier": 0,
 
-	"cpuMaxLevel": 2
+	"cpuMaxLevel": 1
 }

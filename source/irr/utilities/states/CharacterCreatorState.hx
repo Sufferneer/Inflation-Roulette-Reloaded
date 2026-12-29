@@ -31,11 +31,12 @@ import sys.FileSystem;
 import irr.backend.CommonUtil;
 import irr.ui.SuffState;
 import sys.io.File;
+import flixel.tweens.FlxTween;
 
 using StringTools;
 
 class CharacterCreatorState extends UtilitiesBaseMenuState {
-	public static final version:String = '0.0.2';
+	public static final version:String = '0.0.3';
 
 	public static var metadata:SpriteProjectMetadata;
 	public static var spriteData:SpriteProjectSpritedata;
@@ -389,8 +390,12 @@ class CharacterCreatorState extends UtilitiesBaseMenuState {
 	public function generateExplorer() {
 		var num = 0;
 		final iconsPerRow = Std.int(explorerBG.width / ExplorerFile.size);
-		for (file in explorerFiles)
-			file.destroy();
+		for (member in explorerFiles.members) {
+			explorerFiles.remove(member, true);
+			if (member != null)
+				member.kill(); // Destroying them does not cancel the tweens for some reason???
+		}
+		// This will cause a memory leak. Too bad!
 		explorerFiles.clear();
 		var leFiles = currentFiles.copy();
 		if (explorerCurPath != 'root/') {
@@ -449,7 +454,7 @@ class CharacterCreatorState extends UtilitiesBaseMenuState {
 						AnimationEditorState.framerate = spriteData.defaultFramerate;
 						AnimationEditorState.template = template;
 						AnimationEditorState.animIsNew = true;
-						openSubState(new SpriteBrowseImagePrompt(leDefaultDimensions[0], leDefaultDimensions[1], template));
+						openSubState(new SpriteBrowseImagePrompt(leDefaultDimensions[0], leDefaultDimensions[1], template, leFolder.name));
 					case file:
 						AnimationEditorState.animName = leFolder.name;
 						AnimationEditorState.curFrame = 0;
@@ -516,7 +521,7 @@ class CharacterCreatorState extends UtilitiesBaseMenuState {
 		return UtilitiesBaseMenuState.loadedPath;
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 	}
 

@@ -578,7 +578,7 @@ class ShopMenu extends FlxSpriteContainer {
 				var coin:Coin = TrinketsState.instance.coinParticles.recycle(Coin, () -> new Coin(TrinketsState.instance.coinCounter.x, TrinketsState.instance.coinCounter.y));
 				coin.reset(TrinketsState.instance.coinCounter.x, TrinketsState.instance.coinCounter.y);
 				coin.color = 0xFFC0C0C0;
-				coin.scale.setXY(0.75);
+				coin.scale.set(0.75, 0.75);
 				coin.scrollFactor.set();
 				coin.velocity.x = FlxG.random.float(-128, 128);
 				coin.velocity.y = FlxG.random.float(-512, 0);

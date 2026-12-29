@@ -194,7 +194,7 @@ class PlayState extends SuffState {
 		instance = this;
 
 		stage = new Stage(Gameplay.currentStage);
-		if (stage.data?.cameraShader != null && stage.data?.cameraShader != '') {
+		if (stage.data?.cameraShader != null && stage.data?.cameraShader != '' && Preferences.data.enableGLSL) {
 			camGameShader = Paths.getShader(stage.data.cameraShader);
 			camGame.filters = [new ShaderFilter(camGameShader)];
 		}
@@ -535,8 +535,7 @@ class PlayState extends SuffState {
 
 		var skills:Array<Skill> = getPlayer(playerIndex).currentSkills;
 		skillsText.visible = skillsIcon.visible = (skills.length > 0);
-		for (i in 0...skills.length) {
-			var leSkill = skills[i];
+		for (i => leSkill in skills) {
 			var skillCard:SkillCard = new SkillCard(0, i * 110, leSkill);
 			skillCard.onClick = function() {
 				activateSkill(currentTurnIndex, i);
@@ -729,9 +728,9 @@ class PlayState extends SuffState {
 		var animName:String = 'skill' + CommonUtil.capitalize(skill.id);
 		var actualAnimName:String = animName + player.parseAnimationSuffix();
 		var soundName:String = animName;
-		if (player.animExists(actualAnimName)) {
+		if (player.hasAnim(actualAnimName)) {
 			// Do nothing
-		} else if (player.animExists(animName)) {
+		} else if (player.hasAnim(animName)) {
 			actualAnimName = animName;
 		} else {
 			actualAnimName = 'skill';
@@ -897,9 +896,9 @@ class PlayState extends SuffState {
 		var animName:String = 'skill' + CommonUtil.capitalize(skill.id);
 		var actualAnimName:String = animName + getPlayer(attackerIndex).parseAnimationSuffix();
 		var soundName:String = animName;
-		if (getPlayer(attackerIndex).animExists(actualAnimName)) {
+		if (getPlayer(attackerIndex).hasAnim(actualAnimName)) {
 			// Do nothing
-		} else if (getPlayer(attackerIndex).animExists(animName)) {
+		} else if (getPlayer(attackerIndex).hasAnim(animName)) {
 			actualAnimName = animName;
 		} else {
 			actualAnimName = 'skill';
@@ -1725,8 +1724,6 @@ class PlayState extends SuffState {
 			char.cpuSabotageVictim = false;
 			char.cpuSkillMemories = [];
 			char.discolorationIntensity = 0;
-			if (char.discoloration != null)
-				char.discoloration.intensity = 0;
 			char.playAnim('idle' + char.currentPressure);
 			char.timeRemaining = Gameplay.currentStageRules.timeLimit;
 		}
@@ -1834,19 +1831,25 @@ class PlayState extends SuffState {
 			var viewTop = cam.scroll.y + (cam.height * 0.5) * (1 - 1 / cam.zoom);
 			camGameShader.data.uCameraPos.value = [viewLeft, viewTop];
 			camGameShader.data.uCameraZoom.value = [cam.zoom];
+
+			if (camGameShader.data?.iTime?.value == null)
+				camGameShader.data.iTime.value = [0];
+			camGameShader.data.iTime.value[0] += elapsed;
+			camGameShader.data.iTimeDelta.value = [elapsed];
+			camGameShader.data.iFrameRate.value = [FlxG.drawFramerate];
 		}
 
 		if (isPaused)
 			return;
 		if (isManuallyFocusingStage) {
 			if (Controls.pressed('up'))
-				camFollow.y = FlxMath.bound(camFollow.y - elapsed * 300 / camFollowZoom, FlxG.camera.minScrollY + FlxG.height * 0.5, FlxG.camera.maxScrollY - FlxG.height * 0.5);
+				camFollow.y = FlxMath.bound(camFollow.y - elapsed * 300 / camFollowZoom, FlxG.camera.minScrollY + FlxG.height * 0.5 / camFollowZoom, FlxG.camera.maxScrollY - FlxG.height * 0.5 / camFollowZoom);
 			else if (Controls.pressed('down'))
-				camFollow.y = FlxMath.bound(camFollow.y + elapsed * 300 / camFollowZoom, FlxG.camera.minScrollY + FlxG.height * 0.5, FlxG.camera.maxScrollY - FlxG.height * 0.5);
+				camFollow.y = FlxMath.bound(camFollow.y + elapsed * 300 / camFollowZoom, FlxG.camera.minScrollY + FlxG.height * 0.5 / camFollowZoom, FlxG.camera.maxScrollY - FlxG.height * 0.5 / camFollowZoom);
 			if (Controls.pressed('left'))
-				camFollow.x = FlxMath.bound(camFollow.x - elapsed * 300 / camFollowZoom, FlxG.camera.minScrollX + FlxG.width * 0.5, FlxG.camera.maxScrollX - FlxG.width * 0.5);
+				camFollow.x = FlxMath.bound(camFollow.x - elapsed * 300 / camFollowZoom, FlxG.camera.minScrollX + FlxG.width * 0.5 / camFollowZoom, FlxG.camera.maxScrollX - FlxG.width * 0.5 / camFollowZoom);
 			else if (Controls.pressed('right'))
-				camFollow.x = FlxMath.bound(camFollow.x + elapsed * 300 / camFollowZoom, FlxG.camera.minScrollX + FlxG.width * 0.5, FlxG.camera.maxScrollX - FlxG.width * 0.5);
+				camFollow.x = FlxMath.bound(camFollow.x + elapsed * 300 / camFollowZoom, FlxG.camera.minScrollX + FlxG.width * 0.5 / camFollowZoom, FlxG.camera.maxScrollX - FlxG.width * 0.5 / camFollowZoom);
 			if (FlxG.mouse.wheel != 0)
 				camFollowZoom = FlxMath.bound(camFollowZoom + FlxG.mouse.wheel * 0.1, stage.data.stageCameraZoom, 3.0);
 		}

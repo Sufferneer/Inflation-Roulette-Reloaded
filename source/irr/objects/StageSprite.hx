@@ -12,6 +12,8 @@ class StageSprite extends FlxSprite {
 	public var reactionTime:Float = -1;
 	public var animBackToIdle:Bool = true;
 
+	public var animBlacklist:Array<String> = [];
+
 	public var age:Float = 0;
 	public var totalAge:Float = 0;
 	public var originalOffset:FlxPoint = FlxPoint.weak(0, 0);
@@ -32,6 +34,15 @@ class StageSprite extends FlxSprite {
 	
 	var mouseClickPos:FlxPoint = FlxPoint.get(-1, -1);
 
+	var prevAnimName:String = '';
+	public function getRandomAnimation() {
+		var target = FlxG.random.getObject(animation.getNameList());
+		if (animBlacklist.contains(target) || target == prevAnimName) // If it's blacklisted or same as last roll
+			return getRandomAnimation();
+		prevAnimName = target;
+		return target;
+	}
+
 	public override function update(elapsed:Float) {
 		super.update(elapsed);
 		age += elapsed;
@@ -43,7 +54,7 @@ class StageSprite extends FlxSprite {
 		if (respawnTime > 0 && age >= respawnTime) {
 			age = 0;
 			if (randomAnimOnRespawn)
-				animation.play(FlxG.random.getObject(animation.getNameList()), true);
+				animation.play(getRandomAnimation(), true);
 			setPosition(originalPosition.x, originalPosition.y);
 		}
 		
@@ -54,25 +65,6 @@ class StageSprite extends FlxSprite {
 				shader.data.iTimeDelta.value = [elapsed];
 			if (shader?.data?.iFrameRate != null)
 				shader.data.iFrameRate.value = [FlxG.drawFramerate];
-			if (shader?.data.iMouse != null) {
-				if (FlxG.mouse.justPressed)
-					mouseClickPos.set(FlxG.mouse.x, FlxG.mouse.y);
-				if (!FlxG.mouse.pressed) {
-					shader.data.iMouse.value = [
-						this.x - this.offset.x + mouseClickPos.x,
-						this.y - this.offset.y + mouseClickPos.y,
-						this.x - this.offset.x + FlxG.mouse.x,
-						this.y - this.offset.y + FlxG.mouse.y
-					];
-				} else {
-					shader.data.iMouse.value = [
-						this.x - this.offset.x + FlxG.mouse.x,
-						this.y - this.offset.y + FlxG.mouse.y,
-						-1,
-						-1
-					];
-				}
-			}
 		}
 	}
 }

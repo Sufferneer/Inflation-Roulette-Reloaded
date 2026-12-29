@@ -1,6 +1,6 @@
 package irr.backend.typedefs;
 
-typedef AnimationData = {
+typedef CharacterAnimationData = {
 	name:String,
 	prefix:String,
 	?fps:Int,

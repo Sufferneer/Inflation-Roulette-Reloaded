@@ -162,7 +162,7 @@ class Main extends Sprite {
 			"i lost my data, but i had an antivirus",
 			"antivirus is not enough; you need protogen",
 			"i ran out of things to say so just report it to github",
-			"i accidentally left pursuitcore inflation yuri there",
+			"i accidentally left inflation yuri there",
 			"i think you exploded the cameraman :(",
 			"sending crash report to absolutely nowhere",
 			"we are angry bird, we carry the egg"

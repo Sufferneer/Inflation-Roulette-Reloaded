@@ -26,7 +26,6 @@
     <orderEntry type="jdk" jdkName="Haxe 4.3.7" jdkType="Haxe toolkit" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" name="2,1,1" level="project" />
-    <orderEntry type="library" name="flixel" level="project" />
     <orderEntry type="library" name="flixel-addons" level="project" />
     <orderEntry type="library" name="1,5,1" level="project" />
     <orderEntry type="library" name="2,6,4" level="project" />

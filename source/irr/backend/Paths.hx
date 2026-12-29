@@ -470,7 +470,7 @@ class Paths {
 		return getPath('lang/${Preferences.data.language}/$key');
 	}
 
-	public static final fragmentHeader:String = '#pragma header\nuniform float iTime;\nuniform float iTimeDelta;\nuniform float iFrameRate;\nuniform vec4 iMouse;\nuniform vec2 uCameraPos;\nuniform float uCameraZoom;\n\n';
+	public static final fragmentHeader:String = '#pragma header\nuniform float iTime;\nuniform float iTimeDelta;\nuniform float iFrameRate;\nuniform vec2 uCameraPos;\nuniform float uCameraZoom;\n\n';
 	public static var replaceMap:Array<Array<String>> = [
 		['void mainImage(', 'void main('],
 		['( out vec4 fragColor, in vec2 fragCoord )', '()'],

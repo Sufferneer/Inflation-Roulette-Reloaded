@@ -128,7 +128,7 @@ class CharacterSimple extends FlxSprite {
 		}
 	}
 
-	public function animExists(AnimName:String):Bool {
+	public function hasAnim(AnimName:String):Bool {
 		return (animation.getByName(AnimName) != null);
 	}
 
@@ -145,7 +145,7 @@ class CharacterSimple extends FlxSprite {
 
 	public function playAnim(AnimName:String, Force:Bool = true, flipX:Bool = false, playSound:Bool = true, Reversed:Bool = false, Frame:Int = 0):Void {
 		var usedAnimName:String = joinAnimationName(AnimName);
-		if (!animExists(usedAnimName)) {
+		if (!hasAnim(usedAnimName)) {
 			trace('Animation [${usedAnimName}] for $id does not exist');
 			return;
 		}
@@ -193,7 +193,7 @@ class CharacterSimple extends FlxSprite {
 
 	function joinAnimationName(AnimName:String, checkForExistance:Bool = true):String {
 		var usedAnimName:String = AnimName;
-		if (checkForExistance && animExists(AnimName + parseAnimationSuffix()))
+		if (checkForExistance && hasAnim(AnimName + parseAnimationSuffix()))
 			usedAnimName = AnimName + parseAnimationSuffix();
 		return usedAnimName;
 	}

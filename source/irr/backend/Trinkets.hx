@@ -104,6 +104,10 @@ class Trinkets {
 			price: 50,
 			type: STAGE
 		});
+		initTrinket('permitVaporpark', {
+			price: 40,
+			type: STAGE
+		});
 		initTrinket('permitStripclub', {
 			price: 40,
 			type: STAGE

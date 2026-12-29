@@ -46,7 +46,7 @@ class CharacterCard extends SuffButton {
 
 		charSprite = new FlxSprite();
 		charSprite.frames = Paths.getSparrowAtlas('ui/menus/characterSelect/cards/${characterData.id}/character');
-		charSprite.animation.addByPrefix('idle', 'idle');
+		charSprite.animation.addByPrefix('idle', 'idle', 24);
 		charSprite.animation.addByPrefix('selected', 'selected', 24, false);
 		charSprite.animation.play('idle');
 		charSprite.updateHitbox();

@@ -1,5 +1,5 @@
 {
-	"stageCameraZoom": 0.7,
+	"stageCameraZoom": 0.75,
 	"characterCameraZoom": 1.2,
 	"cameraBounds": [0, -60, 2160, 1080],
 	"formatVersion": "2.0.0",
@@ -9,19 +9,19 @@
 			"id": "bg",
 			"graphic": "bg",
 			"position": ["c", "c"],
-			"scrollFactor": [0.1, 0.1]
+			"scrollFactor": [0, 0]
 		},
 		{
 			"id": "mountains",
 			"graphic": "mountains",
 			"position": ["c-50", "c-250"],
-			"scrollFactor": [0.2, 0.2]
+			"scrollFactor": [0.1, 0.1]
 		},
 		{
 			"id": "fountain",
 			"graphic": "fountain",
 			"position": ["c", "c+50"],
-			"scrollFactor": [0.3, 0.3],
+			"scrollFactor": [0.2, 0.2],
 			"scale": [1.5, 1.5],
 			"origin": [162.5, 65],
 			"alpha": 0.375,
@@ -62,26 +62,57 @@
 			"id": "bushBg",
 			"graphic": "bushBg",
 			"position": ["c", "c+120"],
-			"scrollFactor": [0.4, 0.3]
+			"scrollFactor": [0.3, 0.25]
 		},
 		{
 			"id": "city",
 			"graphic": "city",
-			"position": ["c+480", "c-175"],
-			"scrollFactor": [0.5, 0.45],
-			"hideInDecreaseDetail": true
+			"position": ["c+400", "c-175"],
+			"scrollFactor": [0.3, 0.25],
+			"hideInDecreaseDetail": true,
+			"scale": [0.625, 0.625],
+			"updateHitbox": true
 		},
 		{
-			"id": "what",
-			"graphic": "what",
-			"position": ["c - 1280", "c - 100"],
+			"id": "passerby",
+			"graphic": "passerby",
+			"position": ["c + 2400", "c - 150"],
 			"color": "#A0A0C0",
-			"scale": [0.8, 0.8],
-			"walkStep": [40, 0],
+			"scale": [0.625, 0.625],
+			"walkStep": [30, 0],
 			"walkMovement": [0, 10],
-			"velocity": [160, 0],
-			"respawnTime": 16,
-			"scrollFactor": [0.65, 0.65]
+			"velocity": [-120, 0],
+			"respawnTime": 40,
+			"scrollFactor": [0.65, 0.5],
+			"animations": [
+				{
+					"name": "lahti",
+					"prefix": "lahti"
+				},
+				{
+					"name": "helix",
+					"prefix": "helix"
+				},
+				{
+					"name": "engie",
+					"prefix": "engie"
+				},
+				{
+					"name": "sabrina",
+					"prefix": "sabrina"
+				},
+				{
+					"name": "millieMoxxie",
+					"prefix": "millieMoxxie"
+				},
+				{
+					"name": "donovanDrey",
+					"prefix": "donovanDrey",
+					"hideCharacter": "drey"
+				}
+			],
+			"randomAnim": true,
+			"randomAnimOnRespawn": true
 		},
 		{
 			"id": "bushFg",
@@ -100,13 +131,13 @@
 		{
 			"id": "statueLeft",
 			"graphic": "statueLeft",
-			"position": ["c-670", "c-40"],
+			"position": ["c-600", "c-40"],
 			"scrollFactor": [0.92, 0.92]
 		},
 		{
 			"id": "statueRight",
 			"graphic": "statueRight",
-			"position": ["c+670", "c-40"],
+			"position": ["c+600", "c-40"],
 			"scrollFactor": [0.92, 0.92]
 		}
 	],
@@ -137,6 +168,19 @@
 			"position": ["c+850", "400"],
 			"scrollFactor": [1.4, 1.4],
 			"alpha": 0.7,
+			"hideInDecreaseDetail": true
+		},
+		{
+			"id": "noise",
+			"graphic": "noise",
+			"position": ["c", "c"],
+			"scrollFactor": [0, 0],
+			"scale": [12, 12],
+			"angularVelocity": 6,
+			"antialiasing": true,
+			"color": "#FF80FF",
+			"blend": "SCREEN",
+			"alpha": 0.375,
 			"hideInDecreaseDetail": true
 		}
 	]

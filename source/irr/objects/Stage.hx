@@ -5,7 +5,7 @@ import irr.states.PlayState;
 import irr.backend.typedefs.StageData;
 import tjson.TJSON as Json;
 import irr.backend.typedefs.StageObjectData;
-import irr.backend.typedefs.AnimationData;
+import irr.backend.typedefs.CharacterAnimationData;
 import irr.backend.Gameplay;
 import irr.backend.StageRules;
 import irr.backend.Paths;
@@ -14,6 +14,7 @@ import flixel.FlxSprite;
 import flixel.FlxG;
 import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
+import irr.backend.typedefs.StageObjectAnimationData;
 
 using StringTools;
 
@@ -137,15 +138,24 @@ class Stage extends FlxBasic {
 		}
 		if (objectData.animations != null) {
 			object.frames = Paths.getSparrowAtlas(graphicPath);
-			var animations:Array<AnimationData> = cast objectData.animations;
+			var animations:Array<StageObjectAnimationData> = cast objectData.animations;
 			for (animData in animations) {
 				if (animData.indices != null && animData.indices.length > 0)
 					object.animation.addByIndices(animData.name, animData.prefix, animData.indices, '', animData.fps ?? 24, animData.loop ?? true);
 				else
 					object.animation.addByPrefix(animData.name, animData.prefix, animData.fps ?? 24, animData.loop ?? true);
+
+				if (animData.hideCharacter != null) {
+					if (Gameplay.currentCharacterList.contains(animData.hideCharacter))
+						object.animBlacklist.push(animData.name);
+				}
+				if (animData.showCharacter != null) {
+					if (!Gameplay.currentCharacterList.contains(animData.showCharacter))
+						object.animBlacklist.push(animData.name);
+				}
 			}
 			if (objectData.randomAnim == true)
-				object.animation.play(FlxG.random.getObject(object.animation.getNameList()), true);
+				object.animation.play(object.getRandomAnimation(), true);
 			else
 				object.animation.play(animations[0].name, true);
 		} else {

@@ -234,6 +234,10 @@ class SuffButton extends FlxSpriteGroup {
 	}
 
 	public override function update(elapsed:Float) {
+		super.update(elapsed);
+
+		if (this == null || btnBG == null || btnOutline == null)
+			return;
 		if (FlxG.mouse.overlaps(btnBG, this.camera) && visible) {
 			if (!disabled)
 				CursorHandler.setCursorStyle('press');
@@ -274,8 +278,6 @@ class SuffButton extends FlxSpriteGroup {
 		
 		btnBG.visible = visibleBG && this.visible;
 		btnOutline.visible = visibleBG && this.visible;
-
-		super.update(elapsed);
 	}
 
 	function hoverButton() {

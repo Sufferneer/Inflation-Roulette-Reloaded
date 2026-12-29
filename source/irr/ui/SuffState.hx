@@ -44,7 +44,7 @@ class SuffState extends FlxUIState {
 			return;
 		}
 		currentMusicId = usedTag;
-		FlxG.sound.playMusic(Paths.getMusic(usedTag), null, volume * Preferences.data.musicVolume);
+		FlxG.sound.playMusic(Paths.getMusic(usedTag), volume * Preferences.data.musicVolume);
 		var metadata:MusicMetadata = Paths.getMusicMetadata(usedTag);
 		/*
 		if (metadata.toast)
@@ -112,16 +112,19 @@ class SuffState extends FlxUIState {
 		FlxTransitionableState.skipNextTransIn = false;
 	}
 
+	public static var grayscaleShader:ShaderFilter;
+
 	public function toggleMonochrome(enable:Bool = false) {
-		if (enable) {
-			if (!Preferences.data.enableGLSL) return;
-			for (i in 0...FlxG.cameras.list.length - 1) {
-				FlxG.cameras.list[i].filters = [new ShaderFilter(new GrayscaleShader())];
-			}
-		} else {
-			for (i in 0...FlxG.cameras.list.length - 1) {
+		if (grayscaleShader == null)
+			grayscaleShader = new ShaderFilter(new GrayscaleShader());
+		if (!Preferences.data.enableGLSL) return;
+		for (i in 0...FlxG.cameras.list.length - 1) {
+			if (FlxG.cameras.list[i].filters == null)
 				FlxG.cameras.list[i].filters = [];
-			}
+			if (enable)
+				FlxG.cameras.list[i].filters.push(grayscaleShader);
+			else
+				FlxG.cameras.list[i].filters.remove(grayscaleShader);
 		}
 	}
 

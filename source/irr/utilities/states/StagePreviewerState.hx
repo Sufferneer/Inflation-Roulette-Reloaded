@@ -29,6 +29,7 @@ import irr.backend.Controls;
 import irr.ui.SuffState;
 import openfl.filters.ShaderFilter;
 import flixel.addons.display.FlxRuntimeShader;
+import irr.backend.Preferences;
 
 using StringTools;
 
@@ -96,8 +97,16 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 	}
 
 	function moveCamera(deltaX:Float = 0, deltaY:Float = 0) {
-		camFollow.x = Math.round(FlxMath.bound(camFollow.x + deltaX, FlxG.camera.minScrollX + FlxG.width / 2, FlxG.camera.maxScrollX - FlxG.width / 2));
-		camFollow.y = Math.round(FlxMath.bound(camFollow.y + deltaY, FlxG.camera.minScrollY + FlxG.height / 2, FlxG.camera.maxScrollY - FlxG.height / 2));
+		camFollow.x = Math.round(FlxMath.bound(
+			camFollow.x + deltaX / FlxG.camera.zoom,
+			FlxG.camera.minScrollX + FlxG.width / 2 / FlxG.camera.zoom,
+			FlxG.camera.maxScrollX - FlxG.width / 2 / FlxG.camera.zoom
+		));
+		camFollow.y = Math.round(FlxMath.bound(
+			camFollow.y + deltaY / FlxG.camera.zoom,
+			FlxG.camera.minScrollY + FlxG.height / 2 / FlxG.camera.zoom,
+			FlxG.camera.maxScrollY - FlxG.height / 2 / FlxG.camera.zoom
+		));
 		updateCameraTxt();
 	}
 
@@ -184,7 +193,7 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 				stageData.cameraBounds[3]
 			);
 		}
-		if (stageData?.cameraShader != null && stageData?.cameraShader != '') {
+		if (stageData?.cameraShader != null && stageData?.cameraShader != '' && Preferences.data.enableGLSL) {
 			camGameShader = Paths.getShader(stageData.cameraShader);
 			camGame.filters = [new ShaderFilter(camGameShader)];
 		}
@@ -303,22 +312,19 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 		if (inScreenshotMode && FlxG.mouse.deltaViewX >= 50 * (60 / FlxG.updateFramerate)) {
 			exitScreenshotMode();
 		}
-		moveRate = FlxG.keys.pressed.SHIFT ? 5 : 1;
-		if (FlxG.keys.pressed.LEFT) {
-			moveCamera(-100 * elapsed * moveRate, 0);
-		} else if (FlxG.keys.pressed.RIGHT) {
-			moveCamera(100 * elapsed * moveRate, 0);
+		moveRate = FlxG.keys.pressed.SHIFT ? 2 : 1;
+		if (Controls.pressed('left')) {
+			moveCamera(-300 * elapsed * moveRate, 0);
+		} else if (Controls.pressed('right')) {
+			moveCamera(300 * elapsed * moveRate, 0);
 		}
-		if (FlxG.keys.pressed.UP) {
-			moveCamera(0, -100 * moveRate * elapsed);
-		} else if (FlxG.keys.pressed.DOWN) {
-			moveCamera(0, 100 * moveRate * elapsed);
+		if (Controls.pressed('up')) {
+			moveCamera(0, -300 * moveRate * elapsed);
+		} else if (Controls.pressed('down')) {
+			moveCamera(0, 300 * moveRate * elapsed);
 		}
-		if (FlxG.keys.pressed.Q) {
-			zoomCamera(-0.2 * moveRate * elapsed);
-		} else if (FlxG.keys.pressed.E) {
-			zoomCamera(0.2 * moveRate * elapsed);
-		}
+		if (FlxG.mouse.wheel != 0)
+			zoomCamera(0.1 * moveRate * FlxG.mouse.wheel);
 
 		if (camGameShader != null) {
 			var cam = FlxG.camera;
@@ -326,6 +332,12 @@ class StagePreviewerState extends UtilitiesBaseMenuState {
 			var viewTop = cam.scroll.y + (cam.height * 0.5) * (1 - 1 / cam.zoom);
 			camGameShader.data.uCameraPos.value = [viewLeft, viewTop];
 			camGameShader.data.uCameraZoom.value = [cam.zoom];
+
+			if (camGameShader.data?.iTime?.value == null)
+				camGameShader.data.iTime.value = [0];
+			camGameShader.data.iTime.value[0] += elapsed;
+			camGameShader.data.iTimeDelta.value = [elapsed];
+			camGameShader.data.iFrameRate.value = [FlxG.drawFramerate];
 		}
 	}
 

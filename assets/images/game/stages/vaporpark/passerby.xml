@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TextureAtlas imagePath="passerby.png">
+    <SubTexture name="millieMoxxie0000" x="0" y="0" width="500" height="700"/>
+    <SubTexture name="sabrina0000" x="500" y="0" width="500" height="700"/>
+    <SubTexture name="engie0000" x="1000" y="0" width="500" height="700"/>
+    <SubTexture name="helix0000" x="1500" y="0" width="500" height="700"/>
+    <SubTexture name="lahti0000" x="2000" y="0" width="500" height="700"/>
+    <SubTexture name="GNRBWIYDNOMGOMGTNWWWANAFTBOMGTNPBBNBBIBTSOOYOOTNLMFOWHTNBTNIBYAOMMIYNIBYANOMGNYWFYWFWWWYNMWBJG0000" x="2500" y="0" width="500" height="600"/>
+    <SubTexture name="donovanDrey0000" x="0" y="700" width="500" height="700"/>
+</TextureAtlas>

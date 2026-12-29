@@ -13,7 +13,7 @@ import irr.backend.typedefs.SkillData;
 import irr.backend.typedefs.SkillMetadata;
 import irr.backend.Skill;
 import irr.backend.typedefs.CharacterCosmeticData;
-import irr.backend.typedefs.AnimationData;
+import irr.backend.typedefs.CharacterAnimationData;
 import irr.backend.typedefs.AddonMetadata;
 import irr.substates.GenericPrompt;
 import irr.backend.typedefs.CharacterOffsetsData;
@@ -127,7 +127,7 @@ class ExportingProjectPrompt extends UtilitiesBaseMenuSubState {
 		}
 	}
 
-	var animationDataArray:Array<AnimationData> = [];
+	var animationDataArray:Array<CharacterAnimationData> = [];
 
 	function convertSkillData(skills:Array<String>) {
 		var What:Array<SkillData> = [];
@@ -430,7 +430,7 @@ class ExportingProjectPrompt extends UtilitiesBaseMenuSubState {
 						baseXML = insertLineInXML(baseXML, exportingAnim, i, basePointer.x, basePointer.y, sprite.width, sprite.height);
 						trace(exportingAnim, i, secPointer);
 					}
-					var exportedAnimData:AnimationData = {
+					var exportedAnimData:CharacterAnimationData = {
 						name: exportingAnim,
 						prefix: exportingAnim,
 						fps: animData.framerate,

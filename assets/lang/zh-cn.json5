@@ -463,6 +463,9 @@
     // They are doing... product testing. Certainly, no test subjects were harmed.
     "stage.lab.name": "紫甄实验室",
     "stage.lab.description": "名不见经传的独立实验室，因检测来自可疑客户的产品而臭名昭著。",
+    // Jokinami Gardens: Vaporwave/retro styled park.
+    "stage.vaporpark.name": "涌汽花园",
+    "stage.vaporpark.description": "一条梦幻般的星光大道，先驱与巨星在此受人景仰。",
     // Neon Balloons: A strip club with a neon theme.
     "stage.stripclub.name": "霓虹气球俱乐部",
     "stage.stripclub.description": "一家霓虹闪烁、气氛热烈的脱衣舞俱乐部。这是唯一一个可以在公共场合进行性行为的地方。",

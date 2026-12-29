@@ -463,6 +463,9 @@
 	// They are doing... product testing. Certainly, no test subjects were harmed.
 	"stage.lab.name": "Orchid Labs",
 	"stage.lab.description": "An obscure independent laboratory. Infamous for testing products from shady clients.",
+	// Jokinami Gardens: Vaporwave/retro styled park.
+	"stage.vaporpark.name": "Jokinami Gardens",
+	"stage.vaporpark.description": "A dream-like avenue where pioneers and superstars are enshrined.",
 	// Neon Balloons: A strip club with a neon theme.
 	"stage.stripclub.name": "Neon Balloons",
 	"stage.stripclub.description": "A neon-lit strip club with a vibrant atmosphere. The only place to do sexual things in public.",

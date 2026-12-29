@@ -53,7 +53,7 @@ class ExplorerFile extends SuffButton {
 		add(icon);
 	}
 
-	override function update(elapsed:Float) {
+	public override function update(elapsed:Float) {
 		super.update(elapsed);
 
 		hoverBG.visible = hovered;

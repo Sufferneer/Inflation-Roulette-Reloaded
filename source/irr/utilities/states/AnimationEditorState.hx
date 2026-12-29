@@ -246,7 +246,7 @@ class AnimationEditorState extends UtilitiesBaseMenuState {
 		addKeyframeButton.x = extendKeyframeButton.x;
 		addKeyframeButton.y = extendKeyframeButton.y + extendKeyframeButton.height;
 		addKeyframeButton.onClick = function() {
-			openSubState(new SpriteBrowseImagePrompt(Std.int(characterSize.x), Std.int(characterSize.y), template));
+			openSubState(new SpriteBrowseImagePrompt(Std.int(characterSize.x), Std.int(characterSize.y), template, animName));
 		}
 		add(addKeyframeButton);
 

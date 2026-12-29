@@ -23,7 +23,7 @@ typedef StageObjectData = {
 	?scrollFactor:Array<Float>,
 	?scale:Array<Float>,
 	?updateHitbox:Bool,
-	?animations:Array<AnimationData>,
+	?animations:Array<StageObjectAnimationData>,
 	?hideCharacter:String, // Hide this graphic when this character is in the game.
 	?showCharacter:String, // Show this graphic when this character is in the game.
 	?respawnTime:Float,

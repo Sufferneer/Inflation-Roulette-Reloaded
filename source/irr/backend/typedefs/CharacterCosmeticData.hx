@@ -2,7 +2,7 @@ package irr.backend.typedefs;
 
 typedef CharacterCosmeticData = {
 	spriteSheets:Array<String>,
-	animations:Array<AnimationData>,
+	animations:Array<CharacterAnimationData>,
 	?belchThreshold:Int,
 	?leakThreshold:Int,
 	?navelLeakThreshold:Int,
