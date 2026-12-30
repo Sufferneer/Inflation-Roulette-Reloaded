@@ -10,6 +10,8 @@ import irr.backend.Paths;
 import flixel.FlxG;
 import irr.backend.ScreenSafeZone;
 import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Gamemode;
+import irr.backend.Autoplay;
 
 class WarningState extends SuffState {
 	var warningTitle:FlxText;
@@ -41,10 +43,7 @@ class WarningState extends SuffState {
 		acceptButton.btnBGColorClicked = 0xFF000000;
 		acceptButton.screenCenter();
 		acceptButton.onClick = function() {
-			PreloadState.hasBeenWarned = true;
-			FlxTransitionableState.skipNextTransIn = true;
-			FlxTransitionableState.skipNextTransOut = true;
-			SuffState.switchState(new InitStartupState());
+			bye();
 		}
 		add(acceptButton);
 
@@ -62,6 +61,15 @@ class WarningState extends SuffState {
 			SuffState.switchState(new LanguageSelectState());
 		};
 		add(languageButton);
+
+		Autoplay.action(() -> bye());
+	}
+
+	function bye() {
+		PreloadState.hasBeenWarned = true;
+		FlxTransitionableState.skipNextTransIn = true;
+		FlxTransitionableState.skipNextTransOut = true;
+		SuffState.switchState(new InitStartupState());
 	}
 
 	public override function update(elapsed:Float) {

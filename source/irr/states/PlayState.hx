@@ -54,6 +54,7 @@ import irr.backend.Controls;
 import irr.ui.plugins.CursorHandler;
 import flixel.math.FlxPoint;
 import flixel.addons.display.FlxRuntimeShader;
+import irr.backend.Autoplay;
 
 class PlayState extends SuffState {
 	public var characterMap:Map<Int, Character> = [];
@@ -676,6 +677,11 @@ class PlayState extends SuffState {
 		changeTurn();
 		if (getPlayer(currentTurnIndex).cpuControlled) {
 			startCPUAction();
+		} else {
+			Autoplay.action(function() {
+				getPlayer(currentTurnIndex).cpuSkillLevel = 3;
+				startCPUAction();
+			});
 		}
 	}
 
@@ -1329,6 +1335,10 @@ class PlayState extends SuffState {
 						if (currentPlayer.cpuControlled) {
 							startCPUAction();
 						} else {
+							Autoplay.action(function() {
+								currentPlayer.cpuSkillLevel = 3;
+								startCPUAction();
+							});
 							// toggleCameraFocusButton(true);
 						}
 						timerActive = true;

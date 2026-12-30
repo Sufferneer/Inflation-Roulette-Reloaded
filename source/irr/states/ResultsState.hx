@@ -27,6 +27,7 @@ import flixel.tweens.FlxEase;
 import flixel.util.FlxTimer;
 import irr.backend.Preferences;
 import flixel.addons.transition.FlxTransitionableState;
+import irr.backend.Autoplay;
 
 using StringTools;
 
@@ -526,6 +527,10 @@ class ResultsState extends SuffState {
 		new FlxTimer().start(1.2, function(_) {
 			doPostRevealAnims();
 		});
+
+		Autoplay.action(function() {
+			leave();
+		});
 	}
 
 	function doPostRevealAnims() {
@@ -561,26 +566,30 @@ class ResultsState extends SuffState {
 		}
 		if (allowSkip && !isLeaving) {
 			if (FlxG.keys.justPressed.ANY || FlxG.mouse.justPressed) {
-				isLeaving = true;
-				Achievements.enabled = true;
-				if (FlxG.sound.music != null) {
-					FlxG.sound.music.fadeOut(0.8, 0, function(_) {
-						SuffState.playMusic('null');
-					});
-					FlxTween.num(1, 3, 0.1, {
-						onComplete: function(_) {
-							FlxTween.num(3, 0.5, 0.4, {}, function(f) {
-								FlxG.sound.music.pitch = f;
-							});
-						}
-					}, function(f) {
-						FlxG.sound.music.pitch = f;
-					});
-				}
-				FlxTransitionableState.skipNextTransOut = true;
-				SuffState.switchState(new EarningsState(), TILES);
+				leave();
 			}
 		}
 		super.update(elapsed);
+	}
+
+	function leave() {
+		isLeaving = true;
+		Achievements.enabled = true;
+		if (FlxG.sound.music != null) {
+			FlxG.sound.music.fadeOut(0.8, 0, function(_) {
+				SuffState.playMusic('null');
+			});
+			FlxTween.num(1, 3, 0.1, {
+				onComplete: function(_) {
+					FlxTween.num(3, 0.5, 0.4, {}, function(f) {
+						FlxG.sound.music.pitch = f;
+					});
+				}
+			}, function(f) {
+				FlxG.sound.music.pitch = f;
+			});
+		}
+		FlxTransitionableState.skipNextTransOut = true;
+		SuffState.switchState(new EarningsState(), TILES);
 	}
 }

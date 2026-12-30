@@ -48,6 +48,8 @@ import irr.backend.Achievements;
 import flixel.input.keyboard.FlxKey;
 import flixel.util.FlxColor;
 import irr.backend.Trinkets;
+import flixel.util.FlxTimer;
+import irr.backend.Autoplay;
 
 using StringTools;
 
@@ -221,6 +223,8 @@ class MainMenuState extends SuffState {
 		}
 
 		super.create();
+
+		Autoplay.action(() -> menuButtonFunctions('play'));
 	}
 
 	function runFirstStartupTweens() {

@@ -17,6 +17,9 @@ import irr.backend.Language;
 import irr.backend.Constants;
 import irr.backend.Controls;
 import flixel.util.FlxColor;
+import irr.backend.Autoplay;
+import irr.backend.Paths;
+import irr.backend.Gamemode;
 
 class QuickConfigSubState extends SuffSubState {
 	var exitButton:SuffIconButton;
@@ -150,6 +153,16 @@ class QuickConfigSubState extends SuffSubState {
 			goGoGadgetPlayState();
 		};
 		add(confirmButton);
+
+		Autoplay.action(function() {
+			Gameplay.setPlayerCount(FlxG.random.int(2, 6));
+			confirmFiller(FlxG.random.int(0, fillerList.length - 1));
+			confirmStage(FlxG.random.int(0, stageList.length - 1));
+			goGoGadgetPlayState();
+			var gamemode = FlxG.random.getObject(Paths.readDirectories('data/gamemodes', 'data/gamemodes/gamemodeList.txt', 'json'));
+			if (gamemode == 'classic') gamemode = 'inequality';
+			Gameplay.currentGamemode = new Gamemode(gamemode);
+		});
 	}
 
 	function confirmFiller(index:Int = 0) {

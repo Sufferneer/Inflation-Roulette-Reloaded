@@ -24,6 +24,7 @@ import irr.ui.plugins.Tooltip;
 import irr.backend.Controls;
 import flixel.util.FlxColor;
 import irr.backend.Trinkets;
+import irr.backend.Autoplay;
 
 using StringTools;
 
@@ -125,6 +126,8 @@ class GamemodeSelectSubState extends SuffSubState {
 			exitMenu();
 		};
 		add(exitButton);
+
+		Autoplay.action(() -> goGoGadgetGamemode(new Gamemode('quickPlay')));
 	}
 
 	function switchGameModeArt(gamemode:Gamemode) {
