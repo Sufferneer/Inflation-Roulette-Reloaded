@@ -585,8 +585,8 @@
 	"achievement.allTrinketPurchases.name": "Collector",
 	"achievement.allTrinketPurchases.description": "Well done. Now it's your job to maintain your hardly-earned thingamajigs.",
 	// Buy every trinket from the Shop Menu.
-	"achievement.earn2000Coins.name": "Big Earner",
-	"achievement.earn2000Coins.description": "Pretty straightforward. Earn all that and you'll still be a miserable loser in real life.",
+	"achievement.earn1500Coins.name": "Big Earner",
+	"achievement.earn1500Coins.description": "Pretty straightforward. Earn all that and you'll still be a miserable loser in real life.",
 	// Earn 2000 Coins in your lifetime.
 
 	"achievementsMenu.windowDisplay": "Achievements",
@@ -1089,6 +1089,9 @@
 	"trinket.permitBeach.name": "Sand-Covered Filming Permit",
 	"trinket.permitBeach.description": "Unlocks Paprika Beachside.",
 	"trinket.permitBeach.dialogue": "\uF008You should definitely join the night club~ \uF00CI personally like the beach tho.",
+	"trinket.permitVaporpark.name": "Full-Width Filming Permit",
+	"trinket.permitVaporpark.description": "Unlocks Jokinami Gardens.",
+	"trinket.permitVaporpark.dialogue": "\uF00BWait, is that my hometown? I can see it from the picture!",
 	"trinket.permitStripclub.name": "Fluorescent Filming Permit",
 	"trinket.permitStripclub.description": "Unlocks Neon Balloons.",
 	"trinket.permitStripclub.dialogue": "\uF014What are you even filming in there, you naughty cutie~",

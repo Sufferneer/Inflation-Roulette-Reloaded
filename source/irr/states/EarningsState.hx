@@ -22,7 +22,7 @@ class EarningsState extends SuffState {
 
 	override public function create() {
 		earnings = ScoringUtil.judgeEarnings();
-		Achievements.advanceProgress('earn2000Coins', [earnings]);
+		Achievements.advanceProgress('earn1500Coins', [earnings]);
 		if (!Trinkets.unlockedTrinketsMenu)
 			Trinkets.unlockedTrinketsMenu = true;
 		super.create();

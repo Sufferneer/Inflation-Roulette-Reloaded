@@ -38,22 +38,18 @@
 		"type": "HEADING"
 	},
 	{
-		"text": "CrashCassette",
-		"artId": "crashCassette",
-		"link": "https://twitter.com/crashcassette"
-	},
-	{
-		"text": "Additional Music & Character Design",
-		"type": "HEADING"
+		"text": "LunarEclipse (CrashCassette)",
+		"link": "https://twitter.com/crashcassette",
+		"artId": "crashCassette"
 	},
 	{
 		"text": "Linux Compilation & Testing",
 		"type": "HEADING"
 	},
 	{
-		"text": "Luna Void",
-		"link": "https://bsky.app/profile/luna-trimbuli.bsky.social",
-		"artId": "lunaVoid"
+		"text": "Luna Starlight",
+		"link": "https://bsky.app/profile/lunamoonstarlight.bsky.social",
+		"artId": "lunaStarlight"
 	},
 	{
 		"text": "Gameplay Sound Sources",

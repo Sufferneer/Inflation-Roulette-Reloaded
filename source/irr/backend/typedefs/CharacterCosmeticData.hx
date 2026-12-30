@@ -11,6 +11,7 @@ typedef CharacterCosmeticData = {
 	?voicePitch:Float,
 	?antialiasing:Bool,
 	?disablePopping:Bool,
+	?disableNpcSpawning:Bool,
 	?poppingVelocityMultiplier:Array<Float>,
 	?poppingGravityMultiplier:Float,
 	?bounceScale:Float,

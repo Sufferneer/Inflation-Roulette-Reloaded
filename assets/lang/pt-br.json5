@@ -582,8 +582,8 @@
 	"achievement.allTrinketPurchases.name": "Colecionadore",
 	"achievement.allTrinketPurchases.description": "Bom trabalho. Agora é sua responsabilidade de cuidar dos trequinhos que você custou conseguir.",
 	// Buy every trinket from the Shop Menu.
-	"achievement.earn2000Coins.name": "Grande Ganhadore",
-	"achievement.earn2000Coins.description": "É bem claro. Ganhe tudo isso e você ainda vai ser ume perdedore miserável na vida real.",
+	"achievement.earn1500Coins.name": "Grande Ganhadore",
+	"achievement.earn1500Coins.description": "É bem claro. Ganhe tudo isso e você ainda vai ser ume perdedore miserável na vida real.",
 	// Earn 2000 Coins in your lifetime.
 
 	"achievementsMenu.windowDisplay": "Conquistas",

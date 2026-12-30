@@ -101,8 +101,8 @@
 		<assets path='conditionalAssets/ALLOW_UTILITIES' rename='assets' preload="true"/>
 	</section>
 	<section if="_ALLOW_EASTER_EGGS">
-		<assets path="conditionalAssets/ALLOW_EASTER_EGGS" exclude="*.ogg" rename='assets' unless="_USE_OGG" preload="true" embed="true"/>
-		<assets path="conditionalAssets/ALLOW_EASTER_EGGS" exclude="*.mp3" rename='assets' if="_USE_OGG" preload="true" embed="true"/>
+		<assets path="conditionalAssets/ALLOW_EASTER_EGGS" exclude="*.ogg" rename='assets' unless="_USE_OGG" preload="true"/>
+		<assets path="conditionalAssets/ALLOW_EASTER_EGGS" exclude="*.mp3" rename='assets' if="_USE_OGG" preload="true"/>
 	</section>
 	<assets path="conditionalAssets/embed" exclude="*.ogg" rename='assets' unless="_USE_OGG" preload="true" embed="true"/>
 	<assets path="conditionalAssets/embed" exclude="*.mp3" rename='assets' if="_USE_OGG" preload="true" embed="true"/>

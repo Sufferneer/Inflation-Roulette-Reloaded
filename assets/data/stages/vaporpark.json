@@ -109,6 +109,22 @@
 					"name": "donovanDrey",
 					"prefix": "donovanDrey",
 					"hideCharacter": "drey"
+				},
+				{
+					"name": "bloom",
+					"prefix": "bloom"
+				},
+				{
+					"name": "cube",
+					"prefix": "cube"
+				},
+				{
+					"name": "herman",
+					"prefix": "herman"
+				},
+				{
+					"name": "captainhal",
+					"prefix": "captainhal"
 				}
 			],
 			"randomAnim": true,

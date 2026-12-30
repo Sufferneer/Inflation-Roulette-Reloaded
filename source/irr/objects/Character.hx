@@ -50,6 +50,7 @@ class Character extends FlxSprite {
 	public var poppingGravityMultiplier:Float = 1.0;
 	public var poppingVelocityMultiplier:Array<Float> = [1, 1];
 	public var disablePopping:Bool = false;
+	public var disableNpcSpawning:Bool = false;
 	public var bounceScale:Float = 0.02;
 	public var bounceFrames:Int = 3;
 
@@ -226,6 +227,7 @@ class Character extends FlxSprite {
 		if (cosmeticJson.poppingVelocityMultiplier != null)
 			poppingVelocityMultiplier = cosmeticJson.poppingVelocityMultiplier;
 		disablePopping = cosmeticJson.disablePopping ?? false;
+		disableNpcSpawning = cosmeticJson.disableNpcSpawning ?? false;
 		poppingGravityMultiplier = cosmeticJson.poppingGravityMultiplier;
 		bounceScale = cosmeticJson.bounceScale ?? 0.02;
 		bounceFrames = cosmeticJson.bounceFrames ?? 3;
@@ -497,7 +499,7 @@ class Character extends FlxSprite {
 				stumbleTimer -= elapsed;
 			}
 		}
-		if (isEliminated() && stomachNpcContents.length > 0 && !Preferences.data.decreaseDetail) {
+		if (isEliminated() && stomachNpcContents.length > 0 && !Preferences.data.decreaseDetail && !disableNpcSpawning) {
 			if (ejectTimer < 0) {
 				ejectTimer = FlxG.random.float(8, 16);
 				var npcID:String = stomachNpcContents.shift();

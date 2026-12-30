@@ -7,4 +7,8 @@
     <SubTexture name="lahti0000" x="2000" y="0" width="500" height="700"/>
     <SubTexture name="GNRBWIYDNOMGOMGTNWWWANAFTBOMGTNPBBNBBIBTSOOYOOTNLMFOWHTNBTNIBYAOMMIYNIBYANOMGNYWFYWFWWWYNMWBJG0000" x="2500" y="0" width="500" height="600"/>
     <SubTexture name="donovanDrey0000" x="0" y="700" width="500" height="700"/>
+    <SubTexture name="bloom0000" x="500" y="700" width="500" height="700"/>
+    <SubTexture name="cube0000" x="1000" y="700" width="500" height="700"/>
+    <SubTexture name="herman0000" x="1500" y="700" width="500" height="700"/>
+    <SubTexture name="captainhal0000" x="2000" y="700" width="500" height="700"/>
 </TextureAtlas>

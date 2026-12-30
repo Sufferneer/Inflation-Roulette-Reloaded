@@ -84,7 +84,7 @@ class Achievements {
 		createAchievement('allCharacterWins', {
 			tier: GOOD,
 			type: LIST,
-			items: ['goober', 'shib', 'chester', 'asimo', 'synda', 'jacob', 'drey', 'lephore', 'bun'],
+			items: ['goober', 'shib', 'chester', 'lephore', 'synda', 'jacob', 'asimo', 'drey', 'bun'],
 			itemTranslationKey: 'character.%.name.short'
 		});
 		createAchievement('allFillerWins', {
@@ -99,10 +99,10 @@ class Achievements {
 			items: Trinkets.IDs.copy(),
 			itemTranslationKey: 'trinket.%.name'
 		});
-		createAchievement('earn2000Coins', {
+		createAchievement('earn1500Coins', {
 			tier: EPIC,
 			type: NUMBER,
-			target: 2000
+			target: 1500
 		});
 
 		createAchievement('noLife', {
